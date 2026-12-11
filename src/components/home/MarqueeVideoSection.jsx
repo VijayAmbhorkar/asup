@@ -1,33 +1,43 @@
-import { ArrowRight, Play } from 'lucide-react';
-import { useState } from 'react';
-import VideoModal from '../common/VideoModal.jsx';
+import { ArrowRight, Play } from "lucide-react";
+import { useState } from "react";
+import VideoModal from "../common/VideoModal.jsx";
 
 const marqueePhrases = [
-  '100% CPCB COMPLIANT',
-  'HOT GRAVY & CHAI SAFE',
-  'PAN-INDIA BULK DISPATCH FROM SURAT',
-  'FACTORY-DIRECT SUPPLY',
-  'SPLINTER-FREE FINISH',
+  "100% CPCB COMPLIANT",
+  "HOT GRAVY & CHAI SAFE",
+  "PAN-INDIA BULK DISPATCH FROM SURAT",
+  "FACTORY-DIRECT SUPPLY",
+  "SPLINTER-FREE FINISH",
+  "100% FOOD-GRADE & CHEMICAL-FREE",
+  "ZERO PLASTIC, ZERO COATING",
+  "STURDY & LEAK-PROOF DESIGN",
+  "SPLINTER-FREE SMOOTH EDGES",
+  "BIODEGRADABLE & HOME COMPOSTABLE",
+  "LOW MOQ & CUSTOM BRANDING AVAILABLE",
+  "DIRECT MANUFACTURER PRICING",
+  "FAST PAN-INDIA LOGISTICS FROM SURAT",
+  "READY STOCK FOR CATERERS & DISTRIBUTORS",
+  "EXPORT-GRADE PACKAGING STANDARDS",
 ];
 
 export default function MarqueeVideoSection() {
   const [videoOpen, setVideoOpen] = useState(false);
 
+  // Seamless loop ke liye phrases ko 2 exact sets mein duplicate kiya hai
+  const tickerItems = [...marqueePhrases, ...marqueePhrases];
+
   return (
     <section className="marquee-video">
       <div className="asup-marquee" aria-label="ASUP product benefits">
-        <div className="asup-marquee__rail" aria-hidden="true">
-          {[0, 1].map((track) => (
-            <div className="asup-marquee__track" key={track}>
-              {[0, 1, 2].map((repeat) => (
-                <span className="asup-marquee__phrase" key={repeat}>
-                  {marqueePhrases.map((phrase) => <span key={phrase}>• {phrase}</span>)}
-                </span>
-              ))}
-            </div>
+        <div className="asup-marquee__track" aria-hidden="true">
+          {tickerItems.map((phrase, index) => (
+            <span className="asup-marquee__item" key={`${phrase}-${index}`}>
+              • {phrase}
+            </span>
           ))}
         </div>
       </div>
+
       {/* <div className="video-showcase container gsap-fade-up">
         <div className="video-showcase__image">
           <img src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=1800&q=85" alt="Tableware prepared for an Indian meal" loading="lazy" />
@@ -41,6 +51,7 @@ export default function MarqueeVideoSection() {
           <span className="video-showcase__corner">ASUP / SURAT, INDIA</span>
         </div>
       </div> */}
+
       <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </section>
   );

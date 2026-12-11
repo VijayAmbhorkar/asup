@@ -119,9 +119,9 @@
 
 .hero-actions .button {
   min-height: 45px;
-  font-size: 0.65rem;
-  letter-spacing: 0.035em;
+  font-size: 12px;
   text-transform: uppercase;
+  font-family: Mier-Bold;
 }
 
 .hero-stats {
@@ -757,15 +757,38 @@
   will-change: transform;
 }
 
+.asup-marquee {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+}
+
 .asup-marquee__track {
   display: flex;
   width: max-content;
   flex-shrink: 0;
   align-items: center;
-  min-width: 100%;
-  justify-content: space-around;
-  gap: 2.5rem;
+  animation: tickerScroll 65s linear infinite;
+}
+
+.asup-marquee:hover .asup-marquee__track {
+  animation-play-state: paused;
+}
+
+.asup-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   padding-right: 2.5rem;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .asup-marquee__phrase {
@@ -778,20 +801,6 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   white-space: nowrap;
-}
-
-.asup-marquee__track > span > span {
-  display: inline-block;
-}
-
-@keyframes endlessMarquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
 .asup-marquee:hover .asup-marquee__rail {

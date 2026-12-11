@@ -113,7 +113,12 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link className="brand brand--footer" to="/">
-            <img src={Logo} alt="ASUP - Alternative To Single Use Plastic" className="brand-icon" id="footer-logo" />
+            <img
+              src={Logo}
+              alt="ASUP - Alternative To Single Use Plastic"
+              className="brand-icon"
+              id="footer-logo"
+            />
           </Link>
           <p>
             Surat-based supply for better everyday food service. Practical
@@ -121,20 +126,20 @@ export default function Footer() {
           </p>
           <div className="footer-socials" aria-label="Social links">
             <a
-              href="https://www.facebook.com/"
-              aria-label="ASUP Facebook"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Facebook size={17} />
-            </a>
-            <a
               href="https://www.instagram.com/"
               aria-label="ASUP Instagram"
               target="_blank"
               rel="noreferrer"
             >
               <Instagram size={17} />
+            </a>
+            <a
+              href="https://www.facebook.com/"
+              aria-label="ASUP Facebook"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Facebook size={17} />
             </a>
             <a
               href="https://www.linkedin.com/"

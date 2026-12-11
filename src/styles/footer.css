@@ -202,15 +202,13 @@
 }
 
 .footer-socials a:nth-child(2):hover {
-  border-color: var(--color-amber);
-  color: var(--color-navy-dark);
-  background: var(--color-amber);
+  border-color: white;
+  background: #2dad65;
 }
 
 .footer-socials a:nth-child(3):hover {
-  border-color: var(--color-navy);
-  color: var(--color-white);
-  background: var(--color-navy);
+  border-color: white;
+  background: #2dad65;
 }
 
 .footer-column {
