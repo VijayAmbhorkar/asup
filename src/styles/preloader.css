@@ -1,0 +1,60 @@
+/* Replaceable first-visit loader */
+.preloader {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--color-bg-cream);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.preloader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-green-dark);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.preloader__leaf {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-green-primary);
+  border-radius: 2px 16px 2px 16px;
+  transform: rotate(-35deg);
+}
+
+.preloader__line {
+  width: 88px;
+  height: 2px;
+  overflow: hidden;
+  background: #dfe7df;
+}
+
+.preloader__line::after {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: var(--color-green-primary);
+  content: '';
+  animation: preloader-progress 700ms ease-in-out infinite;
+}
+
+@keyframes preloader-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(230%); }
+}

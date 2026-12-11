@@ -1,0 +1,62 @@
+@font-face {
+  font-family: Mier-Book;
+  src: url("../assets/fontfamily/Mier_B02-Book.woff2");
+}
+
+@font-face {
+  font-family: Mier-Bold;
+  src: url("../assets/fontfamily/Mier_B02-Bold.woff2");
+}
+
+@font-face {
+  font-family: Mier-Demi;
+  src: url("../assets/fontfamily/Mier_B02-Demi.woff2");
+}
+
+:root {
+  /* ASUP brand palette */
+  --color-navy-dark: #0F2944;
+  --color-navy: #163A5F;
+  --color-green-primary: #21884C;
+  --color-green-light: #E6F5EC;
+  --color-amber: #F39C12;
+  --color-amber-soft: #FEF5E7;
+
+  /* Accessible surfaces and text */
+  --color-bg-main: #FFFFFF;
+  --color-bg-soft: #F6F8FA;
+  --color-bg-warm: #FAF8F4;
+  --color-white: var(--color-bg-main);
+  --color-text-dark: #0F2944;
+  --color-text-muted: #475569;
+  --color-border: #E2E8F0;
+  --color-footer: #0D2238;
+
+  /* Backwards-compatible names used by existing component styles */
+  --color-green-dark: var(--color-navy-dark);
+  --color-green-soft: var(--color-green-light);
+  --color-bg-cream: var(--color-bg-soft);
+  --color-accent: var(--color-amber);
+
+  /* Typography */
+  --font-heading: Mier-Bold, sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Spacing and layout */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --container-width: 1240px;
+  --section-space: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Shadows and corners */
+  --shadow-card: 0 20px 70px rgba(15, 41, 68, 0.09);
+  --shadow-soft: 0 10px 32px rgba(15, 41, 68, 0.08);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+}
