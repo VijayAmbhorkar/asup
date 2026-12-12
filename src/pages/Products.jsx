@@ -76,7 +76,7 @@ function ProductQuickViewModal({ product, onClose, isClosing }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <section className="product-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <section className="product-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" data-lenis-prevent>
         <button className="product-modal__close" type="button" onClick={onClose} aria-label="Close product details" ref={closeButtonRef}>
           <X size={20} />
         </button>
@@ -345,7 +345,7 @@ export default function Products() {
           <SlidersHorizontal size={17} /> Filters <ChevronDown size={16} />
         </button>
 
-        <aside className={`products-sidebar${isFilterOpen ? ' products-sidebar--open' : ''}`} id="products-sidebar" aria-label="Product catalogue filters">
+        <aside className={`products-sidebar${isFilterOpen ? ' products-sidebar--open' : ''}`} id="products-sidebar" aria-label="Product catalogue filters" data-lenis-prevent>
           <div className="products-sidebar__heading">
             <div><p className="eyebrow">Find your product</p><h2>Filters</h2></div>
             <button type="button" className="products-sidebar__close" aria-label="Close filters" onClick={() => setIsFilterOpen(false)}><X size={19} /></button>
