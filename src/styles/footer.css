@@ -6,12 +6,12 @@
 }
 
 .footer-newsletter {
-  position: relative;
   display: flex;
-  min-height: 150px;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 16px 32px;
+  padding-block: 36px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -117,17 +117,15 @@
 }
 
 .footer-newsletter__feedback {
-  position: absolute;
+  position: static;
   display: flex;
-  right: 0;
-  bottom: 6px;
+  flex-basis: 100%;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 4px 10px;
-  max-width: 100%;
   margin: 0;
   color: #c9e6d0;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .footer-newsletter__feedback--error {
@@ -374,17 +372,22 @@
   .footer-newsletter {
     align-items: flex-start;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
+    padding-bottom: 24px; /* Bottom border se thoda space */
   }
 
   .footer-newsletter__form {
     width: 100%;
   }
 
+  /* Main Fix: Absolute hata kar normal flow me laya */
   .footer-newsletter__feedback {
-    right: auto;
-    bottom: 13px;
-    left: 0;
+    position: static;
+    justify-content: flex-start;
+    width: 100%;
+    margin-top: -4px;
+    font-size: 0.78rem;
+    line-height: 1.45;
     text-align: left;
   }
 
