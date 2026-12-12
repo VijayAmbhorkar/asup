@@ -87,6 +87,7 @@ export default function CountryCodePhoneInput({
   value,
   onChange,
   required = true,
+  phoneError,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -94,6 +95,7 @@ export default function CountryCodePhoneInput({
   const searchRef = useRef(null);
   const toggleRef = useRef(null);
   const inputId = id || `${name}-number`;
+  const errorId = `${inputId}-error`;
   const dialCode = value?.dialCode || '+91';
   const phone = value?.phone || '';
 
@@ -101,7 +103,6 @@ export default function CountryCodePhoneInput({
     const query = search.trim().toLowerCase();
     if (!query) return countries;
     const digitQuery = query.replace(/\D/g, '');
-
     return countries.filter(({ name: countryName, dialCode: countryCode }) => (
       countryName.toLowerCase().includes(query)
       || countryCode.toLowerCase().includes(query)
@@ -111,7 +112,6 @@ export default function CountryCodePhoneInput({
 
   useEffect(() => {
     if (!isOpen) return undefined;
-
     searchRef.current?.focus();
     const closeOnOutsideClick = (event) => {
       if (!containerRef.current?.contains(event.target)) setIsOpen(false);
@@ -122,7 +122,6 @@ export default function CountryCodePhoneInput({
         toggleRef.current?.focus();
       }
     };
-
     document.addEventListener('pointerdown', closeOnOutsideClick);
     document.addEventListener('keydown', closeOnEscape);
     return () => {
@@ -139,7 +138,8 @@ export default function CountryCodePhoneInput({
   }
 
   function updatePhone(event) {
-    const digits = event.target.value.replace(/\D/g, '').slice(0, 15);
+    // Strip non-digits, cap at 10 digits
+    const digits = event.target.value.replace(/\D/g, '').slice(0, 10);
     onChange({ dialCode, phone: digits });
   }
 
@@ -162,21 +162,30 @@ export default function CountryCodePhoneInput({
           <span>{dialCode}</span><ChevronDown size={16} aria-hidden="true" />
         </button>
         <input
-          className="country-phone-input__number"
+          className={`country-phone-input__number${phoneError ? ' country-phone-input__number--error' : ''}`}
           id={inputId}
           name={name}
           type="tel"
           inputMode="numeric"
           autoComplete="tel-national"
-          placeholder="Phone number"
+          placeholder="10-digit mobile number"
           value={phone}
           onChange={updatePhone}
-          pattern="[0-9]{6,15}"
-          title="Enter a phone number containing 6 to 15 digits."
+          maxLength={10}
+          pattern="[0-9]{10}"
+          title="Enter a valid 10-digit mobile number."
           required={required}
+          aria-describedby={phoneError ? errorId : undefined}
+          aria-invalid={phoneError ? 'true' : undefined}
         />
         <input type="hidden" name={`${name}CountryCode`} value={dialCode} />
       </div>
+
+      {phoneError && (
+        <p id={errorId} className="country-phone-input__error" role="alert">
+          {phoneError}
+        </p>
+      )}
 
       {isOpen && (
         <div className="country-phone-input__dropdown">
@@ -206,7 +215,9 @@ export default function CountryCodePhoneInput({
                 </button>
               </li>
             ))}
-            {!matchingCountries.length && <li className="country-phone-input__empty">No countries match your search.</li>}
+            {!matchingCountries.length && (
+              <li className="country-phone-input__empty">No countries match your search.</li>
+            )}
           </ul>
         </div>
       )}

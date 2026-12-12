@@ -237,6 +237,10 @@ export const PLASTIC_IMPACT_ITEMS = [
 
 export const ADMIN_WHATSAPP = "916355540109";
 
+// Admin: Replace or upload your PDF brochure at public/brochure/ASUP-Brochure.pdf
+export const BROCHURE_PDF_URL = '/brochure/ASUP-Brochure.pdf';
+export const BROCHURE_DOWNLOAD_NAME = 'ASUP-Brochure.pdf';
+
 export function slugifyCategory(categoryName) {
   return categoryName
     .toLowerCase()
