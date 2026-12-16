@@ -18,7 +18,6 @@ import { useLenis } from '../components/common/LenisWrapper.jsx';
 import {
   createProductInquiryUrl,
   createWhatsAppUrl,
-  slugifyCategory,
   unsplashImage,
 } from '../data/asupData.js';
 import useGsapScroll from '../hooks/useGsapScroll.js';
@@ -82,12 +81,12 @@ function ProductQuickViewModal({ product, onClose, isClosing }) {
         </button>
         <div className="product-modal__image">
           <img src={unsplashImage(product.image, 1100)} alt={product.imageAlt} loading="lazy" />
-          <span className="product-modal__category">{product.category}</span>
+          <span className="product-modal__category">{product.categoryLabel}</span>
         </div>
         <div className="product-modal__content">
           <p className="eyebrow"><span className="eyebrow__line" /> Product details</p>
           <h2 id="product-modal-title">{product.name}</h2>
-          <p className="product-modal__description">{product.description}</p>
+          <p className="product-modal__description">{product.shortSummary}</p>
 
           <div className="product-modal__specifications">
             <div>
@@ -96,22 +95,18 @@ function ProductQuickViewModal({ product, onClose, isClosing }) {
             </div>
             <div>
               <span className="product-modal__label">Available sizes</span>
-              <p>{product.availableSizes.join(' · ')}</p>
+              <p>{product.sizesAvailable}</p>
             </div>
             <div>
-              <span className="product-modal__label">Pack options</span>
-              <p>{product.packOptions.join(' · ')}</p>
-            </div>
-            <div>
-              <span className="product-modal__label">Heat &amp; liquid use</span>
-              <p>{product.durability}</p>
+              <span className="product-modal__label">Ideal for</span>
+              <p>{product.idealFor}</p>
             </div>
           </div>
 
-          <p className="product-modal__compliance"><ShieldCheck size={18} /> CPCB plastic-ban compliant range. Request current, product-specific documents before ordering.</p>
+          <p className="product-modal__compliance"><ShieldCheck size={18} /> {product.compliance}</p>
           <a
             className="button button--primary product-modal__inquiry"
-            href={createWhatsAppUrl(`Hello ASUP Surat, I want to inquire about ${product.name} (${product.category}). Please share bulk/retail details.`, '916355540109')}
+            href={createProductInquiryUrl(product, '916355540109')}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -125,11 +120,16 @@ function ProductQuickViewModal({ product, onClose, isClosing }) {
 
 export default function Products() {
   const pageRef = useRef(null);
+  const activeCategoryButtonRef = useRef(null);
   const { siteData } = useSiteData();
   const { productCatalog, productCategories, settings, pageCopy } = siteData;
   const [searchParams, setSearchParams] = useSearchParams();
-  const queryCategory = (searchParams.get('category') || '').toLowerCase();
-  const activeCategory = productCategories.find((category) => slugifyCategory(category.name) === queryCategory) || null;
+  const categoryFromUrl = searchParams.get('category') || 'all';
+  const queryCategory = categoryFromUrl.toLowerCase();
+  const activeCategory = queryCategory === 'all'
+    ? null
+    : productCategories.find((category) => category.slug === queryCategory) || null;
+  const activeCategorySlug = activeCategory?.slug || 'all';
   const activeCategoryName = activeCategory?.name || 'All Products';
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(INITIAL_ITEMS);
@@ -174,13 +174,13 @@ export default function Products() {
     const query = searchQuery.trim().toLowerCase();
 
     return productCatalog.filter((product) => {
-      const matchesCategory = !activeCategory || product.categorySlug === slugifyCategory(activeCategory.name);
+      const matchesCategory = !activeCategory || product.categorySlug === activeCategory.slug;
       const matchesQuery = !query || [
         product.name,
-        product.category,
-        product.description,
+        product.categoryLabel,
+        product.shortSummary,
         product.material,
-        product.availableSizes.join(' '),
+        product.sizesAvailable,
       ].join(' ').toLowerCase().includes(query);
 
       return matchesCategory && matchesQuery;
@@ -188,11 +188,11 @@ export default function Products() {
   }, [activeCategory, productCatalog, searchQuery]);
 
   const categoriesWithCounts = useMemo(() => [
-    { name: 'All Products', slug: '', count: productCatalog.length },
+    { name: 'All Products', slug: 'all', count: productCatalog.length },
     ...productCategories.map((category) => ({
       name: category.name,
-      slug: slugifyCategory(category.name),
-      count: productCatalog.filter((product) => product.categorySlug === slugifyCategory(category.name)).length,
+      slug: category.slug,
+      count: productCatalog.filter((product) => product.categorySlug === category.slug).length,
     })),
   ], [productCatalog, productCategories]);
 
@@ -201,6 +201,14 @@ export default function Products() {
     ? Math.min((visibleProducts.length / filteredProducts.length) * 100, 100)
     : 0;
   const hasActiveFilters = Boolean(activeCategory || searchQuery.trim());
+
+  useEffect(() => {
+    activeCategoryButtonRef.current?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+      behavior: 'smooth',
+    });
+  }, [activeCategorySlug]);
 
   useEffect(() => {
     const descriptionMeta = document.querySelector('meta[name="description"]');
@@ -239,8 +247,8 @@ export default function Products() {
   }, []);
 
   useEffect(() => {
-    if (!queryCategory) return;
-    const categoryExists = productCategories.some((category) => slugifyCategory(category.name) === queryCategory);
+    if (queryCategory === 'all') return;
+    const categoryExists = productCategories.some((category) => category.slug === queryCategory);
     if (!categoryExists) {
       const nextParams = new URLSearchParams(searchParams);
       nextParams.delete('category');
@@ -297,7 +305,7 @@ export default function Products() {
     setIsFilterOpen(false);
 
     const nextParams = new URLSearchParams(searchParams);
-    if (categorySlug) nextParams.set('category', categorySlug);
+    if (categorySlug && categorySlug !== 'all') nextParams.set('category', categorySlug);
     else nextParams.delete('category');
     setSearchParams(nextParams, { preventScrollReset: true });
   }
@@ -318,7 +326,7 @@ export default function Products() {
     setIsLoadingMore(false);
     setVisibleCount(INITIAL_ITEMS);
     setSearchQuery('');
-    chooseCategory('');
+    chooseCategory('all');
   }
 
   const bulkWhatsAppUrl = createWhatsAppUrl(
@@ -363,9 +371,10 @@ export default function Products() {
             <h3>Categories</h3>
             <nav aria-label="Filter by product category">
               {categoriesWithCounts.map((category) => {
-                const isActive = category.slug === (activeCategory ? slugifyCategory(activeCategory.name) : '');
+                const isActive = category.slug === activeCategorySlug;
                 return (
                   <button
+                    ref={isActive ? activeCategoryButtonRef : null}
                     className={`products-category-filter__item${isActive ? ' products-category-filter__item--active' : ''}`}
                     type="button"
                     key={category.slug || 'all'}
@@ -408,9 +417,9 @@ export default function Products() {
                     <span className="catalogue-card__view-indicator"><ArrowUpRight size={16} /></span>
                   </button>
                   <div className="catalogue-card__content">
-                    <span className="catalogue-card__category">{product.category}</span>
+                    <span className="catalogue-card__category">{product.categoryLabel}</span>
                     <h3>{product.name}</h3>
-                    <p>{product.description}</p>
+                    <p>{product.shortSummary}</p>
                     <div className="catalogue-card__actions">
                       <button className="catalogue-card__button catalogue-card__button--view" type="button" onClick={() => openProductModal(product)}>View Product <ArrowRight size={14} /></button>
                       <a className="catalogue-card__button catalogue-card__button--inquiry" href={createProductInquiryUrl(product, settings.whatsappNumber)} target="_blank" rel="noopener noreferrer">Inquiry <ArrowUpRight size={14} /></a>
@@ -451,12 +460,12 @@ export default function Products() {
       <section className="products-bottom-cta">
         <div className="container products-bottom-cta__inner">
           <div className="gsap-from-left">
-            <p className="eyebrow"><span className="eyebrow__line" /> Business and custom orders</p>
-            <h2>Looking for Bulk Cartons or Custom-Printed Flags &amp; Cups?</h2>
-            <p>Direct dispatch from our Surat, Gujarat warehouse to cafes, caterers, ice-cream brands, and distributors across India.</p>
+            <p className="eyebrow"><span className="eyebrow__line" /> Business and costomise orders</p>
+            <h2>Looking for bulk order or costomise &amp; products? </h2>
+            {/* <p>Direct dispatch from our Surat, Gujarat warehouse to cafes, caterers, ice-cream brands, and distributors across India.</p> */}
           </div>
           <div className="products-bottom-cta__actions gsap-from-right">
-            <a className="button button--primary" href={bulkWhatsAppUrl} target="_blank" rel="noopener noreferrer">WhatsApp Bulk Team <ArrowUpRight size={16} /></a>
+            {/* <a className="button button--primary" href={bulkWhatsAppUrl} target="_blank" rel="noopener noreferrer">WhatsApp Bulk Team <ArrowUpRight size={16} /></a> */}
             <Link className="button button--outline" to="/contact">Request Sample Kit <ArrowRight size={15} /></Link>
           </div>
         </div>

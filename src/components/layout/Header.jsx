@@ -45,14 +45,14 @@ export default function Header() {
 
         <div className="nav-actions">
           {/* Download Brochure — real PDF download */}
-          <a
+          {/* <a
             className="button button--outline button--brochure"
             href={BROCHURE_PDF_URL}
             download={BROCHURE_DOWNLOAD_NAME}
           >
             <ArrowDownToLine size={15} aria-hidden="true" />
             <span>Download Brochure</span>
-          </a>
+          </a> */}
 
           {/* Bulk Enquiry — direct WhatsApp */}
           <a

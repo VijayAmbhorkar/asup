@@ -104,9 +104,9 @@
   font-size: 14px;
 }
 
-.button--brochure {
+/* .button--brochure {
   gap: 7px;
-}
+} */
 
 .mobile-menu-toggle {
   display: none;
@@ -143,9 +143,9 @@
     font-size: 14px;
   }
 
-  .button--brochure span {
+  /* .button--brochure span {
     display: none;
-  }
+  } */
 }
 
 @media (max-width: 991px) {

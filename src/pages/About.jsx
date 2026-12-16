@@ -233,7 +233,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="about-values section-pad">
+      {/* <section className="about-values section-pad">
         <div className="container">
           <div className="about-section-heading gsap-fade-up">
             <p className="eyebrow"><span className="eyebrow__line" /> Built on practical values</p>
@@ -257,9 +257,9 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
-      <section className="about-certifications section-pad">
+      {/* <section className="about-certifications section-pad">
         <div className="container">
           <div className="about-section-heading about-section-heading--center gsap-fade-up">
             <p className="eyebrow"><span className="eyebrow__line" /> Clear product information</p>
@@ -276,9 +276,9 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
-      <section className="about-cta">
+      {/* <section className="about-cta">
         <div className="container">
           <div className="about-cta__heading gsap-fade-up">
             <p className="eyebrow"><span className="eyebrow__line" /> Work with ASUP</p>
@@ -301,7 +301,7 @@ export default function About() {
             </article>
           </div>
         </div>
-      </section>
+      </section> */}
       <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </div>
   );

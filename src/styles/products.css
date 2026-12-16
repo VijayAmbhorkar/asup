@@ -613,6 +613,7 @@
   border: 1px solid #e2e8de;
   border-radius: 19px;
   background: #f1f5ee;
+  box-shadow: 0px 0px 3px -1px #163a5f;
 }
 
 .products-bottom-cta__inner > div:first-child {

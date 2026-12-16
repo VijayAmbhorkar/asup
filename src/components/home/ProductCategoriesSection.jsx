@@ -3,30 +3,15 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSiteData } from '../../context/SiteDataContext.jsx';
-import { slugifyCategory, unsplashImage } from '../../data/asupData.js';
-
-const TABS = [
-  { id: 'all', label: 'All Products' },
-  { id: 'tableware-trays', label: 'Tableware & Trays' },
-  { id: 'cups-straws', label: 'Cups & Straws' },
-  { id: 'cutlery', label: 'Cutlery' },
-  { id: 'sticks-flags', label: 'Sticks & Flags' },
-];
-
-const GROUP_BY_TAB = {
-  'tableware-trays': 'Tableware & Trays',
-  'cups-straws': 'Cups & Straws',
-  cutlery: 'Cutlery',
-  'sticks-flags': 'Sticks & Flags',
-};
+import { PRODUCT_GROUPS, unsplashImage } from '../../data/asupData.js';
 
 export default function ProductCategoriesSection() {
-  const [activeTab, setActiveTab] = useState('all');
+  const [activeTab, setActiveTab] = useState('All Products');
   const { siteData } = useSiteData();
   const products = siteData.productCategories;
-  const visibleProducts = activeTab === 'all'
+  const visibleProducts = activeTab === 'All Products'
     ? products
-    : products.filter((product) => product.group === GROUP_BY_TAB[activeTab]);
+    : products.filter((product) => product.group === activeTab);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -46,28 +31,28 @@ export default function ProductCategoriesSection() {
         </div>
 
         <div className="product-filters" role="tablist" aria-label="Filter product categories">
-          {TABS.map((tab) => (
+          {PRODUCT_GROUPS.map((tab, index) => (
             <button
-              key={tab.id}
-              id={`product-tab-${tab.id}`}
+              key={tab}
+              id={`product-tab-${index}`}
               type="button"
               role="tab"
               aria-controls="product-grid"
-              aria-selected={activeTab === tab.id}
-              className={`product-filter${activeTab === tab.id ? ' product-filter--active' : ''}`}
-              onClick={() => setActiveTab(tab.id)}
+              aria-selected={activeTab === tab}
+              className={`product-filter${activeTab === tab ? ' product-filter--active' : ''}`}
+              onClick={() => setActiveTab(tab)}
             >
-              {tab.label}
+              {tab}
             </button>
           ))}
         </div>
 
-        <div className="product-grid" id="product-grid" role="tabpanel" aria-labelledby={`product-tab-${activeTab}`}>
+        <div className="product-grid" id="product-grid" role="tabpanel" aria-labelledby={`product-tab-${PRODUCT_GROUPS.indexOf(activeTab)}`}>
           {visibleProducts.map((product) => (
             <article className="product-card product-card--enter gsap-fade-up" key={`${activeTab}-${product.id}`}>
               <Link
                 className="product-card__link-wrap"
-                to={`/products?category=${slugifyCategory(product.name)}`}
+                to={`/products?category=${product.slug}`}
                 aria-label={`See ${product.name} products`}
               >
                 <span className="product-card__image">
@@ -78,6 +63,7 @@ export default function ProductCategoriesSection() {
                 <div className="product-card__body">
                   <span className="product-card__group">{product.group}</span>
                   <h3>{product.name}</h3>
+                  {product.subtitle && <span className="product-card__subtitle">{product.subtitle}</span>}
                   <p>{product.description}</p>
                   <span className="product-card__link">See Products <ArrowUpRight size={14} /></span>
                 </div>

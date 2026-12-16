@@ -277,7 +277,7 @@
   color: var(--color-white);
 }
 
-.footer-compliance {
+/* .footer-compliance {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -286,16 +286,16 @@
   color: #b7d9bf;
   font-size: 0.66rem;
   line-height: 1.5;
-}
+} */
 
-.footer-compliance > span {
+/* .footer-compliance > span {
   width: 7px;
   height: 7px;
   flex: 0 0 auto;
   border-radius: 50%;
   background: #8bc69a;
   box-shadow: 0 0 0 4px rgba(139, 198, 154, 0.12);
-}
+} */
 
 .footer-bottom {
   display: flex;

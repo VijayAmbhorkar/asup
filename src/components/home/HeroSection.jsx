@@ -1,8 +1,18 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Autoplay, EffectFade, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "react-router-dom";
 import { useSiteData } from "../../context/SiteDataContext.jsx";
-import { createWhatsAppUrl } from "../../data/asupData.js";
+import {
+  createWhatsAppUrl,
+  HERO_RIGHT_SLIDES,
+  unsplashImage,
+} from "../../data/asupData.js";
 import bannedVideo from "../../assets/videos/banned.mp4";
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/pagination";
+
 export default function HeroSection() {
   const { siteData } = useSiteData();
   const { home } = siteData.pageCopy;
@@ -13,10 +23,7 @@ export default function HeroSection() {
   );
 
   return (
-    <section
-      className="hero-section"
-      aria-label="ASUP eco-friendly tableware"
-    >
+    <section className="hero-section" aria-label="ASUP eco-friendly tableware">
       <div className="hero-left">
         <video
           className="hero-left__video"
@@ -30,15 +37,16 @@ export default function HeroSection() {
           <div className="hero-kicker">
             <span /> {home.heroKicker}
           </div>
-          <p className="hero-display" aria-label={home.heroDisplay.join(' ')}>
-            {home.heroDisplay.slice(0, 3).map((line) => <span key={line}>{line}</span>)}
+          <p className="hero-display" aria-label={home.heroDisplay.join(" ")}>
+            {home.heroDisplay.slice(0, 3).map((line) => (
+              <span key={line}>{line}</span>
+            ))}
             <span>
-              {home.heroDisplay[3]}<span className="hero-period">.</span>
+              {home.heroDisplay[3]}
+              <span className="hero-period">.</span>
             </span>
           </p>
-          <p className="hero-left__sub">
-            {home.heroSummary}
-          </p>
+          <p className="hero-left__sub">{home.heroSummary}</p>
           <div className="hero-actions">
             <a
               className="button button--light"
@@ -46,56 +54,98 @@ export default function HeroSection() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Request a sample <ArrowRight size={16} />
+              Request sample Kit
+              <ArrowRight size={16} />
             </a>
-            <Link className="button button--translucent" to="/products">
+            {/* <Link className="button button--translucent" to="/products">
               Bulk &amp; retail catalogue <ArrowUpRight size={15} />
-            </Link>
+            </Link> */}
           </div>
           <div className="hero-stats">
             <div className="hero-stat">
               <strong>
-                12<span>+</span>
+                20<span>+</span>
               </strong>
               <span>
                 Product
                 <br />
-                categories
+                range
               </span>
             </div>
             <span className="hero-stats__divider" />
             <div className="hero-stat">
               <strong>
-                100<span>%</span>
+                100<span>+</span>
               </strong>
               <span>
-                CPCB plastic-ban
+                Compliant
                 <br />
-                compliant range
+                range products
+              </span>
+            </div>
+            <span className="hero-stats__divider" />
+            <div className="hero-stat">
+              <strong>
+                1000<span>+</span>
+              </strong>
+              <span>
+                B2B & HoReCa <br /> Clients Served
+              </span>
+            </div>
+            <span className="hero-stats__divider" />
+            <div className="hero-stat">
+              <strong>
+                10M<span>+</span>
+              </strong>
+              <span>
+                UNITS — Monthly <br /> Supply Capacity
               </span>
             </div>
           </div>
         </div>
-        {/* <span className="hero-left__index">01 / 06 — THE REASON</span> */}
       </div>
 
-      <div
-        className="hero-right"
-        style={{
-          backgroundImage: `linear-gradient(90deg, rgba(246, 248, 250, .91) 0%, rgba(246, 248, 250, .67) 45%, rgba(246, 248, 250, .17) 100%), url("${siteData.heroImages.tableware}")`,
-        }}
-      >
-        <div className="hero-right__content gsap-hero-enter">
-          <p className="eyebrow">
-            <span className="eyebrow__line" /> {home.heroEyebrow}
-          </p>
-          <h1>{home.heroTitle}</h1>
-          <p className="hero-right__summary">{home.heroDescription}</p>
-          <Link className="hero-text-link" to="/about">
-            Meet ASUP <ArrowRight size={17} />
-          </Link>
-        </div>
-        <span className="hero-right__index">SURAT, GUJARAT · INDIA</span>
+      <div className="hero-right">
+        <Swiper
+          className="hero-right__slider"
+          modules={[Autoplay, EffectFade, Pagination]}
+          effect="fade"
+          fadeEffect={{ crossFade: true }}
+          speed={750}
+          // autoplay={{ delay: 4200, disableOnInteraction: false }}
+          loop
+          pagination={{ clickable: true }}
+        >
+          {HERO_RIGHT_SLIDES.map((slide, index) => {
+            const Heading = index === 0 ? "h1" : "h2";
+
+            return (
+              <SwiperSlide
+                className="hero-right__slide"
+                key={slide.badge}
+                role="group"
+                aria-label={`${index + 1} of ${HERO_RIGHT_SLIDES.length}: ${slide.imageAlt}`}
+                style={{
+                  backgroundImage: `linear-gradient(90deg, rgb(246 248 250 / 65%) 0%, rgb(246 248 250 / 60%) 45%, rgb(246 248 250 / 0%) 100%),  url("${unsplashImage(slide.image, 1200)}")`,
+                }}
+              >
+                <div className="hero-right__content">
+                  <p className="eyebrow">
+                    <span className="eyebrow__line" /> {slide.badge}
+                  </p>
+                  <Heading>{slide.title}</Heading>
+                  <p className="hero-right__summary">{slide.description}</p>
+                  <Link className="hero-text-link" to="/products">
+                    Meet ASUP <ArrowRight size={17} />
+                  </Link>
+                </div>
+                <span className="hero-right__index">
+                  SURAT, GUJARAT · INDIA
+                </span>
+              </SwiperSlide>
+            );
+          })}
+        </Swiper>
       </div>
     </section>
   );

@@ -171,7 +171,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-column footer-contact">
-          <h3>Surat headquarters</h3>
+          <h3>Surat Factory</h3>
           <p>
             <MapPin size={16} /> Surat, Gujarat, India
           </p>
@@ -188,9 +188,9 @@ export default function Footer() {
             <MessageCircle size={16} /> WhatsApp for product enquiries{" "}
             <ArrowRight size={14} />
           </a>
-          <span className="footer-compliance">
+          {/* <span className="footer-compliance">
             <span /> CPCB &amp; GPCB plastic-ban compliant range
-          </span>
+          </span> */}
         </div>
       </div>
 
