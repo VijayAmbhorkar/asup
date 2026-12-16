@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ArrowDownToLine, ArrowUpRight, Menu, X } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
+import { ArrowDownToLine, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSiteData } from '../../context/SiteDataContext.jsx';
 import {
   ADMIN_WHATSAPP,
   BROCHURE_DOWNLOAD_NAME,
   BROCHURE_PDF_URL,
+  CATEGORY_COLLECTIONS,
   createWhatsAppUrl,
 } from '../../data/asupData.js';
 import Logo from '../../assets/brand/asup-logo.png';
@@ -17,8 +18,11 @@ const BULK_ENQUIRY_URL = createWhatsAppUrl(
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [categoriesExpanded, setCategoriesExpanded] = useState(false);
   const { siteData } = useSiteData();
   const { navigation } = siteData;
+  const { pathname } = useLocation();
+  const categories = Object.values(CATEGORY_COLLECTIONS);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -31,7 +35,31 @@ export default function Header() {
 
         {/* ── Desktop nav ── */}
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
+          {navigation.map((item) => item.categoryMenu ? (
+            <div className="nav-category-menu" key={item.to}>
+              <NavLink
+                // to={item.to}
+                className={`nav-link nav-category-menu__trigger${pathname.startsWith('/categories') ? ' nav-link--active' : ''}`}
+              >
+                {item.label}<ChevronDown size={14} aria-hidden="true" />
+              </NavLink>
+              <div className="nav-category-menu__dropdown">
+                {categories.map((category) => (
+                  <Link
+                    className="nav-category-menu__item"
+                    key={category.slug}
+                    to={`/categories/${category.slug}`}
+                  >
+                    <span>
+                      <strong>{category.navLabel}</strong>
+                      <small>{category.navDescription}</small>
+                    </span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : (
             <NavLink
               key={item.to}
               to={item.to}
@@ -82,7 +110,44 @@ export default function Header() {
         aria-hidden={!menuOpen}
       >
         <nav aria-label="Mobile navigation">
-          {navigation.map((item) => (
+          {navigation.map((item) => item.categoryMenu ? (
+            <div className="mobile-category-menu" key={item.to}>
+              <button
+                className={`mobile-drawer__link mobile-category-menu__toggle${pathname.startsWith('/categories') ? ' mobile-drawer__link--active' : ''}`}
+                type="button"
+                aria-expanded={categoriesExpanded}
+                aria-controls="mobile-category-links"
+                onClick={() => setCategoriesExpanded((expanded) => !expanded)}
+              >
+                {item.label}
+                <span className="mobile-category-menu__indicator" aria-hidden="true">
+                  {categoriesExpanded ? '−' : '+'}
+                </span>
+              </button>
+              <div
+                className={`mobile-category-menu__links${categoriesExpanded ? ' mobile-category-menu__links--open' : ''}`}
+                id="mobile-category-links"
+                aria-hidden={!categoriesExpanded}
+              >
+                {categories.map((category) => (
+                  <NavLink
+                    className={({ isActive }) =>
+                      `mobile-category-menu__link${isActive ? ' mobile-category-menu__link--active' : ''}`
+                    }
+                    key={category.slug}
+                    to={`/categories/${category.slug}`}
+                    onClick={() => {
+                      setCategoriesExpanded(false);
+                      closeMenu();
+                    }}
+                  >
+                    <span>{category.navLabel}<small>{category.navDescription}</small></span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          ) : (
             <NavLink
               key={item.to}
               to={item.to}

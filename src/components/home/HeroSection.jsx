@@ -135,7 +135,7 @@ export default function HeroSection() {
                   </p>
                   <Heading>{slide.title}</Heading>
                   <p className="hero-right__summary">{slide.description}</p>
-                  <Link className="hero-text-link" to="/products">
+                  <Link className="hero-text-link" to="/categories/cutlery">
                     Meet ASUP <ArrowRight size={17} />
                   </Link>
                 </div>

@@ -19,15 +19,15 @@
 }
 
 .country-phone-input__control {
-  display: grid;
-  grid-template-columns: minmax(88px, 0.42fr) minmax(0, 1fr);
+  display: flex;
+  /* grid-template-columns: minmax(88px, 0.42fr) minmax(0, 1fr); */
   gap: 8px;
 }
 
 .country-phone-input__toggle,
 .country-phone-input__number {
-  min-width: 0;
-  height: 100%;
+  width: fit-content;
+  height: 43px !important;
   border: 1px solid #e6e9e2;
   border-radius: 9px;
   background: var(--color-white);
@@ -55,6 +55,7 @@
 
 .country-phone-input__toggle svg {
   transition: transform 160ms ease;
+  max-width: fit-content;
 }
 
 .country-phone-input__number {

@@ -88,7 +88,7 @@ function ImpactWorkflow({ item }) {
           <p>{item.benefit}</p>
           <Link
             className="button button--primary impact-solution__link"
-            to={`/products`}
+            to={item.targetPath}
           >
             Explore Alternative <ArrowRight size={16} />
           </Link>

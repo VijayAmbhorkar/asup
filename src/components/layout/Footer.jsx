@@ -164,8 +164,8 @@ export default function Footer() {
         <div className="footer-column footer-column--categories">
           <h3>Our categories</h3>
           {footerCategories.map((category) => (
-            <Link key={category} to="/products">
-              {category}
+            <Link key={category.to} to={category.to}>
+              {category.label}
             </Link>
           ))}
         </div>

@@ -297,7 +297,7 @@ export default function About() {
               <p className="eyebrow">For homes, parties &amp; events</p>
               <h3>Hosting a gathering?</h3>
               <p>Planning a birthday, pooja or family function? Explore sturdy tableware options for your guests.</p>
-              <Link className="button button--outline" to="/products">Explore All 12 Categories <ArrowRight size={16} /></Link>
+              <Link className="button button--outline" to="/categories/cutlery">Explore Our Categories <ArrowRight size={16} /></Link>
             </article>
           </div>
         </div>

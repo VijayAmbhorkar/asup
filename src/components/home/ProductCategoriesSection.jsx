@@ -3,7 +3,11 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSiteData } from '../../context/SiteDataContext.jsx';
-import { PRODUCT_GROUPS, unsplashImage } from '../../data/asupData.js';
+import {
+  getCategoryPathForProductCategory,
+  PRODUCT_GROUPS,
+  unsplashImage,
+} from '../../data/asupData.js';
 
 export default function ProductCategoriesSection() {
   const [activeTab, setActiveTab] = useState('All Products');
@@ -27,7 +31,7 @@ export default function ProductCategoriesSection() {
             <h2>Our core product categories</h2>
             <p className="section-heading__copy">A considered range for serving, sipping, sharing and everything in between.</p>
           </div>
-          <Link className="text-link gsap-from-right" to="/products">Browse full catalogue <ArrowUpRight size={16} /></Link>
+          <Link className="text-link gsap-from-right" to="/categories/cutlery">Browse our categories <ArrowUpRight size={16} /></Link>
         </div>
 
         <div className="product-filters" role="tablist" aria-label="Filter product categories">
@@ -52,7 +56,7 @@ export default function ProductCategoriesSection() {
             <article className="product-card product-card--enter gsap-fade-up" key={`${activeTab}-${product.id}`}>
               <Link
                 className="product-card__link-wrap"
-                to={`/products?category=${product.slug}`}
+                to={getCategoryPathForProductCategory(product.slug)}
                 aria-label={`See ${product.name} products`}
               >
                 <span className="product-card__image">

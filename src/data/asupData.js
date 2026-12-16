@@ -1,9 +1,45 @@
 import iceCreamStickImg from "../assets/images/hero-slider/ice-cream-stick.webp";
 
+export const CATEGORY_COLLECTIONS = {
+  cutlery: {
+    slug: "cutlery",
+    navLabel: "Cutlery",
+    navDescription: "Wooden cutlery, straws & food sticks",
+    heroTitle: "Eco-Friendly Cutlery & Food Sticks",
+    heroSubtitle:
+      "Splinter-free wooden forks, spoons, knives, straws, stirrers, candy sticks, and ice-cream sticks supplied from Surat across India.",
+    heroImage: "photo-1546549032-9571cd6b27df",
+    subFilters: [
+      { slug: "all", label: "All Cutlery & Sticks" },
+      { slug: "forks", label: "Forks" },
+      { slug: "spoons", label: "Spoons" },
+      { slug: "knives", label: "Knives" },
+      { slug: "straws", label: "Straws" },
+      { slug: "stirrers", label: "Stirrers" },
+      { slug: "candy-sticks", label: "Candy Sticks" },
+      { slug: "ice-cream-sticks", label: "Ice-Cream Sticks" },
+    ],
+  },
+  flags: {
+    slug: "flags",
+    navLabel: "Flags",
+    navDescription: "Food-safe presentation flags & picks",
+    heroTitle: "Food-Safe Presentation Flags & Picks",
+    heroSubtitle:
+      "Sturdy, CPCB-compliant food flags and decorative picks for burgers, sandwiches, bakery platters, and catering events.",
+    heroImage: "photo-1555939594-58d7cb561ad1",
+    subFilters: [
+      { slug: "all", label: "All Flags & Picks" },
+      { slug: "plastic-flags", label: "Plastic Flags" },
+      { slug: "wooden-food-flags", label: "Eco Paper & Wooden Flags" },
+    ],
+  },
+};
+
 export const navigation = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "Products", to: "/products" },
+  { label: "Our Categories", to: "/categories/cutlery", categoryMenu: true },
   { label: "Contact Us", to: "/contact" },
 ];
 
@@ -150,6 +186,23 @@ export const productCategories = PRODUCT_CATEGORIES.filter(
   (category) => category.slug !== "all",
 );
 
+export function getCategoryPathForProductCategory(productSlug) {
+  const matchingCollection = Object.values(CATEGORY_COLLECTIONS).find(
+    (collection) => collection.subFilters.some((filter) => filter.slug === productSlug),
+  );
+  const matchingFilter = matchingCollection?.subFilters.find(
+    (filter) => filter.slug === productSlug,
+  );
+  if (matchingCollection && matchingFilter) {
+    return `/categories/${matchingCollection.slug}${matchingFilter.slug === "all" ? "" : `?sub=${matchingFilter.slug}`}`;
+  }
+  if (productSlug === "flags") {
+    return "/categories/flags?sub=wooden-food-flags";
+  }
+  const defaultCollection = Object.values(CATEGORY_COLLECTIONS)[0];
+  return `/categories/${defaultCollection.slug}`;
+}
+
 export const HERO_RIGHT_SLIDES = [
   {
     badge: "CPCB PLASTIC-BAN COMPLIANT",
@@ -224,6 +277,7 @@ export const PLASTIC_IMPACT_ITEMS = [
     plasticImageAlt: "Single-use disposable plastic cutlery, spoons and straws",
     productName: "ASUP Wooden Forks, Spoons, Knives, Straws & Stirrers",
     productSlug: "cutlery",
+    targetPath: "/categories/cutlery",
     alternativeImage: "photo-1547592180-85f173990554",
     alternativeImageAlt:
       "Smooth wooden forks, spoons, knives, straws and stirrers for dining",
@@ -245,6 +299,7 @@ export const PLASTIC_IMPACT_ITEMS = [
   //     "Disposable single-use plastic plates, cups and takeaway containers",
   //   productName: "ASUP Bagasse Plates, Cups, Glasses & Meal Trays",
   //   productSlug: "tableware",
+  //   targetPath: "/categories/cutlery",
   //   alternativeImage: "photo-1603199506016-b9a594b593c0",
   //   alternativeImageAlt:
   //     "Natural bagasse fibre plates, cups, glasses and meal trays for food service",
@@ -265,6 +320,7 @@ export const PLASTIC_IMPACT_ITEMS = [
   //   plasticImageAlt: "Disposable ice-cream and confectionery sticks",
   //   productName: "ASUP Smooth Birchwood Candy & Ice-Cream Sticks",
   //   productSlug: "sticks",
+  //   targetPath: "/categories/cutlery?sub=ice-cream-sticks",
   //   alternativeImage: "photo-1488900128323-21503983a07e",
   //   alternativeImageAlt:
   //     "Frozen desserts and confectionery served on smooth wooden sticks",
@@ -290,6 +346,7 @@ export const PLASTIC_IMPACT_ITEMS = [
   //     "Plastic wrapping and packing film around gift and sweet boxes",
   //   productName: "ASUP Compostable Sweet Box & Card Wrapping Films",
   //   productSlug: "packaging-wrapping-films",
+  //   targetPath: "/categories/cutlery",
   //   alternativeImage: "photo-1513201099705-a9746e1e201f",
   //   alternativeImageAlt:
   //     "Festive sweet boxes and invitation cards wrapped in eco-friendly protective film",
@@ -310,6 +367,7 @@ export const PLASTIC_IMPACT_ITEMS = [
     plasticImageAlt: "Single-use decorative plastic flags and food picks",
     productName: "ASUP Eco Paper & Wooden Food Flags",
     productSlug: "flags",
+    targetPath: "/categories/flags?sub=plastic-flags",
     alternativeImage: "photo-1568901346375-23c9450c58cd",
     alternativeImageAlt:
       "Burgers and platters styled with eco-friendly paper and wooden flags",
@@ -784,6 +842,8 @@ const productVariants = [
   {
     id: "custom-burger-flag-pick",
     category: "Flags",
+    parentCategorySlug: "flags",
+    subCategorySlug: "wooden-food-flags",
     name: "Custom Burger Flag Pick",
     description:
       "A customisable food flag for burgers, sliders and takeaway boxes.",
@@ -798,6 +858,8 @@ const productVariants = [
   {
     id: "sandwich-flag-pick",
     category: "Flags",
+    parentCategorySlug: "flags",
+    subCategorySlug: "wooden-food-flags",
     name: "Sandwich Flag Pick",
     description: "A branded pick for sandwiches, wraps and café platters.",
     image: "photo-1555939594-58d7cb561ad1",
@@ -811,6 +873,8 @@ const productVariants = [
   {
     id: "custom-platter-flag-pick",
     category: "Flags",
+    parentCategorySlug: "flags",
+    subCategorySlug: "wooden-food-flags",
     name: "Custom Platter Flag Pick",
     description: "A branded food pick for catering platters and event service.",
     image: "photo-1555939594-58d7cb561ad1",
@@ -875,34 +939,63 @@ const categoryUseCases = {
   Flags: "Cafes, caterers, QSRs, event planners, and food brands",
 };
 
-export const PRODUCTS_CATALOG = productVariants.map((product) => {
-  const category = productCategories.find(
-    (item) => item.name === product.category,
+export const PRODUCTS_CATALOG = productVariants.flatMap((product) => {
+  const legacyCategory = productCategories.find(
+    (category) => category.name === product.category,
   );
-  if (!category) {
+  const subCategorySlug =
+    product.subCategorySlug || slugifyCategory(product.category);
+  const inferredCollection = Object.values(CATEGORY_COLLECTIONS).find(
+    (categoryCollection) =>
+      categoryCollection.subFilters.some((filter) => filter.slug === subCategorySlug),
+  );
+  const parentCategorySlug =
+    product.parentCategorySlug || inferredCollection?.slug;
+  if (!parentCategorySlug) return [];
+
+  const collection = CATEGORY_COLLECTIONS[parentCategorySlug];
+  if (!collection) {
     throw new Error(
-      `Unknown product category "${product.category}" for ${product.id}.`,
+      `Unknown parent category "${parentCategorySlug}" for ${product.id}.`,
     );
   }
+  const subFilter = collection.subFilters.find(
+    (filter) => filter.slug === subCategorySlug,
+  );
 
-  return {
+  if (!subFilter) return [];
+
+  return [{
     ...product,
-    categorySlug: product.categorySlug || category.slug,
-    categoryLabel: product.categoryLabel || category.name,
+    parentCategorySlug,
+    subCategorySlug,
+    categorySlug: subCategorySlug,
+    categoryLabel: subFilter.label,
     shortSummary: product.shortSummary || product.description,
     sizesAvailable: product.sizesAvailable || product.availableSizes.join(", "),
-    idealFor: product.idealFor || categoryUseCases[category.group],
+    idealFor:
+      product.idealFor ||
+      categoryUseCases[legacyCategory?.group] ||
+      `Restaurants, caterers, food brands, and distributors`,
     compliance:
       product.compliance ||
       "Confirm current product-specific plastic-ban and material documentation before ordering.",
     whatsappText:
       product.whatsappText ||
-      // `Hello ASUP Surat, I want to inquire about ${product.name} (Category: ${category.name}). Please share bulk/retail details.`,
       `Hello ASUP Surat, I want to inquire about ${product.name}. Please share details.`,
-  };
+  }];
 });
 
 export const productCatalog = PRODUCTS_CATALOG;
+export const footerCategories = Object.values(CATEGORY_COLLECTIONS).flatMap(
+  (collection) =>
+    collection.subFilters
+      .filter((filter) => filter.slug !== "all")
+      .map((filter) => ({
+        label: filter.label,
+        to: `/categories/${collection.slug}?sub=${filter.slug}`,
+      })),
+);
 
 export const industries = [
   {
@@ -989,21 +1082,14 @@ export const siteContent = {
     newsletterEndpoint: "https://formsubmit.co/ajax/info@asup.in",
   },
   navigation,
+  categoryCollections: CATEGORY_COLLECTIONS,
   productCategories,
   productCatalog,
   industries,
   faqs,
   complianceBadges,
   heroImages,
-  footerCategories: [
-    "Plates & Trays",
-    "Cups & Glasses",
-    "Spoons",
-    "Forks & Knives",
-    "Straws",
-    "Ice-Cream & Candy Sticks",
-    "Plastic Sticks & Flags",
-  ],
+  footerCategories,
   pageCopy: {
     home: {
       heroKicker:
