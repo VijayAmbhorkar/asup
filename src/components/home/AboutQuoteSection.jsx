@@ -111,7 +111,7 @@ export default function AboutQuoteSection() {
           <ul className="check-list">
             <li><CircleCheck size={19} /> 100% plastic-ban compliant</li>
             <li><CircleCheck size={19} /> Zero soggy disasters</li>
-            <li><CircleCheck size={19} /> Direct supply from Surat</li>
+            <li><CircleCheck size={19} /> Direct supply from manufacturer</li>
           </ul>
         </div>
 
