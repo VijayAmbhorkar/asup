@@ -69,7 +69,7 @@ export default function IndustriesFaqSection() {
             </div>
             <div className="hub-card__details">
               <p className="eyebrow">Our home base</p>
-              <h3>ASUP Headquarters,<br />Surat, Gujarat, India</h3>
+              <h3>ASUP Factory,<br />Surat, Gujarat, India</h3>
               <p>Rooted in Surat, supplying wholesale and retail orders across the country.</p>
               <a className="button button--primary" href="https://maps.google.com/?q=Surat%2C+Gujarat%2C+India" target="_blank" rel="noreferrer">Get directions <MapPin size={15} /></a>
             </div>

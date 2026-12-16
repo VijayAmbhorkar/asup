@@ -330,7 +330,7 @@
   position: relative;
   width: min(100%, 390px);
   height: 292px;
-  margin: 0 0 44px 12px;
+  margin-bottom: 40px;
 }
 
 .hex-collage__image {
@@ -512,7 +512,7 @@
   border-radius: 9px;
   color: var(--color-text-dark);
   background: #fcfcfa;
-  font-size:14px;
+  font-size: 14px;
   font-weight: 400;
   outline: 0;
   transition:
