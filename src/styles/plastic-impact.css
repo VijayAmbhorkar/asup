@@ -55,7 +55,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
   gap: 28px;
-  padding-block: 20px;
 }
 
 .impact-stage__topography {
@@ -513,7 +512,6 @@
 
   .impact-stage {
     gap: 12px;
-    padding-block: 4px;
   }
 
   .impact-item__image {

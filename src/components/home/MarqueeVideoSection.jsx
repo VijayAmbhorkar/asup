@@ -1,27 +1,29 @@
 import { ArrowRight, Play } from "lucide-react";
 import { useState } from "react";
-import {
-  MARQUEE_SAMPLE_IMAGES,
-  unsplashImage,
-} from "../../data/asupData.js";
+import { MARQUEE_SAMPLE_IMAGES, unsplashImage } from "../../data/asupData.js";
 import VideoModal from "../common/VideoModal.jsx";
-
 export default function MarqueeVideoSection() {
   const [videoOpen, setVideoOpen] = useState(false);
 
-  const renderImages = (trackName) => MARQUEE_SAMPLE_IMAGES.map((item, index) => (
-    <figure className="asup-image-marquee__item" key={`${trackName}-${item.caption}-${index}`}>
-      <img
-        src={unsplashImage(item.image, 560)}
-        alt={item.alt}
-        loading="lazy"
-      />
-      {/* <figcaption>{item.caption}</figcaption> */}
-    </figure>
-  ));
+  const renderImages = (trackName) =>
+    MARQUEE_SAMPLE_IMAGES.map((item, index) => (
+      <figure
+        className="asup-image-marquee__item"
+        key={`${trackName}-${item.caption}-${index}`}
+      >
+        <img
+          src={unsplashImage(item.image, 560)}
+          alt={item.alt}
+          loading="lazy"
+        />
+        {/* <figcaption>{item.caption}</figcaption> */}
+      </figure>
+    ));
 
   return (
-    <section className="marquee-video">
+    <section className="marquee-container">
+      <h2 className="our-clients-title">Our Clients</h2>
+      <h3 className="our-clients-headline">Trusted by Cafes, Caterers & Food Brands Across India</h3>
       <div className="asup-image-marquee" aria-label="ASUP product range">
         <div className="asup-image-marquee__rail">
           <div className="asup-image-marquee__track">
@@ -45,13 +47,28 @@ export default function MarqueeVideoSection() {
           />
           <div className="video-showcase__shade" />
           <div className="video-showcase__content">
-            <p className="eyebrow eyebrow--light"><span className="eyebrow__line" /> A closer look at ASUP</p>
-            <h2>See how ASUP tableware &amp; sticks are manufactured in Surat, Gujarat.</h2>
-            <button className="video-play" type="button" onClick={() => setVideoOpen(true)} aria-label="Play sample video">
+            <p className="eyebrow eyebrow--light">
+              <span className="eyebrow__line" /> A closer look at ASUP
+            </p>
+            <h2>
+              See how ASUP tableware &amp; sticks are manufactured in Surat,
+              Gujarat.
+            </h2>
+            <button
+              className="video-play"
+              type="button"
+              onClick={() => setVideoOpen(true)}
+              aria-label="Play sample video"
+            >
               <Play size={22} fill="currentColor" />
             </button>
-            <button className="video-showcase__caption" type="button" onClick={() => setVideoOpen(true)}>
-              See how ASUP tableware &amp; sticks are made in Surat <ArrowRight size={16} />
+            <button
+              className="video-showcase__caption"
+              type="button"
+              onClick={() => setVideoOpen(true)}
+            >
+              See how ASUP tableware &amp; sticks are made in Surat{" "}
+              <ArrowRight size={16} />
             </button>
           </div>
           <span className="video-showcase__corner">ASUP / SURAT, INDIA</span>

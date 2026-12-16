@@ -192,49 +192,23 @@ export const HERO_RIGHT_SLIDES = [
   //   imageAlt: "Catering platter presented with food flags and picks",
   // },
 ];
+const clientModules = import.meta.glob(
+  "../assets/images/clients/*.{png,jpg,jpeg,svg,webp}",
+  {
+    eager: true,
+    import: "default",
+  }
+);
 
-export const MARQUEE_SAMPLE_IMAGES = [
-  {
-    image: "photo-1603199506016-b9a594b593c0",
-    alt: "Bagasse plates prepared for a meal",
-    caption: "Bagasse plates",
-  },
-  {
-    image: "photo-1514228742587-6b1558fcca3d",
-    alt: "Cups arranged for hot chai service",
-    caption: "Hot drink cups",
-  },
-  {
-    image: "photo-1547592180-85f173990554",
-    alt: "Wooden spoons beside a meal",
-    caption: "Wooden spoons",
-  },
-  {
-    image: "photo-1544145945-f90425340c7e",
-    alt: "Cold beverages ready to serve with straws",
-    caption: "Drinking straws",
-  },
-  {
-    image: "photo-1488900128323-21503983a07e",
-    alt: "Ice cream on a wooden stick",
-    caption: "Ice-cream sticks",
-  },
-  {
-    image: "photo-1547592180-85f173990554",
-    alt: "Meal portions arranged for a compartment tray",
-    caption: "Meal trays",
-  },
-  {
-    image: "photo-1499195333224-3ce974eecb47",
-    alt: "Sweets ready for a packaging order",
-    caption: "Sweet box films",
-  },
-  {
-    image: "photo-1555939594-58d7cb561ad1",
-    alt: "Food platter presented with small picks",
-    caption: "Food flags & picks",
-  },
-];
+export const MARQUEE_SAMPLE_IMAGES = Object.entries(clientModules)
+  .sort(([pathA], [pathB]) =>
+    pathA.localeCompare(pathB, undefined, { numeric: true })
+  )
+  .map(([, src], index) => ({
+    image: src,
+    alt: `ASUP Client ${index + 1}`,
+    caption: `Client ${index + 1}`,
+  }));
 
 export const PLASTIC_IMPACT_ITEMS = [
   // =========================================================================
@@ -243,7 +217,7 @@ export const PLASTIC_IMPACT_ITEMS = [
   {
     id: "plastic-cutlery",
     side: "left",
-    name: "Forks, Spoons, Knives, Straws & Stirrers",
+    name: "Forks, Spoons, Knives, Straws, Stirrers, Candy Sticks, Ice-Cream Sticks",
     bannedCate: "Plastic Cutlery & Straws",
     category: "Cutlery",
     plasticImage: "photo-1584346133934-a3afd2a33c4c",
@@ -260,76 +234,76 @@ export const PLASTIC_IMPACT_ITEMS = [
     benefit:
       "Smooth, splinter-free wooden forks, spoons, knives, stirrers, and thick drinking straws built for dependable dine-in, beverage, and takeaway service.",
   },
-  {
-    id: "plastic-tableware",
-    side: "left",
-    name: "Plates, Cups, Glasses & Trays",
-    bannedCate: "Plastic Tableware",
-    category: "Tableware",
-    plasticImage: "photo-1611284446314-60a58ac0deb9",
-    plasticImageAlt:
-      "Disposable single-use plastic plates, cups and takeaway containers",
-    productName: "ASUP Bagasse Plates, Cups, Glasses & Meal Trays",
-    productSlug: "tableware",
-    alternativeImage: "photo-1603199506016-b9a594b593c0",
-    alternativeImageAlt:
-      "Natural bagasse fibre plates, cups, glasses and meal trays for food service",
-    effects: [
-      "Thin plastic plates, cups, glasses, and trays bend or leach chemicals under piping-hot Indian gravies, dal, and boiling masala chai.",
-      "Food-soiled disposable plasticware is difficult to sort for recycling and often ends up in open landfills.",
-    ],
-    benefit:
-      "Heavy-duty moulded sugarcane bagasse plates, meal trays, leak-resistant cups, and sturdy glasses engineered to hold hot curries and cold drinks without sagging.",
-  },
-  {
-    id: "plastic-sticks",
-    side: "left",
-    name: "Candy Sticks & Ice-Cream Sticks",
-    bannedCate: "Plastic Sticks",
-    category: "Sticks",
-    plasticImage: "photo-1501443762994-82bd5dace89a",
-    plasticImageAlt: "Disposable ice-cream and confectionery sticks",
-    productName: "ASUP Smooth Birchwood Candy & Ice-Cream Sticks",
-    productSlug: "sticks",
-    alternativeImage: "photo-1488900128323-21503983a07e",
-    alternativeImageAlt:
-      "Frozen desserts and confectionery served on smooth wooden sticks",
-    effects: [
-      "Small single-use plastic candy and ice-cream sticks easily escape municipal waste sorting and remain in soil for decades.",
-      "Frequently discarded outdoors around parks, schools, and street carts where they break into persistent microplastics.",
-    ],
-    benefit:
-      "Precision-polished, splinter-free wooden candy sticks and ice-cream sticks made from food-grade natural wood for confectionery and frozen dessert brands.",
-  },
+  // {
+  //   id: "plastic-tableware",
+  //   side: "left",
+  //   name: "Plates, Cups, Glasses & Trays",
+  //   bannedCate: "Plastic Tableware",
+  //   category: "Tableware",
+  //   plasticImage: "photo-1611284446314-60a58ac0deb9",
+  //   plasticImageAlt:
+  //     "Disposable single-use plastic plates, cups and takeaway containers",
+  //   productName: "ASUP Bagasse Plates, Cups, Glasses & Meal Trays",
+  //   productSlug: "tableware",
+  //   alternativeImage: "photo-1603199506016-b9a594b593c0",
+  //   alternativeImageAlt:
+  //     "Natural bagasse fibre plates, cups, glasses and meal trays for food service",
+  //   effects: [
+  //     "Thin plastic plates, cups, glasses, and trays bend or leach chemicals under piping-hot Indian gravies, dal, and boiling masala chai.",
+  //     "Food-soiled disposable plasticware is difficult to sort for recycling and often ends up in open landfills.",
+  //   ],
+  //   benefit:
+  //     "Heavy-duty moulded sugarcane bagasse plates, meal trays, leak-resistant cups, and sturdy glasses engineered to hold hot curries and cold drinks without sagging.",
+  // },
+  // {
+  //   id: "plastic-sticks",
+  //   side: "left",
+  //   name: "Candy Sticks & Ice-Cream Sticks",
+  //   bannedCate: "Plastic Sticks",
+  //   category: "Sticks",
+  //   plasticImage: "photo-1501443762994-82bd5dace89a",
+  //   plasticImageAlt: "Disposable ice-cream and confectionery sticks",
+  //   productName: "ASUP Smooth Birchwood Candy & Ice-Cream Sticks",
+  //   productSlug: "sticks",
+  //   alternativeImage: "photo-1488900128323-21503983a07e",
+  //   alternativeImageAlt:
+  //     "Frozen desserts and confectionery served on smooth wooden sticks",
+  //   effects: [
+  //     "Small single-use plastic candy and ice-cream sticks easily escape municipal waste sorting and remain in soil for decades.",
+  //     "Frequently discarded outdoors around parks, schools, and street carts where they break into persistent microplastics.",
+  //   ],
+  //   benefit:
+  //     "Precision-polished, splinter-free wooden candy sticks and ice-cream sticks made from food-grade natural wood for confectionery and frozen dessert brands.",
+  // },
 
   // =========================================================================
   // RIGHT SIDE ITEMS (2 Items — Balanced with Left Side)
   // =========================================================================
+  // {
+  //   id: "plastic-packaging-films",
+  //   side: "right",
+  //   name: "Wrapping & Packing Films (Sweet Boxes & Invitation Cards)",
+  //   bannedCate: "Plastic Wrapping Films",
+  //   category: "Packaging & Wrapping Films",
+  //   plasticImage: "photo-1607344645866-009c320b63e0",
+  //   plasticImageAlt:
+  //     "Plastic wrapping and packing film around gift and sweet boxes",
+  //   productName: "ASUP Compostable Sweet Box & Card Wrapping Films",
+  //   productSlug: "packaging-wrapping-films",
+  //   alternativeImage: "photo-1513201099705-a9746e1e201f",
+  //   alternativeImageAlt:
+  //     "Festive sweet boxes and invitation cards wrapped in eco-friendly protective film",
+  //   effects: [
+  //     "Conventional plastic wrapping and packing films around sweet boxes and invitation cards tear once and persist in landfills.",
+  //     "Thin plastic films jam recycling machinery and blow easily into open storm drains during monsoon weather.",
+  //   ],
+  //   benefit:
+  //     "Clear, moisture-resistant biodegradable wrapping and packing films that protect mithai boxes and invitation cards while meeting plastic-ban regulations.",
+  // },
   {
-    id: "plastic-packaging-films",
+    id: "flags",
     side: "right",
-    name: "Wrapping & Packing Films (Sweet Boxes & Invitation Cards)",
-    bannedCate: "Plastic Wrapping Films",
-    category: "Packaging & Wrapping Films",
-    plasticImage: "photo-1607344645866-009c320b63e0",
-    plasticImageAlt:
-      "Plastic wrapping and packing film around gift and sweet boxes",
-    productName: "ASUP Compostable Sweet Box & Card Wrapping Films",
-    productSlug: "packaging-wrapping-films",
-    alternativeImage: "photo-1513201099705-a9746e1e201f",
-    alternativeImageAlt:
-      "Festive sweet boxes and invitation cards wrapped in eco-friendly protective film",
-    effects: [
-      "Conventional plastic wrapping and packing films around sweet boxes and invitation cards tear once and persist in landfills.",
-      "Thin plastic films jam recycling machinery and blow easily into open storm drains during monsoon weather.",
-    ],
-    benefit:
-      "Clear, moisture-resistant biodegradable wrapping and packing films that protect mithai boxes and invitation cards while meeting plastic-ban regulations.",
-  },
-  {
-    id: "plastic-flags",
-    side: "right",
-    name: "Plastic Flags",
+    name: "Flags",
     bannedCate: "Plastic Flags",
     category: "Flags",
     plasticImage: "photo-1532629345422-7515f3d16bb6",
