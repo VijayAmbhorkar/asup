@@ -112,7 +112,7 @@ export default function HeroSection() {
           effect="fade"
           fadeEffect={{ crossFade: true }}
           speed={750}
-          // autoplay={{ delay: 4200, disableOnInteraction: false }}
+          autoplay={{ delay: 4200, disableOnInteraction: false }}
           loop
           pagination={{ clickable: true }}
         >
