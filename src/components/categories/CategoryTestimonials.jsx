@@ -29,7 +29,7 @@ export default function CategoryTestimonials({ categorySlug, activeSubFilter }) 
           centeredSlides
           spaceBetween={24}
           speed={700}
-          autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          // autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
           pagination={{ clickable: true }}
           navigation
           breakpoints={{

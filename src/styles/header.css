@@ -15,7 +15,7 @@
 .asup-header__pill {
   position: relative;
   display: flex;
-  width: min(1360px, 100%);
+  width: min(1630px, 100%);
   min-width: 0;
   min-height: 72px;
   align-items: center;

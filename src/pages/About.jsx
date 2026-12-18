@@ -179,7 +179,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="about-facility section-pad">
+      {/* <section className="about-facility section-pad">
         <div className="container">
           <div className="about-section-heading about-section-heading--center gsap-fade-up">
             <p className="eyebrow"><span className="eyebrow__line" /> Manufacturing &amp; distribution hub</p>
@@ -232,7 +232,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <AboutVideoTestimonials />
 

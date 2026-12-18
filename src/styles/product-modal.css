@@ -79,7 +79,6 @@
   object-fit: cover;
 }
 
-
 .product-modal__badge,
 .product-modal__category {
   position: absolute;
@@ -126,7 +125,9 @@
   border-radius: 9px;
   background: #edf0ea;
   cursor: pointer;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .product-modal__thumbnails button img {
@@ -343,7 +344,7 @@
 
 .product-modal__field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 10px;
   margin-bottom: 10px;
 }
@@ -457,26 +458,50 @@
 }
 
 @keyframes productModalBackdropIn {
-  from { opacity: 0; backdrop-filter: blur(0); }
-  to { opacity: 1; backdrop-filter: blur(6px); }
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(6px);
+  }
 }
 
 @keyframes productModalBackdropOut {
-  to { opacity: 0; backdrop-filter: blur(0); }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
 }
 
 @keyframes productModalDialogIn {
-  from { opacity: 0; transform: translateY(24px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes productModalDialogOut {
-  to { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
 }
 
 @keyframes productModalFormIn {
-  from { opacity: 0; transform: translateX(8px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @media (max-width: 700px) {
@@ -514,9 +539,5 @@
   .product-modal__close {
     top: 10px;
     right: 10px;
-  }
-
-  .product-modal__field-row {
-    grid-template-columns: 1fr;
   }
 }

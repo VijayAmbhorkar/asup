@@ -189,7 +189,8 @@ export const productCategories = PRODUCT_CATEGORIES.filter(
 
 export function getCategoryPathForProductCategory(productSlug) {
   const matchingCollection = Object.values(CATEGORY_COLLECTIONS).find(
-    (collection) => collection.subFilters.some((filter) => filter.slug === productSlug),
+    (collection) =>
+      collection.subFilters.some((filter) => filter.slug === productSlug),
   );
   const matchingFilter = matchingCollection?.subFilters.find(
     (filter) => filter.slug === productSlug,
@@ -251,12 +252,12 @@ const clientModules = import.meta.glob(
   {
     eager: true,
     import: "default",
-  }
+  },
 );
 
 export const MARQUEE_SAMPLE_IMAGES = Object.entries(clientModules)
   .sort(([pathA], [pathB]) =>
-    pathA.localeCompare(pathB, undefined, { numeric: true })
+    pathA.localeCompare(pathB, undefined, { numeric: true }),
   )
   .map(([, src], index) => ({
     image: src,
@@ -427,7 +428,24 @@ export const ABOUT_VIDEO_TESTIMONIALS = [
       { value: "2.0 Tonnes", label: "Eco alternatives supplied" },
       { value: "0.8 Tonnes", label: "Carbon footprint reduced" },
     ],
-    quote: "Working with ASUP has helped us take a more structured and sustainable approach to waste management. Their innovative solutions have given us a better way to manage waste while contributing towards a cleaner environment.",
+    quote:
+      "Working with ASUP has helped us take a more structured and sustainable approach to waste management. Their innovative solutions have given us a better way to manage waste while contributing towards a cleaner environment.",
+    authorName: "Karan Gupta",
+    authorRole: "CTO, Shift",
+    authorAvatar: "photo-1500648767791-00dcc994a43e",
+    storyLink: "/contact",
+  },
+  {
+    id: "waste-recovery-story",
+    videoSrc: bannedVideo,
+    posterImage: "photo-1532996122724-e3c354a0b15b",
+    stats: [
+      { value: "2.5 Tonnes", label: "Plastic waste avoided" },
+      { value: "2.0 Tonnes", label: "Eco alternatives supplied" },
+      { value: "0.8 Tonnes", label: "Carbon footprint reduced" },
+    ],
+    quote:
+      "Working with ASUP has helped us take a more structured and sustainable approach to waste management. Their innovative solutions have given us a better way to manage waste while contributing towards a cleaner environment.",
     authorName: "Karan Gupta",
     authorRole: "CTO, Shift",
     authorAvatar: "photo-1500648767791-00dcc994a43e",
@@ -437,32 +455,128 @@ export const ABOUT_VIDEO_TESTIMONIALS = [
 
 export const CATEGORY_TESTIMONIALS = {
   cutlery: [
-    { id: "cutlery-1", quote: "The wooden cutlery feels sturdy and arrives neatly packed for our daily takeaway orders.", authorName: "Riya Shah", authorRole: "Cafe Owner, Surat", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
-    { id: "cutlery-2", quote: "A practical switch for our restaurant without affecting presentation or service quality.", authorName: "Neel Patel", authorRole: "Restaurant Manager", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
-    { id: "cutlery-3", quote: "Bulk cartons are consistent and the team responds quickly when we need product guidance.", authorName: "Mira Joshi", authorRole: "Cloud Kitchen", avatar: "photo-1534528741775-53994a69daeb", rating: 5 },
+    {
+      id: "cutlery-1",
+      quote:
+        "The wooden cutlery feels sturdy and arrives neatly packed for our daily takeaway orders.",
+      authorName: "Riya Shah",
+      authorRole: "Cafe Owner, Surat",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "cutlery-2",
+      quote:
+        "A practical switch for our restaurant without affecting presentation or service quality.",
+      authorName: "Neel Patel",
+      authorRole: "Restaurant Manager",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "cutlery-3",
+      quote:
+        "Bulk cartons are consistent and the team responds quickly when we need product guidance.",
+      authorName: "Mira Joshi",
+      authorRole: "Cloud Kitchen",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
   ],
   spoons: [
-    { id: "spoons-1", quote: "The spoons are smooth, strong and work well for desserts and tasting portions.", authorName: "Aarav Mehta", authorRole: "Dessert Brand", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
-    { id: "spoons-2", quote: "Easy to order in bulk and reliable for consistent takeaway packaging.", authorName: "Isha Patel", authorRole: "Cafe Founder", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+    {
+      id: "spoons-1",
+      quote:
+        "The spoons are smooth, strong and work well for desserts and tasting portions.",
+      authorName: "Aarav Mehta",
+      authorRole: "Dessert Brand",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "spoons-2",
+      quote:
+        "Easy to order in bulk and reliable for consistent takeaway packaging.",
+      authorName: "Isha Patel",
+      authorRole: "Cafe Founder",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
   ],
   forks: [
-    { id: "forks-1", quote: "Comfortable wooden forks that hold up well through busy meal-service hours.", authorName: "Jay Desai", authorRole: "Catering Partner", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+    {
+      id: "forks-1",
+      quote:
+        "Comfortable wooden forks that hold up well through busy meal-service hours.",
+      authorName: "Jay Desai",
+      authorRole: "Catering Partner",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
   ],
   knives: [
-    { id: "knives-1", quote: "Useful for bakery portions and soft foods, with a clean natural finish.", authorName: "Naina Shah", authorRole: "Bakery Owner", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+    {
+      id: "knives-1",
+      quote:
+        "Useful for bakery portions and soft foods, with a clean natural finish.",
+      authorName: "Naina Shah",
+      authorRole: "Bakery Owner",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
   ],
   straws: [
-    { id: "straws-1", quote: "A strong alternative for cold drinks and juice counters across our outlets.", authorName: "Dev Rana", authorRole: "Beverage Retailer", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+    {
+      id: "straws-1",
+      quote:
+        "A strong alternative for cold drinks and juice counters across our outlets.",
+      authorName: "Dev Rana",
+      authorRole: "Beverage Retailer",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
   ],
   stirrers: [
-    { id: "stirrers-1", quote: "Smooth stirrers that are easy to stock and work consistently at our cafe counter.", authorName: "Kavya Modi", authorRole: "Cafe Operations", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+    {
+      id: "stirrers-1",
+      quote:
+        "Smooth stirrers that are easy to stock and work consistently at our cafe counter.",
+      authorName: "Kavya Modi",
+      authorRole: "Cafe Operations",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
   ],
   flags: [
-    { id: "flags-1", quote: "Custom flag picks add a polished finish to burgers and catering platters.", authorName: "Harsh Patel", authorRole: "QSR Partner", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
-    { id: "flags-2", quote: "The bottle exchange option is clear and easy for our team to coordinate.", authorName: "Anjali Shah", authorRole: "Event Planner", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+    {
+      id: "flags-1",
+      quote:
+        "Custom flag picks add a polished finish to burgers and catering platters.",
+      authorName: "Harsh Patel",
+      authorRole: "QSR Partner",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "flags-2",
+      quote:
+        "The bottle exchange option is clear and easy for our team to coordinate.",
+      authorName: "Anjali Shah",
+      authorRole: "Event Planner",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
   ],
   default: [
-    { id: "default-1", quote: "ASUP made sourcing practical alternatives straightforward for our repeat bulk orders.", authorName: "ASUP Customer", authorRole: "B2B Partner", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+    {
+      id: "default-1",
+      quote:
+        "ASUP made sourcing practical alternatives straightforward for our repeat bulk orders.",
+      authorName: "ASUP Customer",
+      authorRole: "B2B Partner",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
   ],
 };
 
@@ -1032,7 +1146,9 @@ export const PRODUCTS_CATALOG = productVariants.flatMap((product) => {
     product.subCategorySlug || slugifyCategory(product.category);
   const inferredCollection = Object.values(CATEGORY_COLLECTIONS).find(
     (categoryCollection) =>
-      categoryCollection.subFilters.some((filter) => filter.slug === subCategorySlug),
+      categoryCollection.subFilters.some(
+        (filter) => filter.slug === subCategorySlug,
+      ),
   );
   const parentCategorySlug =
     product.parentCategorySlug || inferredCollection?.slug;
@@ -1050,29 +1166,35 @@ export const PRODUCTS_CATALOG = productVariants.flatMap((product) => {
 
   if (!subFilter) return [];
 
-  return [{
-    ...product,
-    parentCategorySlug,
-    subCategorySlug,
-    categorySlug: subCategorySlug,
-    categoryLabel: subFilter.label,
-    modalType: product.modalType || (parentCategorySlug === "flags" ? "bottle-exchange" : "custom-logo"),
-    gallery: Array.isArray(product.gallery) && product.gallery.length >= 3
-      ? product.gallery.slice(0, 3)
-      : [product.image, product.image, product.image],
-    shortSummary: product.shortSummary || product.description,
-    sizesAvailable: product.sizesAvailable || product.availableSizes.join(", "),
-    idealFor:
-      product.idealFor ||
-      categoryUseCases[legacyCategory?.group] ||
-      `Restaurants, caterers, food brands, and distributors`,
-    compliance:
-      product.compliance ||
-      "Confirm current product-specific plastic-ban and material documentation before ordering.",
-    whatsappText:
-      product.whatsappText ||
-      `Hello ASUP Surat, I want to inquire about ${product.name}. Please share details.`,
-  }];
+  return [
+    {
+      ...product,
+      parentCategorySlug,
+      subCategorySlug,
+      categorySlug: subCategorySlug,
+      categoryLabel: subFilter.label,
+      modalType:
+        product.modalType ||
+        (parentCategorySlug === "flags" ? "bottle-exchange" : "custom-logo"),
+      gallery:
+        Array.isArray(product.gallery) && product.gallery.length >= 3
+          ? product.gallery.slice(0, 3)
+          : [product.image, product.image, product.image],
+      shortSummary: product.shortSummary || product.description,
+      sizesAvailable:
+        product.sizesAvailable || product.availableSizes.join(", "),
+      idealFor:
+        product.idealFor ||
+        categoryUseCases[legacyCategory?.group] ||
+        `Restaurants, caterers, food brands, and distributors`,
+      compliance:
+        product.compliance ||
+        "Confirm current product-specific plastic-ban and material documentation before ordering.",
+      whatsappText:
+        product.whatsappText ||
+        `Hello ASUP Surat, I want to inquire about ${product.name}. Please share details.`,
+    },
+  ];
 });
 
 export const productCatalog = PRODUCTS_CATALOG;

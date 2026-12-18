@@ -1,6 +1,6 @@
 .about-video-testimonials {
   padding: 30px 24px 48px;
-  background: #0f2944;
+  /* background: #0f2944; */
   color: #fff;
 }
 
@@ -10,8 +10,8 @@
 }
 
 .about-video-testimonials h2 {
-  margin: 0 0 24px;
-  color: #fff;
+  text-align: center;
+  color: #0f2944;
   text-align: center;
 }
 
@@ -54,7 +54,7 @@
 
 .about-video-testimonial__stats {
   display: grid;
-  grid-template-rows: repeat(3, 1fr);
+  /* grid-template-rows: repeat(3, 1fr); */
   background: #f39c12;
   color: #0f2944;
 }
@@ -132,27 +132,29 @@
   display: flex;
   justify-content: center;
   margin-top: 18px;
+  gap: 8px;
 }
 
 .about-video-testimonials__controls button {
   display: grid;
-  width: 54px;
-  height: 48px;
   place-items: center;
-  border: 0;
   color: #0f2944;
   background: #fff;
+  border: 0;
   cursor: pointer;
+  box-shadow: 0px 0px 3px #163451;
+  border-radius: 50%;
+  padding: 5px;
 }
 
-.about-video-testimonials__controls button:first-child {
-  border-right: 1px solid #dfe4eb;
-}
-
-@media (max-width: 700px) {
+@media (max-width: 576px) {
   .about-video-testimonial {
     width: 100%;
     grid-template-columns: 1fr;
+  }
+
+  .about-video-testimonial__stats div {
+    padding: 5px;
   }
 
   .about-video-testimonial__video {

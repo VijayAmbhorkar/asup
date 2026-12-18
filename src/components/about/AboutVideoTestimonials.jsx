@@ -54,7 +54,7 @@ export default function AboutVideoTestimonials() {
           modules={[Autoplay, Navigation]}
           loop
           speed={700}
-          autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          autoplay={{ delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }}
           navigation={{ prevEl: '.about-testi-prev', nextEl: '.about-testi-next' }}
           onSwiper={(swiper) => { swiperRef.current = swiper; }}
           onSlideChange={() => {

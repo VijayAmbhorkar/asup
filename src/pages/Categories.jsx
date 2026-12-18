@@ -487,7 +487,7 @@ export default function Categories() {
 
       <CategoryTestimonials categorySlug={categorySlug} activeSubFilter={activeSubFilter} />
 
-      <section className="categories-bottom-cta" aria-labelledby="categories-cta-title">
+      {/* <section className="categories-bottom-cta" aria-labelledby="categories-cta-title">
         <div className="container categories-bottom-cta__inner">
           <div className="gsap-from-left">
             <p className="eyebrow"><span className="eyebrow__line" /> Business and custom orders</p>
@@ -499,7 +499,7 @@ export default function Categories() {
             </Link>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <ProductQuickViewModal
         product={selectedProduct}
