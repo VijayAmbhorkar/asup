@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Clock3,
@@ -12,15 +12,9 @@ import Breadcrumb from '../components/common/Breadcrumb.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { createWhatsAppUrl } from '../data/asupData.js';
 import useGsapScroll from '../hooks/useGsapScroll.js';
+import usePageSeo from '../hooks/usePageSeo.js';
+import { validateMobileNumber } from '../utils/validation.js';
 import '../styles/contact.css';
-
-/* Validate 10-digit mobile: +91 must start with 6–9, others strictly 10 digits */
-function validatePhone(dialCode, digits) {
-  if (dialCode === '+91') {
-    return /^[6-9]\d{9}$/.test(digits);
-  }
-  return /^\d{10}$/.test(digits);
-}
 
 export default function Contact() {
   const pageRef = useRef(null);
@@ -36,67 +30,44 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
   useGsapScroll(pageRef);
+  usePageSeo({
+    title: contactCopy.title,
+    description: contactCopy.description,
+    canonicalPath: '/contact',
+  });
 
   function updatePhone(nextPhone) {
     setPhone(nextPhone);
     setSubmitted(false);
     setConfirmationUrl('');
-    // Clear error as soon as the number becomes valid
-    if (validatePhone(nextPhone.dialCode, nextPhone.phone)) {
+    if (validateMobileNumber(nextPhone.dialCode, nextPhone.phone)) {
       setPhoneError('');
     }
   }
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    const previousDescription = descriptionMeta?.getAttribute('content');
-    const createdMeta = !descriptionMeta;
-    const meta = descriptionMeta || document.createElement('meta');
-
-    if (createdMeta) {
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-
-    document.title = contactCopy.title;
-    meta.setAttribute('content', contactCopy.description);
-
-    return () => {
-      document.title = previousTitle;
-      if (createdMeta) {
-        meta.remove();
-      } else {
-        meta.setAttribute('content', previousDescription || '');
-      }
-    };
-  }, [contactCopy.title, contactCopy.description]);
-
   function handleSubmit(event) {
     event.preventDefault();
 
-    const cleanPhone = phone.phone.replace(/\D/g, '');
-    if (!validatePhone(phone.dialCode, cleanPhone)) {
+    const cleanPhone = validateMobileNumber(phone.dialCode, phone.phone);
+    if (!cleanPhone) {
       setPhoneError('Please enter a valid 10-digit mobile number.');
       return;
     }
     setPhoneError('');
 
-    const formData    = new FormData(event.currentTarget);
-    const name        = formData.get('name')?.trim() ?? '';
-    const business    = formData.get('business')?.trim() ?? '';
-    const inquiryType = formData.get('inquiryType')?.trim() ?? '';
-    const category    = formData.get('productInterest')?.trim() ?? '';
-    const message     = formData.get('message')?.trim() ?? '';
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get('name')?.trim() ?? '';
+    const business = formData.get('business')?.trim() ?? '';
+    const category = formData.get('productInterest')?.trim() ?? '';
+    const message = formData.get('message')?.trim() ?? '';
 
     const messageLines = [
       'Hello ASUP Surat, I would like to submit an inquiry:',
-      name        && `• Name: ${name}`,
-      business    && `• Business / Shop: ${business}`,
+      name && `• Name: ${name}`,
+      business && `• Business / Shop: ${business}`,
       `• Mobile: ${phone.dialCode} ${cleanPhone}`,
-      // inquiryType && `• Inquiry Type: ${inquiryType}`,
-      category    && `• Product Category: ${category}`,
-      message     && `• Requirement / Message: ${message}`,
+      category && `• Product Category: ${category}`,
+      message && `• Requirement / Message: ${message}`,
     ].filter(Boolean);
 
     const whatsappUrl = createWhatsAppUrl(
@@ -238,16 +209,6 @@ export default function Contact() {
                     phoneError={phoneError}
                   />
                 </div>
-                {/* <label>
-                  Inquiry Type
-                  <select name="inquiryType" defaultValue="" required>
-                    <option value="" disabled>Select an enquiry type</option>
-                    <option>Bulk B2B Order</option>
-                    <option>Request Sample Kit</option>
-                    <option>Custom Flags / Branding</option>
-                    <option>Home / Event Pack</option>
-                  </select>
-                </label> */}
                 <label className="contact-form__full">
                   Product Interest
                   <select name="productInterest" defaultValue="" required>

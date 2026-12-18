@@ -15,7 +15,7 @@ export default function App() {
         <Route path="categories/:categorySlug" element={<Categories />} />
         <Route path="products" element={<Navigate to="/categories/cutlery" replace />} />
         <Route path="contact" element={<Contact />} />
-        <Route path="*" element={<Home />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   );

@@ -7,6 +7,7 @@ import {
   MapPin,
   MessageCircle,
 } from "lucide-react";
+import { PiYoutubeLogoBold } from "react-icons/pi";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useSiteData } from "../../context/SiteDataContext.jsx";
@@ -112,7 +113,7 @@ export default function Footer() {
 
       <div className="footer-main">
         <div className="footer-brand">
-          <Link className="brand brand--footer" to="/">
+          <Link className="brand brand--footer" to="/" aria-label="ASUP home">
             <img
               src={Logo}
               alt="ASUP - Alternative To Single Use Plastic"
@@ -129,7 +130,7 @@ export default function Footer() {
               href="https://www.instagram.com/"
               aria-label="ASUP Instagram"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <Instagram size={17} />
             </a>
@@ -137,7 +138,7 @@ export default function Footer() {
               href="https://www.facebook.com/"
               aria-label="ASUP Facebook"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <Facebook size={17} />
             </a>
@@ -145,7 +146,15 @@ export default function Footer() {
               href="https://www.linkedin.com/"
               aria-label="ASUP LinkedIn"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+            >
+              <PiYoutubeLogoBold size={17} />
+            </a>
+            <a
+              href="https://www.linkedin.com/"
+              aria-label="ASUP LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Linkedin size={17} />
             </a>
@@ -154,11 +163,13 @@ export default function Footer() {
 
         <div className="footer-column">
           <h3>Quick links</h3>
-          {navigation.map((item) => (
-            <Link key={item.to} to={item.to}>
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) =>
+            item.label === "Our Categories" ? null : (
+              <Link key={item.to} to={item.to}>
+                {item.label}
+              </Link>
+            ),
+          )}
         </div>
 
         <div className="footer-column footer-column--categories">

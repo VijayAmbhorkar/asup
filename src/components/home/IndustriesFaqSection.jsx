@@ -1,13 +1,11 @@
-import { Building2, Coffee, Heart, IceCream, MapPin, Package, Sparkles } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { useSiteData } from '../../context/SiteDataContext.jsx';
-
-const industryIcons = [Coffee, Package, Sparkles, IceCream, Building2, Heart];
 
 export default function IndustriesFaqSection() {
   const [openFaq, setOpenFaq] = useState(0);
   const { siteData } = useSiteData();
-  const { faqs, industries } = siteData;
+  const { faqs } = siteData;
 
   return (
     <section className="industries-faq section-pad">
@@ -71,7 +69,7 @@ export default function IndustriesFaqSection() {
               <p className="eyebrow">Our home base</p>
               <h3>ASUP Factory,<br />Surat, Gujarat, India</h3>
               <p>Rooted in Surat, supplying wholesale and retail orders across the country.</p>
-              <a className="button button--primary" href="https://maps.google.com/?q=Surat%2C+Gujarat%2C+India" target="_blank" rel="noreferrer">Get directions <MapPin size={15} /></a>
+              <a className="button button--primary" href="https://maps.google.com/?q=Surat%2C+Gujarat%2C+India" target="_blank" rel="noopener noreferrer">Get directions <MapPin size={15} /></a>
             </div>
           </aside>
         </div>

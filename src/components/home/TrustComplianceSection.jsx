@@ -1,15 +1,10 @@
 import {
-  ArrowUpRight,
-  BadgeCheck,
   Leaf,
   MessageCircle,
   PackageCheck,
   ShieldCheck,
-  Sparkles,
   Truck,
 } from "lucide-react";
-import { Link } from "react-router-dom";
-import { complianceBadges } from "../../data/asupData.js";
 
 const trustFeatures = [
   {

@@ -4,9 +4,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "react-router-dom";
 import { useSiteData } from "../../context/SiteDataContext.jsx";
 import {
-  createWhatsAppUrl,
   HERO_RIGHT_SLIDES,
-  unsplashImage,
+  resolveImageUrl,
 } from "../../data/asupData.js";
 import bannedVideo from "../../assets/videos/banned.mp4";
 import "swiper/css";
@@ -16,11 +15,6 @@ import "swiper/css/pagination";
 export default function HeroSection() {
   const { siteData } = useSiteData();
   const { home } = siteData.pageCopy;
-  const { whatsappNumber } = siteData.settings;
-  const sampleKitUrl = createWhatsAppUrl(
-    "Hello ASUP Surat, I would like to request a sample kit for your tableware and food-stick range. Please share the next steps.",
-    whatsappNumber,
-  );
 
   return (
     <section className="hero-section" aria-label="ASUP eco-friendly tableware">
@@ -129,7 +123,7 @@ export default function HeroSection() {
                 role="group"
                 aria-label={`${index + 1} of ${HERO_RIGHT_SLIDES.length}: ${slide.imageAlt}`}
                 style={{
-                  backgroundImage: `linear-gradient(90deg, rgb(246 248 250 / 65%) 0%, rgb(246 248 250 / 60%) 45%, rgb(246 248 250 / 0%) 100%),  url("${unsplashImage(slide.image, 1200)}")`,
+                  backgroundImage: `linear-gradient(90deg, rgb(246 248 250 / 65%) 0%, rgb(246 248 250 / 60%) 45%, rgb(246 248 250 / 0%) 100%),  url("${resolveImageUrl(slide.image, 1200)}")`,
                 }}
               >
                 <div className="hero-right__content">

@@ -1,6 +1,13 @@
 import iceCreamStickImg from "../assets/images/hero-slider/ice-cream-stick.webp";
 import bannedVideo from "../assets/videos/banned.mp4";
 
+export const SITE_URL = "https://asup.in";
+export const ADMIN_WHATSAPP = "916355540109";
+
+// Admin: Replace or upload your PDF brochure at public/brochure/ASUP-Brochure.pdf
+export const BROCHURE_PDF_URL = "/brochure/ASUP-Brochure.pdf";
+export const BROCHURE_DOWNLOAD_NAME = "ASUP-Brochure.pdf";
+
 export const CATEGORY_COLLECTIONS = {
   cutlery: {
     slug: "cutlery",
@@ -27,12 +34,11 @@ export const CATEGORY_COLLECTIONS = {
     navDescription: "Food-safe presentation flags & picks",
     heroTitle: "Food-Safe Presentation Flags & Picks",
     heroSubtitle:
-      "Sturdy, CPCB-compliant food flags and decorative picks for burgers, sandwiches, bakery platters, and catering events.",
+      "Sturdy, customisable flags and decorative picks for burgers, sandwiches, bakery platters, and catering events.",
     heroImage: "photo-1555939594-58d7cb561ad1",
     subFilters: [
       { slug: "all", label: "All Flags & Picks" },
       { slug: "plastic-flags", label: "Plastic Flags" },
-      { slug: "wooden-food-flags", label: "Eco Paper & Wooden Flags" },
     ],
   },
 };
@@ -40,7 +46,7 @@ export const CATEGORY_COLLECTIONS = {
 export const navigation = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "Our Categories", to: "/categories/cutlery", categoryMenu: true },
+  { label: "Our Categories", to: " ", categoryMenu: true },
   { label: "Contact Us", to: "/contact" },
 ];
 
@@ -94,100 +100,44 @@ export const PRODUCT_CATEGORIES = [
     image: "photo-1514228742587-6b1558fcca3d",
     imageAlt: "Hot drinks ready for a cafe counter",
   },
-  // {
-  //   id: 6,
-  //   name: "Plates",
-  //   slug: "plates",
-  //   group: "Tableware",
-  //   description:
-  //     "Heavy-duty bagasse round & compartment plates for hot gravies.",
-  //   image: "photo-1603199506016-b9a594b593c0",
-  //   imageAlt: "Natural fibre disposable plates set for a meal",
-  // },
   {
-    id: 7,
-    name: "Cups",
-    slug: "cups",
-    group: "Tableware",
-    description: "Leak-proof hot masala chai & coffee cups.",
-    image: "photo-1514228742587-6b1558fcca3d",
-    imageAlt: "Reusable style cups arranged on a table",
-  },
-  {
-    id: 8,
-    name: "Glasses",
-    slug: "glasses",
-    group: "Tableware",
-    description: "Sturdy cold drink & juice glasses for events and stalls.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Fresh drinks in clear glasses",
-  },
-  {
-    id: 9,
-    name: "Trays",
-    slug: "trays",
-    group: "Tableware",
-    description:
-      "Multi-compartment meal trays for cloud kitchens and catering.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Prepared meal suitable for a compartment tray",
-  },
-  {
-    id: 10,
+    id: 6,
     name: "Candy Sticks",
     slug: "candy-sticks",
-    group: "Sticks",
+    group: "Cutlery",
     description: "Precision-finished sticks for confectionery and lollipops.",
     image: "photo-1499195333224-3ce974eecb47",
     imageAlt: "Candy and confectionery assortment",
   },
   {
-    id: 11,
+    id: 7,
     name: "Ice-Cream Sticks",
     slug: "ice-cream-sticks",
-    group: "Sticks",
+    group: "Cutlery",
     description:
       "Food-grade, smooth-finish sticks for kulfi & ice-cream brands.",
     image: "photo-1488900128323-21503983a07e",
     imageAlt: "Colourful ice cream ready for serving",
   },
   {
-    id: 12,
-    name: "Wrapping & Packing Films",
-    slug: "wrapping-packing-films",
-    group: "Packaging & Wrapping Films",
-    subtitle: "For sweet boxes & invitation cards",
-    description:
-      "Clear wrapping films for sweet boxes, confectionery, and invitation cards.",
-    image: "photo-1603199506016-b9a594b593c0",
-    imageAlt: "Confectionery and gift packaging prepared for dispatch",
-  },
-  {
-    id: 13,
+    id: 8,
     name: "Flags",
     slug: "flags",
     group: "Flags",
     description:
-      "Customisable food flags and picks for burgers, sandwiches, and platters.",
+      "Customisable flags and picks for burgers, sandwiches, and platters.",
     image: "photo-1555939594-58d7cb561ad1",
     imageAlt: "Food platter set out for an event",
   },
 ];
 
-export const PRODUCT_GROUPS = [
-  "All Category",
-  "Cutlery",
-  "Tableware",
-  "Sticks",
-  "Packaging & Wrapping Films",
-  "Flags",
-];
+export const PRODUCT_GROUPS = ["All Category", "Cutlery", "Flags"];
 
 export const productCategories = PRODUCT_CATEGORIES.filter(
   (category) => category.slug !== "all",
 );
 
-export function getCategoryPathForProductCategory(productSlug) {
+export function getCategoryLinkForProductCategory(productSlug) {
   const matchingCollection = Object.values(CATEGORY_COLLECTIONS).find(
     (collection) =>
       collection.subFilters.some((filter) => filter.slug === productSlug),
@@ -196,23 +146,33 @@ export function getCategoryPathForProductCategory(productSlug) {
     (filter) => filter.slug === productSlug,
   );
   if (matchingCollection && matchingFilter) {
-    return `/categories/${matchingCollection.slug}`;
+    return {
+      to: `/categories/${matchingCollection.slug}`,
+      state:
+        matchingFilter.slug !== "all"
+          ? { initialSubFilter: matchingFilter.slug }
+          : undefined,
+    };
   }
   if (productSlug === "flags") {
-    return "/categories/flags";
+    return { to: "/categories/flags", state: undefined };
   }
   const defaultCollection = Object.values(CATEGORY_COLLECTIONS)[0];
-  return `/categories/${defaultCollection.slug}`;
+  return { to: `/categories/${defaultCollection.slug}`, state: undefined };
+}
+
+export function getCategoryPathForProductCategory(productSlug) {
+  return getCategoryLinkForProductCategory(productSlug).to;
 }
 
 export const HERO_RIGHT_SLIDES = [
   {
     badge: "CPCB PLASTIC-BAN COMPLIANT",
-    title: "Plastic-Ban Compliant Tableware Supplied From Surat Across India",
+    title: "Wooden Cutlery, Straws & Stirrers Supplied From Surat Across India",
     description:
-      "Heavy-duty bagasse plates, leak-proof cups, and meal trays built to hold hot Indian gravies and boiling masala chai without sagging.",
-    image: "photo-1603199506016-b9a594b593c0",
-    imageAlt: "Bagasse tableware set for a prepared Indian meal",
+      "Splinter-free wooden forks, spoons, knives, drinking straws, and beverage stirrers built for dine-in service, cafes, and takeaway orders.",
+    image: "photo-1547592180-85f173990554",
+    imageAlt: "Wooden cutlery beside a prepared Indian meal",
   },
   {
     badge: "CONFECTIONERY & DAIRY GRADE",
@@ -220,33 +180,10 @@ export const HERO_RIGHT_SLIDES = [
     description:
       "Precision-polished, food-grade birchwood candy and ice-cream sticks—supplied in bulk cartons to dairies, kulfi makers, and confectionery brands across India.",
     image: iceCreamStickImg,
-    imageAlt: "SMOOTH-FINISH CANDY & ICE-CREAM STICKS FOR EVERY SCOOP AND BITE",
+    imageAlt: "Smooth-finish candy and ice-cream sticks",
   },
-  // {
-  //   badge: "WOODEN & BIO CUTLERY",
-  //   title: "Splinter-Free Forks, Spoons, Knives, Straws & Stirrers",
-  //   description:
-  //     "Smooth-finished wooden cutlery and thick drinking straws engineered for dine-in restaurants, cloud kitchens, and takeaway orders.",
-  //   image: "photo-1547592180-85f173990554",
-  //   imageAlt: "Wooden cutlery beside a meal ready to serve",
-  // },
-  // {
-  //   badge: "FESTIVE & COMMERCIAL PACKAGING",
-  //   title: "Compostable Wrapping Films for Sweet Boxes & Invitation Cards",
-  //   description:
-  //     "Clear, moisture-resistant biodegradable wrapping films that protect mithai boxes and wedding cards while meeting plastic-ban norms.",
-  //   image: "photo-1499195333224-3ce974eecb47",
-  //   imageAlt: "Sweets arranged for festive packaging",
-  // },
-  // {
-  //   badge: "FOOD PRESENTATION & CATERING",
-  //   title: "Eco-Friendly Food Flags & Picks for Cafes and Caterers",
-  //   description:
-  //     "Sturdy wooden skewers with customizable paper flags that stay firm in hot burgers, sandwiches, and catering platters.",
-  //   image: "photo-1555939594-58d7cb561ad1",
-  //   imageAlt: "Catering platter presented with food flags and picks",
-  // },
 ];
+
 const clientModules = import.meta.glob(
   "../assets/images/clients/*.{png,jpg,jpeg,svg,webp}",
   {
@@ -266,9 +203,6 @@ export const MARQUEE_SAMPLE_IMAGES = Object.entries(clientModules)
   }));
 
 export const PLASTIC_IMPACT_ITEMS = [
-  // =========================================================================
-  // LEFT SIDE ITEMS (3 Items)
-  // =========================================================================
   {
     id: "plastic-cutlery",
     side: "left",
@@ -277,7 +211,7 @@ export const PLASTIC_IMPACT_ITEMS = [
     category: "Cutlery",
     plasticImage: "photo-1584346133934-a3afd2a33c4c",
     plasticImageAlt: "Single-use disposable plastic cutlery, spoons and straws",
-    productName: "ASUP Wooden Forks, Spoons, Knives, Straws & Stirrers",
+    productName: "ASUP Wooden Cutlery, Straws & Food Sticks",
     productSlug: "cutlery",
     targetPath: "/categories/cutlery",
     alternativeImage: "photo-1547592180-85f173990554",
@@ -288,76 +222,8 @@ export const PLASTIC_IMPACT_ITEMS = [
       "Lightweight discarded straws and stirrers slip through waste collection, clogging local drains and polluting soil.",
     ],
     benefit:
-      "Smooth, splinter-free wooden forks, spoons, knives, stirrers, and thick drinking straws built for dependable dine-in, beverage, and takeaway service.",
+      "Smooth, splinter-free wooden forks, spoons, knives, stirrers, drinking straws, candy sticks, and ice-cream sticks built for dependable food service.",
   },
-  // {
-  //   id: "plastic-tableware",
-  //   side: "left",
-  //   name: "Plates, Cups, Glasses & Trays",
-  //   bannedCate: "Plastic Tableware",
-  //   category: "Tableware",
-  //   plasticImage: "photo-1611284446314-60a58ac0deb9",
-  //   plasticImageAlt:
-  //     "Disposable single-use plastic plates, cups and takeaway containers",
-  //   productName: "ASUP Bagasse Plates, Cups, Glasses & Meal Trays",
-  //   productSlug: "tableware",
-  //   targetPath: "/categories/cutlery",
-  //   alternativeImage: "photo-1603199506016-b9a594b593c0",
-  //   alternativeImageAlt:
-  //     "Natural bagasse fibre plates, cups, glasses and meal trays for food service",
-  //   effects: [
-  //     "Thin plastic plates, cups, glasses, and trays bend or leach chemicals under piping-hot Indian gravies, dal, and boiling masala chai.",
-  //     "Food-soiled disposable plasticware is difficult to sort for recycling and often ends up in open landfills.",
-  //   ],
-  //   benefit:
-  //     "Heavy-duty moulded sugarcane bagasse plates, meal trays, leak-resistant cups, and sturdy glasses engineered to hold hot curries and cold drinks without sagging.",
-  // },
-  // {
-  //   id: "plastic-sticks",
-  //   side: "left",
-  //   name: "Candy Sticks & Ice-Cream Sticks",
-  //   bannedCate: "Plastic Sticks",
-  //   category: "Sticks",
-  //   plasticImage: "photo-1501443762994-82bd5dace89a",
-  //   plasticImageAlt: "Disposable ice-cream and confectionery sticks",
-  //   productName: "ASUP Smooth Birchwood Candy & Ice-Cream Sticks",
-  //   productSlug: "sticks",
-  //   alternativeImage: "photo-1488900128323-21503983a07e",
-  //   alternativeImageAlt:
-  //     "Frozen desserts and confectionery served on smooth wooden sticks",
-  //   effects: [
-  //     "Small single-use plastic candy and ice-cream sticks easily escape municipal waste sorting and remain in soil for decades.",
-  //     "Frequently discarded outdoors around parks, schools, and street carts where they break into persistent microplastics.",
-  //   ],
-  //   benefit:
-  //     "Precision-polished, splinter-free wooden candy sticks and ice-cream sticks made from food-grade natural wood for confectionery and frozen dessert brands.",
-  // },
-
-  // =========================================================================
-  // RIGHT SIDE ITEMS (2 Items — Balanced with Left Side)
-  // =========================================================================
-  // {
-  //   id: "plastic-packaging-films",
-  //   side: "right",
-  //   name: "Wrapping & Packing Films (Sweet Boxes & Invitation Cards)",
-  //   bannedCate: "Plastic Wrapping Films",
-  //   category: "Packaging & Wrapping Films",
-  //   plasticImage: "photo-1607344645866-009c320b63e0",
-  //   plasticImageAlt:
-  //     "Plastic wrapping and packing film around gift and sweet boxes",
-  //   productName: "ASUP Compostable Sweet Box & Card Wrapping Films",
-  //   productSlug: "packaging-wrapping-films",
-  //   targetPath: "/categories/cutlery",
-  //   alternativeImage: "photo-1513201099705-a9746e1e201f",
-  //   alternativeImageAlt:
-  //     "Festive sweet boxes and invitation cards wrapped in eco-friendly protective film",
-  //   effects: [
-  //     "Conventional plastic wrapping and packing films around sweet boxes and invitation cards tear once and persist in landfills.",
-  //     "Thin plastic films jam recycling machinery and blow easily into open storm drains during monsoon weather.",
-  //   ],
-  //   benefit:
-  //     "Clear, moisture-resistant biodegradable wrapping and packing films that protect mithai boxes and invitation cards while meeting plastic-ban regulations.",
-  // },
   {
     id: "flags",
     side: "right",
@@ -365,23 +231,22 @@ export const PLASTIC_IMPACT_ITEMS = [
     bannedCate: "Plastic Flags",
     category: "Flags",
     plasticImage: "photo-1532629345422-7515f3d16bb6",
-    plasticImageAlt: "Single-use decorative plastic flags and food picks",
-    productName: "ASUP Eco Paper & Wooden Food Flags",
+    plasticImageAlt: "Decorative flags and food picks",
+    productName: "ASUP Presentation Flags & Picks",
     productSlug: "flags",
     targetPath: "/categories/flags",
     targetSubFilter: "plastic-flags",
     alternativeImage: "photo-1568901346375-23c9450c58cd",
     alternativeImageAlt:
-      "Burgers and platters styled with eco-friendly paper and wooden flags",
+      "Burgers and platters styled with presentation flags and picks",
     effects: [
-      "Small single-use plastic flags and food picks are non-recyclable and almost always end up in mixed landfill waste.",
-      "Can soften or warp when pinned into hot burgers, sandwiches, and catering platters.",
+      "Unstructured single-use picks and flags often end up in mixed landfill waste when there is no recovery path.",
+      "Low-grade picks can soften or warp when pinned into hot burgers, sandwiches, and catering platters.",
     ],
     benefit:
-      "Sturdy wooden skewers paired with customizable paper flags that hold firm in hot snacks and decompose naturally after use.",
+      "Sturdy, customisable presentation flags and picks with an optional empty-bottle exchange programme for bulk and event orders.",
   },
 ];
-export const ADMIN_WHATSAPP = "916355540109";
 
 export const BOTTLE_EXCHANGE_OPTIONS = [
   {
@@ -429,26 +294,58 @@ export const ABOUT_VIDEO_TESTIMONIALS = [
       { value: "0.8 Tonnes", label: "Carbon footprint reduced" },
     ],
     quote:
-      "Working with ASUP has helped us take a more structured and sustainable approach to waste management. Their innovative solutions have given us a better way to manage waste while contributing towards a cleaner environment.",
+      "Working with ASUP has helped us take a more structured and sustainable approach to waste management. Their reliable cutlery and stick range has made transitioning away from banned plastics effortless.",
     authorName: "Karan Gupta",
     authorRole: "CTO, Shift",
     authorAvatar: "photo-1500648767791-00dcc994a43e",
     storyLink: "/contact",
   },
   {
-    id: "waste-recovery-story",
+    id: "cafe-cutlery-transition",
     videoSrc: bannedVideo,
-    posterImage: "photo-1532996122724-e3c354a0b15b",
+    posterImage: "photo-1547592180-85f173990554",
     stats: [
-      { value: "2.5 Tonnes", label: "Plastic waste avoided" },
-      { value: "2.0 Tonnes", label: "Eco alternatives supplied" },
-      { value: "0.8 Tonnes", label: "Carbon footprint reduced" },
+      { value: "1.8 Tonnes", label: "Plastic cutlery replaced" },
+      { value: "45+ Outlets", label: "Daily takeaway supply" },
+      { value: "100%", label: "CPCB compliant dispatch" },
     ],
     quote:
-      "Working with ASUP has helped us take a more structured and sustainable approach to waste management. Their innovative solutions have given us a better way to manage waste while contributing towards a cleaner environment.",
-    authorName: "Karan Gupta",
-    authorRole: "CTO, Shift",
-    authorAvatar: "photo-1500648767791-00dcc994a43e",
+      "ASUP's wooden forks, spoons, and stirrers hold up smoothly through hot meals and busy takeaway rushes without splintering or bending.",
+    authorName: "Riya Deshmukh",
+    authorRole: "Operations Lead, BrewCraft Cafes",
+    authorAvatar: "photo-1494790108377-be9c29b29330",
+    storyLink: "/contact",
+  },
+  {
+    id: "dairy-sticks-supply",
+    videoSrc: bannedVideo,
+    posterImage: "photo-1488900128323-21503983a07e",
+    stats: [
+      { value: "3.2M+", label: "Birchwood sticks delivered" },
+      { value: "Zero", label: "Production line jams" },
+      { value: "48 Hours", label: "Surat-to-plant dispatch" },
+    ],
+    quote:
+      "Consistent dimensions and smooth finishes matter hugely on our ice-cream and kulfi lines. ASUP delivers uniform cartons right on schedule every month.",
+    authorName: "Vikram Patel",
+    authorRole: "Procurement Head, FrostyDairy",
+    authorAvatar: "photo-1507003211169-0a1dd7228f2d",
+    storyLink: "/contact",
+  },
+  {
+    id: "catering-flags-supply",
+    videoSrc: bannedVideo,
+    posterImage: "photo-1555939594-58d7cb561ad1",
+    stats: [
+      { value: "1.4 Tonnes", label: "Bottles exchanged" },
+      { value: "120+ Events", label: "Branded platters served" },
+      { value: "24 Hours", label: "Quick local turnaround" },
+    ],
+    quote:
+      "Their bottle-exchange programme for custom flags gave our catering events both a cleaner presentation and a practical recycling workflow.",
+    authorName: "Anjali Shah",
+    authorRole: "Founder, Saffron Events",
+    authorAvatar: "photo-1534528741775-53994a69daeb",
     storyLink: "/contact",
   },
 ];
@@ -482,6 +379,33 @@ export const CATEGORY_TESTIMONIALS = {
       avatar: "photo-1534528741775-53994a69daeb",
       rating: 5,
     },
+    {
+      id: "cutlery-4",
+      quote:
+        "Smooth, splinter-free finish across forks, spoons, and knives makes guest dining effortless.",
+      authorName: "Kabir Verma",
+      authorRole: "Catering Director",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "cutlery-5",
+      quote:
+        "Reliable dispatch from Surat keeps our multi-outlet food court stocked all week.",
+      authorName: "Priya Nair",
+      authorRole: "QSR Franchise Partner",
+      avatar: "photo-1544005313-94ddf0286df2",
+      rating: 5,
+    },
+    {
+      id: "cutlery-6",
+      quote:
+        "Our beverage and dessert counters switched smoothly to ASUP straws, stirrers, and sticks.",
+      authorName: "Rohan Desai",
+      authorRole: "Hospitality Buyer",
+      avatar: "photo-1506794778202-cad84cf45f1d",
+      rating: 5,
+    },
   ],
   spoons: [
     {
@@ -502,6 +426,24 @@ export const CATEGORY_TESTIMONIALS = {
       avatar: "photo-1494790108377-be9c29b29330",
       rating: 5,
     },
+    {
+      id: "spoons-3",
+      quote:
+        "Birchwood meal spoons handle hot rice bowls and gravies cleanly without softening.",
+      authorName: "Siddharth Rao",
+      authorRole: "Cloud Kitchen Lead",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "spoons-4",
+      quote:
+        "Our ice-cream parlour customers appreciate the clean taste and smooth edges.",
+      authorName: "Tanvi Shah",
+      authorRole: "Gelato Parlour Owner",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
   ],
   forks: [
     {
@@ -511,6 +453,33 @@ export const CATEGORY_TESTIMONIALS = {
       authorName: "Jay Desai",
       authorRole: "Catering Partner",
       avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "forks-2",
+      quote:
+        "Strong tines that easily pick up starters, pasta, and snacks without snapping.",
+      authorName: "Mehek Kapoor",
+      authorRole: "Bistro Owner",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "forks-3",
+      quote:
+        "Consistent sizing in every wrapped pack saves prep time for our takeaway counter.",
+      authorName: "Arjun Kulkarni",
+      authorRole: "QSR Kitchen Manager",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "forks-4",
+      quote:
+        "Clean natural finish that matches our eco-conscious dessert and pastry platters.",
+      authorName: "Sneha Iyer",
+      authorRole: "Patisserie Founder",
+      avatar: "photo-1534528741775-53994a69daeb",
       rating: 5,
     },
   ],
@@ -524,6 +493,33 @@ export const CATEGORY_TESTIMONIALS = {
       avatar: "photo-1494790108377-be9c29b29330",
       rating: 5,
     },
+    {
+      id: "knives-2",
+      quote:
+        "Pairs cleanly with our wooden forks and spoons for complete takeaway meal kits.",
+      authorName: "Kunal Bhatt",
+      authorRole: "Meal Box Brand",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "knives-3",
+      quote:
+        "Smooth handle and reliable rigidity for cakes, sandwiches, and brunch catering.",
+      authorName: "Pooja Malhotra",
+      authorRole: "Event Caterer",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
+    {
+      id: "knives-4",
+      quote:
+        "Custom-packed cartons arrive hygienically sealed and ready for counter service.",
+      authorName: "Manav Soni",
+      authorRole: "Cafe Procurement",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
   ],
   straws: [
     {
@@ -535,6 +531,33 @@ export const CATEGORY_TESTIMONIALS = {
       avatar: "photo-1500648767791-00dcc994a43e",
       rating: 5,
     },
+    {
+      id: "straws-2",
+      quote:
+        "Wide shake straws handle thick smoothies and cold coffee without collapsing mid-drink.",
+      authorName: "Zoya Khan",
+      authorRole: "Smoothie Bar Owner",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "straws-3",
+      quote:
+        "Individually wrapped options give our delivery orders a clean, hygienic touch.",
+      authorName: "Nikhil Jain",
+      authorRole: "Cafe Chain Buyer",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "straws-4",
+      quote:
+        "Steady carton supply and responsive Surat support during peak summer demand.",
+      authorName: "Aditi Sharma",
+      authorRole: "Juice Counter Operator",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
   ],
   stirrers: [
     {
@@ -544,6 +567,109 @@ export const CATEGORY_TESTIMONIALS = {
       authorName: "Kavya Modi",
       authorRole: "Cafe Operations",
       avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "stirrers-2",
+      quote:
+        "Zero wood taste in hot masala chai or espresso, with neat rounded ends.",
+      authorName: "Harshad Parmar",
+      authorRole: "Tea Lounge Owner",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "stirrers-3",
+      quote:
+        "Great bulk value for corporate pantry stations and office coffee kiosks.",
+      authorName: "Ritika Sen",
+      authorRole: "Workplace Admin",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
+    {
+      id: "stirrers-4",
+      quote:
+        "Uniform lengths make dispensing tidy and quick during high-volume morning service.",
+      authorName: "Parth Trivedi",
+      authorRole: "Coffee Roastery",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+  ],
+  "candy-sticks": [
+    {
+      id: "candy-sticks-1",
+      quote:
+        "Precision-finished candy sticks feed smoothly through our confectionery moulds.",
+      authorName: "Yash Choksi",
+      authorRole: "Confectionery Manufacturer",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "candy-sticks-2",
+      quote:
+        "Splinter-free, food-grade birchwood sticks keep our artisanal lollipops safe and sturdy.",
+      authorName: "Neha Bansal",
+      authorRole: "Artisan Sweet Maker",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "candy-sticks-3",
+      quote:
+        "Consistent diameter and clean finish make them ideal for cake pops and party treats.",
+      authorName: "Sana Sheikh",
+      authorRole: "Dessert Studio",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
+    {
+      id: "candy-sticks-4",
+      quote:
+        "Reliable bulk carton packaging ensures moisture protection during transit.",
+      authorName: "Dinesh Agarwal",
+      authorRole: "Candy Distributor",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+  ],
+  "ice-cream-sticks": [
+    {
+      id: "ice-cream-sticks-1",
+      quote:
+        "Uniform thickness and polished edges run smoothly on our automated kulfi line.",
+      authorName: "Mihir Thakkar",
+      authorRole: "Dairy & Kulfi Brand",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "ice-cream-sticks-2",
+      quote:
+        "Food-grade birchwood sticks stay crisp and clean in deep-freeze storage.",
+      authorName: "Shruti Kulkarni",
+      authorRole: "Ice-Cream Manufacturer",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "ice-cream-sticks-3",
+      quote:
+        "Mini dessert sticks are ideal for tasting bars and event kulfi platters.",
+      authorName: "Farhan Merchant",
+      authorRole: "Frozen Dessert Brand",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "ice-cream-sticks-4",
+      quote:
+        "Fast seasonal restocking from Surat helps us meet peak summer orders on time.",
+      authorName: "Komal Gandhi",
+      authorRole: "Cold-Chain Supplier",
+      avatar: "photo-1534528741775-53994a69daeb",
       rating: 5,
     },
   ],
@@ -566,6 +692,62 @@ export const CATEGORY_TESTIMONIALS = {
       avatar: "photo-1494790108377-be9c29b29330",
       rating: 5,
     },
+    {
+      id: "flags-3",
+      quote:
+        "Crisp print quality and sturdy picks hold firm in gourmet sliders and wraps.",
+      authorName: "Varun Malhotra",
+      authorRole: "Burger Kitchen Founder",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "flags-4",
+      quote:
+        "Great turnaround on bulk branded flags for corporate catering and festivals.",
+      authorName: "Nidhi Parekh",
+      authorRole: "Catering Operations",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
+  ],
+  "plastic-flags": [
+    {
+      id: "plastic-flags-1",
+      quote:
+        "Custom flag picks add a polished finish to burgers and catering platters.",
+      authorName: "Harsh Patel",
+      authorRole: "QSR Partner",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "plastic-flags-2",
+      quote:
+        "The bottle exchange option is clear and easy for our team to coordinate.",
+      authorName: "Anjali Shah",
+      authorRole: "Event Planner",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "plastic-flags-3",
+      quote:
+        "Consistent sizing and sharp branding make every platter look event-ready.",
+      authorName: "Varun Malhotra",
+      authorRole: "Burger Kitchen Founder",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "plastic-flags-4",
+      quote:
+        "Fast WhatsApp coordination and reliable bulk dispatch across Gujarat.",
+      authorName: "Nidhi Parekh",
+      authorRole: "Catering Operations",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
   ],
   default: [
     {
@@ -577,12 +759,35 @@ export const CATEGORY_TESTIMONIALS = {
       avatar: "photo-1500648767791-00dcc994a43e",
       rating: 5,
     },
+    {
+      id: "default-2",
+      quote:
+        "Dependable carton quality and responsive Surat support for every order.",
+      authorName: "Riya Shah",
+      authorRole: "Cafe Owner",
+      avatar: "photo-1494790108377-be9c29b29330",
+      rating: 5,
+    },
+    {
+      id: "default-3",
+      quote:
+        "Smooth, splinter-free products that keep our service compliant and consistent.",
+      authorName: "Neel Patel",
+      authorRole: "Hospitality Manager",
+      avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+    {
+      id: "default-4",
+      quote:
+        "Easy sample testing and clear specifications helped us standardize across branches.",
+      authorName: "Mira Joshi",
+      authorRole: "Cloud Kitchen Lead",
+      avatar: "photo-1534528741775-53994a69daeb",
+      rating: 5,
+    },
   ],
 };
-
-// Admin: Replace or upload your PDF brochure at public/brochure/ASUP-Brochure.pdf
-export const BROCHURE_PDF_URL = "/brochure/ASUP-Brochure.pdf";
-export const BROCHURE_DOWNLOAD_NAME = "ASUP-Brochure.pdf";
 
 export function slugifyCategory(categoryName) {
   return categoryName
@@ -608,124 +813,6 @@ export function createProductInquiryUrl(
 }
 
 const productVariants = [
-  {
-    id: "6-inch-round-bagasse-plate",
-    category: "Plates",
-    name: "6-inch Round Bagasse Plate",
-    description: "A handy side plate for snacks, sweets and tasting portions.",
-    image: "photo-1603199506016-b9a594b593c0",
-    imageAlt: "Round natural-fibre plate set beside a freshly prepared meal",
-    material: "Sugarcane bagasse",
-    availableSizes: ["6 inch"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "For everyday snacks and dry-to-moist servings. Test with your menu before service.",
-  },
-  {
-    id: "9-inch-round-bagasse-plate",
-    category: "Plates",
-    name: "9-inch Round Bagasse Plate",
-    description: "A sturdy dinner plate for full meals and hot gravies.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Full Indian meal arranged on a natural-fibre plate",
-    material: "Sugarcane bagasse",
-    availableSizes: ["9 inch"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "Suitable for hot food service; check holding time with oily or liquid-heavy dishes.",
-  },
-  {
-    id: "three-compartment-bagasse-plate",
-    category: "Plates",
-    name: "3-Compartment Bagasse Plate",
-    description: "Keeps rice, curry and sides separate for takeaway meals.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Indian meal components portioned for serving",
-    material: "Sugarcane bagasse",
-    availableSizes: ["9 inch", "10 inch"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "Designed for separated meal portions. Sample-test with your hot gravy and portion size.",
-  },
-  {
-    id: "90-ml-bagasse-tea-cup",
-    category: "Cups",
-    name: "90 ml Bagasse Tea Cup",
-    description: "A compact cup for boiling masala chai and tasting pours.",
-    image: "photo-1514228742587-6b1558fcca3d",
-    imageAlt: "Small cups prepared for a hot drink service",
-    material: "Moulded bagasse",
-    availableSizes: ["90 ml"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "For hot beverage service. Test temperature and hold time against your chai recipe.",
-  },
-  {
-    id: "150-ml-paper-coffee-cup",
-    category: "Cups",
-    name: "150 ml Paper Coffee Cup",
-    description: "A practical counter cup for coffee, tea and short drinks.",
-    image: "photo-1514228742587-6b1558fcca3d",
-    imageAlt: "Paper drink cups arranged for a cafe counter",
-    material: "Food-grade paper with product-specific lining",
-    availableSizes: ["150 ml"],
-    packOptions: ["Sleeve pack", "Bulk carton"],
-    durability:
-      "For hot drinks when used as intended. Request the lining specification for your order.",
-  },
-  {
-    id: "250-ml-hot-drink-cup",
-    category: "Cups",
-    name: "250 ml Hot Drink Cup",
-    description: "A larger cup for takeaway coffee, tea and café beverages.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Hot takeaway drinks prepared for a cafe order",
-    material: "Food-grade paper with product-specific lining",
-    availableSizes: ["250 ml"],
-    packOptions: ["Sleeve pack", "Bulk carton"],
-    durability:
-      "For hot beverages. Check lid fit and fill level with your service setup.",
-  },
-  {
-    id: "250-ml-cold-drink-glass",
-    category: "Glasses",
-    name: "250 ml Cold Drink Glass",
-    description: "A clear serving cup for juice, water and chilled drinks.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Chilled juice and drinks prepared for serving",
-    material: "Food-grade compliant material",
-    availableSizes: ["250 ml"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "For cold drinks. Confirm current product material and single-use rules before ordering.",
-  },
-  {
-    id: "300-ml-juice-glass",
-    category: "Glasses",
-    name: "300 ml Juice Glass",
-    description: "A generous size for fresh juice, lemonade and cold coffee.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Fresh cold drinks in clear serving glasses",
-    material: "Food-grade compliant material",
-    availableSizes: ["300 ml"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "For chilled beverages. Use within the product specification and verify material details.",
-  },
-  {
-    id: "350-ml-event-glass",
-    category: "Glasses",
-    name: "350 ml Event Glass",
-    description:
-      "A larger glass for stalls, events and cold beverage counters.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Cold drinks lined up for an outdoor event",
-    material: "Food-grade compliant material",
-    availableSizes: ["350 ml"],
-    packOptions: ["Sleeve pack", "Bulk carton"],
-    durability:
-      "For cold drinks. Ask for the product specification before event procurement.",
-  },
   {
     id: "birchwood-dessert-spoon",
     category: "Spoons",
@@ -882,47 +969,6 @@ const productVariants = [
       "For cold beverages. Match the size and soak time to the drinks you serve.",
   },
   {
-    id: "three-compartment-bagasse-tray",
-    category: "Trays",
-    name: "3-Compartment Bagasse Meal Tray",
-    description:
-      "Separate meal portions for catering and cloud-kitchen orders.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Compartment meal with rice, curry and sides",
-    material: "Sugarcane bagasse",
-    availableSizes: ["Three compartments"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "For hot meal service. Test gravy portions and delivery duration with your menu.",
-  },
-  {
-    id: "five-compartment-bagasse-tray",
-    category: "Trays",
-    name: "5-Compartment Bagasse Tray",
-    description: "A larger tray for thalis, events and multi-item meals.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Multi-item Indian meal arranged in separate portions",
-    material: "Sugarcane bagasse",
-    availableSizes: ["Five compartments"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "Designed to keep food portions apart. Sample-test hot and oily dishes.",
-  },
-  {
-    id: "bagasse-snack-tray",
-    category: "Trays",
-    name: "Bagasse Snack Tray",
-    description:
-      "A compact tray for snacks, counter meals and tasting portions.",
-    image: "photo-1555939594-58d7cb561ad1",
-    imageAlt: "Assorted snacks arranged for food service",
-    material: "Sugarcane bagasse",
-    availableSizes: ["Compact snack size"],
-    packOptions: ["Retail sleeve", "Bulk carton"],
-    durability:
-      "For snack service and light meals. Confirm dimensions and portion needs before ordering.",
-  },
-  {
     id: "birchwood-kulfi-stick",
     category: "Ice-Cream Sticks",
     name: "Birchwood Kulfi Stick",
@@ -1042,13 +1088,13 @@ const productVariants = [
     id: "custom-burger-flag-pick",
     category: "Flags",
     parentCategorySlug: "flags",
-    subCategorySlug: "wooden-food-flags",
+    subCategorySlug: "plastic-flags",
     name: "Custom Burger Flag Pick",
     description:
       "A customisable food flag for burgers, sliders and takeaway boxes.",
     image: "photo-1555939594-58d7cb561ad1",
     imageAlt: "Burgers ready for service with food flag picks",
-    material: "Food-grade compliant material and paper flag",
+    material: "Food-grade compliant flag & pick assembly",
     availableSizes: ["Custom flag artwork and pick lengths"],
     packOptions: ["Bulk custom order"],
     durability:
@@ -1058,12 +1104,12 @@ const productVariants = [
     id: "sandwich-flag-pick",
     category: "Flags",
     parentCategorySlug: "flags",
-    subCategorySlug: "wooden-food-flags",
+    subCategorySlug: "plastic-flags",
     name: "Sandwich Flag Pick",
     description: "A branded pick for sandwiches, wraps and café platters.",
     image: "photo-1555939594-58d7cb561ad1",
     imageAlt: "Sandwich platter arranged for a cafe event",
-    material: "Food-grade compliant material and paper flag",
+    material: "Food-grade compliant flag & pick assembly",
     availableSizes: ["Custom artwork and pick lengths"],
     packOptions: ["Bulk custom order"],
     durability:
@@ -1073,68 +1119,23 @@ const productVariants = [
     id: "custom-platter-flag-pick",
     category: "Flags",
     parentCategorySlug: "flags",
-    subCategorySlug: "wooden-food-flags",
+    subCategorySlug: "plastic-flags",
     name: "Custom Platter Flag Pick",
     description: "A branded food pick for catering platters and event service.",
     image: "photo-1555939594-58d7cb561ad1",
     imageAlt: "Catering platter prepared with branded food picks",
-    material: "Food-grade compliant material and paper flag",
+    material: "Food-grade compliant flag & pick assembly",
     availableSizes: ["Custom artwork and pick lengths"],
     packOptions: ["Bulk custom order"],
     durability:
       "Confirm current product-specific material and compliance requirements before production.",
-  },
-  {
-    id: "clear-sweet-box-wrapping-film",
-    category: "Wrapping & Packing Films",
-    name: "Clear Sweet Box Wrapping Film",
-    description:
-      "A clear protective film option for mithai boxes and confectionery packs.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Confectionery packaged for a sweet shop order",
-    material: "Product-specific biodegradable wrapping film",
-    availableSizes: ["Custom roll widths and lengths"],
-    packOptions: ["Bulk rolls"],
-    durability:
-      "Confirm film thickness, food-contact suitability, and applicable documents for your use.",
-  },
-  {
-    id: "invitation-card-wrapping-film",
-    category: "Wrapping & Packing Films",
-    name: "Invitation Card Protective Film",
-    description:
-      "A clear wrapping option to protect wedding cards and commercial invitations.",
-    image: "photo-1603199506016-b9a594b593c0",
-    imageAlt: "Invitation cards prepared for protective wrapping",
-    material: "Product-specific biodegradable wrapping film",
-    availableSizes: ["Custom roll widths and lengths"],
-    packOptions: ["Bulk rolls"],
-    durability:
-      "Confirm dimensions, finish, and product documentation against the intended application.",
-  },
-  {
-    id: "confectionery-packing-film",
-    category: "Wrapping & Packing Films",
-    name: "Confectionery Packing Film",
-    description:
-      "A transparent film option for sweet boxes, gift packs, and confectionery.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Confectionery ready for protective packaging",
-    material: "Product-specific biodegradable wrapping film",
-    availableSizes: ["Custom roll widths and lengths"],
-    packOptions: ["Bulk rolls"],
-    durability:
-      "Request the current material and compliance specification before placing an order.",
   },
 ];
 
 const categoryUseCases = {
   Cutlery:
     "Restaurants, cloud kitchens, cafes, caterers, and takeaway counters",
-  Tableware: "Restaurants, cloud kitchens, sweet shops, caterers, and events",
   Sticks: "Ice-cream, kulfi, confectionery, and food manufacturing businesses",
-  "Packaging & Wrapping Films":
-    "Sweet shops, confectionery brands, invitation printers, and packers",
   Flags: "Cafes, caterers, QSRs, event planners, and food brands",
 };
 
@@ -1186,7 +1187,7 @@ export const PRODUCTS_CATALOG = productVariants.flatMap((product) => {
       idealFor:
         product.idealFor ||
         categoryUseCases[legacyCategory?.group] ||
-        `Restaurants, caterers, food brands, and distributors`,
+        "Restaurants, caterers, food brands, and distributors",
       compliance:
         product.compliance ||
         "Confirm current product-specific plastic-ban and material documentation before ordering.",
@@ -1250,9 +1251,9 @@ export const faqs = [
       "ASUP supplies alternatives intended for use in place of banned single-use plastic items. Ask our team for the relevant product specifications and compliance documents before placing a bulk order.",
   },
   {
-    question: "Can your plates handle hot gravy and your cups handle chai?",
+    question: "Can your wooden cutlery handle hot meals and hot beverages?",
     answer:
-      "Our range is selected for everyday Indian food service, including hot meals and beverages. Performance varies by material and product, so request a sample to check it against your serving conditions.",
+      "Our birchwood forks, spoons, knives, and stirrers are built for everyday Indian food and beverage service. Request a sample kit to check finish and strength against your serving conditions.",
   },
   {
     question: "Can I order cartons of ice-cream or candy sticks?",
@@ -1282,7 +1283,6 @@ export const complianceBadges = [
 ];
 
 export const heroImages = {
-  // waste: '../assets/videos/banned.mp4 ',
   tableware:
     "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=1200&q=85",
 };
@@ -1304,42 +1304,51 @@ export const siteContent = {
   footerCategories,
   pageCopy: {
     home: {
+      title:
+        "ASUP | Eco-Friendly Cutlery, Food Sticks & Flags Supplier in Surat, India",
+      description:
+        "Shop CPCB-compliant wooden forks, spoons, knives, straws, stirrers, ice-cream sticks, candy sticks & custom flags in Surat, Gujarat. Bulk B2B & retail dispatch across India.",
       heroKicker:
-        "​ Sustainable Choices for a Better Everyday—Without Compromise.",
+        "Sustainable Choices for a Better Everyday—Without Compromise.",
       heroDisplay: ["PLASTIC", "WASTE", "STOPS", "HERE"],
       heroSummary:
         "ASUP, an initiative by the Zero Group of Companies, manufactures innovative, eco-friendly alternatives to single-use plastic—empowering food services, retail, e-commerce, and corporate brands across India and beyond.",
       heroEyebrow: "Made for Indian food businesses",
       heroTitle:
-        "Plastic-ban compliant tableware supplied from Surat across India",
+        "Plastic-ban compliant cutlery and food sticks supplied from Surat across India",
       heroDescription:
-        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy plates, cups, cutlery, straws, and food sticks across India.",
+        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy wooden cutlery, straws, stirrers, candy sticks, ice-cream sticks, and flags across India.",
     },
     about: {
       title:
-        "About ASUP | Eco-Friendly Tableware & Sticks Supplier in Surat, India",
+        "About ASUP | Eco-Friendly Cutlery & Sticks Supplier in Surat, India",
       description:
-        "Learn about ASUP, a Surat-based supplier of plates, cups, cutlery and food-grade sticks. Explore practical alternatives for Indian food businesses and households.",
+        "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, straws, stirrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
       heading: "Committed to Practical Alternatives to Single-Use Plastics",
       summary:
-        "Based in Surat, Gujarat, ASUP manufactures and supplies sturdy, CPCB-compliant tableware and food-grade sticks built for Indian kitchens, brands, and households.",
+        "Based in Surat, Gujarat, ASUP manufactures and supplies sturdy, CPCB-compliant wooden cutlery, food-grade sticks, and presentation flags built for Indian kitchens, brands, and households.",
     },
     contact: {
       title:
-        "Contact ASUP | Bulk & Retail Tableware Supplier in Surat, Gujarat",
+        "Contact ASUP | Bulk & Retail Cutlery & Sticks Supplier in Surat, Gujarat",
       description:
-        "Contact ASUP in Surat, Gujarat for bulk tableware orders, sample kits, custom flags, and retail packs. Send your requirement directly to our team on WhatsApp.",
+        "Contact ASUP in Surat, Gujarat for bulk wooden cutlery, straws, stirrers, food sticks, sample kits, and custom flags. Send your requirement directly to our team on WhatsApp.",
     },
     products: {
       title:
-        "Eco-Friendly Tableware, Cutlery & Sticks Catalogue | ASUP Surat, India",
+        "Eco-Friendly Cutlery, Food Sticks & Flags Catalogue | ASUP Surat, India",
       description:
-        "Browse ASUP plates, cups, cutlery, straws, trays and food-grade sticks. Explore product specifications and contact our Surat team directly on WhatsApp.",
+        "Browse ASUP wooden forks, spoons, knives, straws, stirrers, candy sticks, ice-cream sticks, and flags. Explore product specifications and contact our Surat team directly on WhatsApp.",
     },
   },
 };
 
 export function unsplashImage(imageId, width = 720) {
-  if (/^(https?:\/\/|\/)/i.test(imageId)) return imageId;
+  if (!imageId) return "";
+  if (/^(https?:\/\/|\/|data:)/i.test(imageId)) return imageId;
   return `https://images.unsplash.com/${imageId}?auto=format&fit=crop&w=${width}&q=80`;
+}
+
+export function resolveImageUrl(image, width = 720) {
+  return unsplashImage(image, width);
 }

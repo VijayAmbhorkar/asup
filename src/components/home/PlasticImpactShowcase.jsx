@@ -1,17 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PLASTIC_IMPACT_ITEMS, unsplashImage } from '../../data/asupData.js';
+import { PLASTIC_IMPACT_ITEMS, resolveImageUrl } from '../../data/asupData.js';
 import '../../styles/plastic-impact.css';
-
-// Supports both temporary Unsplash IDs and future local image paths (/images/... or imported assets)
-function resolveImage(imgSource, width = 600) {
-  if (!imgSource) return '';
-  if (imgSource.startsWith('http') || imgSource.startsWith('/') || imgSource.startsWith('data:')) {
-    return imgSource;
-  }
-  return unsplashImage(imgSource, width);
-}
 
 function ItemSelectorCard({ item, selected, onSelect }) {
   return (
@@ -24,9 +15,10 @@ function ItemSelectorCard({ item, selected, onSelect }) {
     >
       <img
         className="impact-item__image"
-        src={resolveImage(item.plasticImage, 300)}
+        src={resolveImageUrl(item.plasticImage, 300)}
         alt={item.plasticImageAlt || item.name}
         loading="lazy"
+        decoding="async"
       />
       <span className="impact-item__copy">
         <span className="impact-item__category">{item.category}</span>
@@ -42,8 +34,10 @@ function ImpactWorkflow({ item }) {
       <article className="impact-workflow__plastic impact-step">
         <div className="impact-workflow__plastic-image">
           <img
-            src={resolveImage(item.plasticImage, 900)}
+            src={resolveImageUrl(item.plasticImage, 900)}
             alt={item.plasticImageAlt || item.name}
+            loading="lazy"
+            decoding="async"
           />
           <span className="impact-workflow__warning">{item.bannedCate || 'Banned Single-Use Plastic'}</span>
         </div>
@@ -77,9 +71,10 @@ function ImpactWorkflow({ item }) {
       <article className="impact-solution impact-step">
         <div className="impact-solution__image">
           <img
-            src={resolveImage(item.alternativeImage, 900)}
+            src={resolveImageUrl(item.alternativeImage, 900)}
             alt={item.alternativeImageAlt}
             loading="lazy"
+            decoding="async"
           />
         </div>
         <div className="impact-solution__copy">

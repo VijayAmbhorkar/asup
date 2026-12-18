@@ -8,17 +8,12 @@ import {
   ADMIN_WHATSAPP,
   BOTTLE_EXCHANGE_OPTIONS,
   createWhatsAppUrl,
-  unsplashImage,
+  resolveImageUrl,
 } from '../../data/asupData.js';
+import { validateMobileNumber } from '../../utils/validation.js';
 import '../../styles/product-modal.css';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
-
-function resolveImage(image, width = 1100) {
-  if (!image) return '';
-  if (image.startsWith('http') || image.startsWith('/') || image.startsWith('data:')) return image;
-  return unsplashImage(image, width);
-}
 
 export default function ProductQuickViewModal({ product, onClose, isClosing }) {
   const lenis = useLenis();
@@ -99,12 +94,7 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
     window.open(createWhatsAppUrl(message, ADMIN_WHATSAPP), '_blank', 'noopener,noreferrer');
   };
 
-  const validateMobile = ({ dialCode, phone }) => {
-    const digits = String(phone || '').replace(/\D/g, '').slice(0, 10);
-    if (digits.length !== 10) return null;
-    if (dialCode === '+91' && !/^[6-9]/.test(digits)) return null;
-    return digits;
-  };
+  const validateMobile = ({ dialCode, phone }) => validateMobileNumber(dialCode, phone);
 
   const submitLogoForm = (event) => {
     event.preventDefault();
@@ -199,7 +189,7 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
               {gallery.map((image, index) => (
                 <SwiperSlide key={`${image}-${index}`}>
                   <img
-                    src={resolveImage(image)}
+                    src={resolveImageUrl(image, 1100)}
                     alt={`${product.imageAlt} - view ${index + 1}`}
                     loading={index === 0 ? 'eager' : 'lazy'}
                   />
@@ -223,7 +213,7 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
                 aria-label={`Show product image ${index + 1}`}
                 aria-pressed={index === activeSlide}
               >
-                <img src={resolveImage(image, 280)} alt="" loading="lazy" />
+                <img src={resolveImageUrl(image, 280)} alt="" loading="lazy" />
               </button>
             ))}
           </div>

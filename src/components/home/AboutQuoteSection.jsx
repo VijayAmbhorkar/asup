@@ -10,20 +10,13 @@ import { useState } from 'react';
 import CountryCodePhoneInput from '../common/CountryCodePhoneInput.jsx';
 import { useSiteData } from '../../context/SiteDataContext.jsx';
 import { createWhatsAppUrl } from '../../data/asupData.js';
+import { validateMobileNumber } from '../../utils/validation.js';
 
 const collageImages = [
   'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=700&q=80',
   'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80',
   'https://images.unsplash.com/photo-1499195333224-3ce974eecb47?auto=format&fit=crop&w=700&q=80',
 ];
-
-/* Validate 10-digit mobile: +91 must start with 6–9, others strictly 10 digits */
-function validatePhone(dialCode, digits) {
-  if (dialCode === '+91') {
-    return /^[6-9]\d{9}$/.test(digits);
-  }
-  return /^\d{10}$/.test(digits);
-}
 
 export default function AboutQuoteSection() {
   const { siteData } = useSiteData();
@@ -38,7 +31,7 @@ export default function AboutQuoteSection() {
     setSubmitted(false);
     setConfirmationUrl('');
     // Clear error as soon as the number becomes valid
-    if (validatePhone(nextPhone.dialCode, nextPhone.phone)) {
+    if (validateMobileNumber(nextPhone.dialCode, nextPhone.phone)) {
       setPhoneError('');
     }
   }
@@ -46,8 +39,8 @@ export default function AboutQuoteSection() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    const cleanPhone = phone.phone.replace(/\D/g, '');
-    if (!validatePhone(phone.dialCode, cleanPhone)) {
+    const cleanPhone = validateMobileNumber(phone.dialCode, phone.phone);
+    if (!cleanPhone) {
       setPhoneError('Please enter a valid 10-digit mobile number.');
       return;
     }
@@ -86,13 +79,13 @@ export default function AboutQuoteSection() {
         <div className="about-story gsap-from-left">
           <div className="hex-collage" aria-label="ASUP tableware product photography">
             <div className="hex-collage__image hex-collage__image--one">
-              <img src={collageImages[0]} alt="Natural-fibre plates ready for serving" loading="lazy" />
+              <img src={collageImages[0]} alt="Wooden cutlery and food service setup" loading="lazy" decoding="async" />
             </div>
             <div className="hex-collage__image hex-collage__image--two">
-              <img src={collageImages[1]} alt="Indian food and wooden cutlery" loading="lazy" />
+              <img src={collageImages[1]} alt="Indian food and wooden cutlery" loading="lazy" decoding="async" />
             </div>
             <div className="hex-collage__image hex-collage__image--three">
-              <img src={collageImages[2]} alt="Colourful confectionery and sticks" loading="lazy" />
+              <img src={collageImages[2]} alt="Colourful confectionery and sticks" loading="lazy" decoding="async" />
             </div>
             <span className="hex-collage__stamp">
               <Leaf size={17} /> From Surat
@@ -103,8 +96,8 @@ export default function AboutQuoteSection() {
           <p className="eyebrow"><span className="eyebrow__line" /> Who we are</p>
           <h2>Built in Surat to replace banned single-use plastics.</h2>
           <p className="about-story__copy">
-            From a cup of chai at the counter to meal service for a wedding, the
-            right disposable ware should simply do its job. ASUP brings
+            From a beverage stirrer at the coffee counter to smooth wooden cutlery for a wedding, the
+            right disposable essentials should simply do their job. ASUP brings
             practical, plastic-ban-compliant options together for businesses and
             homes.
           </p>

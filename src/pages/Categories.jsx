@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, Link, useLocation, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,11 +15,11 @@ import Breadcrumb from '../components/common/Breadcrumb.jsx';
 import { useLenis } from '../components/common/LenisWrapper.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import useGsapScroll from '../hooks/useGsapScroll.js';
+import usePageSeo from '../hooks/usePageSeo.js';
 import ProductQuickViewModal from '../components/common/ProductQuickViewModal.jsx';
 import CategoryTestimonials from '../components/categories/CategoryTestimonials.jsx';
 import {
   CATEGORY_COLLECTIONS,
-  createProductInquiryUrl,
   createWhatsAppUrl,
   PRODUCTS_CATALOG,
   unsplashImage,
@@ -42,7 +42,6 @@ export default function Categories() {
   const timerRef = useRef(null);
   const modalCloseTimerRef = useRef(null);
   const closingModalRef = useRef(false);
-  const previousSeoRef = useRef(null);
   const lenis = useLenis();
   const { siteData } = useSiteData();
   const { settings } = siteData;
@@ -152,37 +151,19 @@ export default function Categories() {
     setVisibleCount(INITIAL_ITEMS);
   }, [categorySlug, activeSubFilter, searchQuery]);
 
-  useEffect(() => {
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    previousSeoRef.current = {
-      title: document.title,
-      description: descriptionMeta?.getAttribute('content') ?? null,
-    };
-    return () => {
-      if (!previousSeoRef.current) return;
-      document.title = previousSeoRef.current.title;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta && previousSeoRef.current.description !== null) {
-        meta.setAttribute('content', previousSeoRef.current.description);
-      }
-    };
-  }, []);
+  const activeFilterMeta = activeCollection.subFilters.find(
+    (filter) => filter.slug === activeSubFilter,
+  );
+  const seoDescription =
+    activeFilterMeta && activeFilterMeta.slug !== 'all'
+      ? `Browse ${activeFilterMeta.label.toLowerCase()} from ASUP Surat. Explore product details and contact our team directly on WhatsApp for bulk enquiries.`
+      : activeCollection.heroSubtitle;
 
-  useEffect(() => {
-    const activeFilter = activeCollection.subFilters.find(
-      (filter) => filter.slug === activeSubFilter,
-    );
-    document.title = `${activeCollection.heroTitle} | ASUP Surat, India`;
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    if (descriptionMeta) {
-      descriptionMeta.setAttribute(
-        'content',
-        activeFilter && activeFilter.slug !== 'all'
-          ? `Browse ${activeFilter.label.toLowerCase()} from ASUP Surat. Explore product details and contact our team directly on WhatsApp for bulk enquiries.`
-          : activeCollection.heroSubtitle,
-      );
-    }
-  }, [activeCollection, activeSubFilter]);
+  usePageSeo({
+    title: `${activeCollection.heroTitle} | ASUP Surat, India`,
+    description: seoDescription,
+    canonicalPath: `/categories/${activeCollection.slug}`,
+  });
 
   useLayoutEffect(() => {
     lenis?.scrollTo(0, { immediate: true });
@@ -395,7 +376,7 @@ export default function Categories() {
                     onClick={() => openProductModal(product)}
                     aria-label={`View ${product.name}`}
                   >
-                    <img src={unsplashImage(product.image, 720)} alt={product.imageAlt} loading="lazy" />
+                    <img src={unsplashImage(product.image, 720)} alt={product.imageAlt} loading="lazy" decoding="async" />
                     <span className="catalogue-card__view-indicator"><ArrowUpRight size={16} /></span>
                   </button>
                   <div className="catalogue-card__content">
@@ -427,20 +408,7 @@ export default function Categories() {
             <div className="categories-empty-state">
               <Search size={25} />
               <h3>No matching products</h3>
-              <p>
-                {activeSubFilter === 'plastic-flags'
-                  ? 'Plastic flags are not part of ASUP’s eco-friendly catalogue.'
-                  : 'Try a different search or choose another category.'}
-              </p>
-              {activeSubFilter === 'plastic-flags' && (
-                <Link
-                  className="button button--outline"
-                  to="/categories/flags"
-                  state={{ initialSubFilter: 'wooden-food-flags' }}
-                >
-                  Explore Eco Paper &amp; Wooden Flags
-                </Link>
-              )}
+              <p>Try a different search or choose another category.</p>
               <button className="button button--outline" type="button" onClick={resetFilters}>
                 Reset search
               </button>

@@ -58,7 +58,10 @@ export default function Header() {
               onFocus={() => setIsDropdownOpen(true)}
             >
               <NavLink
+                to={item.to}
                 className={`nav-link nav-category-menu__trigger${pathname.startsWith('/categories') ? ' nav-link--active' : ''}`}
+                aria-expanded={isDropdownOpen}
+                aria-haspopup="true"
                 onClick={closeMenu}
               >
                 {item.label}<ChevronDown size={14} aria-hidden="true" />

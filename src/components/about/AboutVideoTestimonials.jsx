@@ -1,119 +1,284 @@
-import { useRef, useState } from 'react';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CirclePause, CirclePlay } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { ABOUT_VIDEO_TESTIMONIALS, unsplashImage } from '../../data/asupData.js';
+import { ABOUT_VIDEO_TESTIMONIALS, resolveImageUrl } from '../../data/asupData.js';
 import 'swiper/css';
 import '../../styles/about-testimonials.css';
 
-function resolveImage(image, width = 900) {
-  if (!image) return '';
-  if (image.startsWith('http') || image.startsWith('/') || image.startsWith('data:')) return image;
-  return unsplashImage(image, width);
-}
+const ICON_HIDE_DELAY_MS = 1000;
 
 export default function AboutVideoTestimonials() {
   const swiperRef = useRef(null);
   const videoRefs = useRef([]);
+  const iconTimerRef = useRef(null);
+
+  const [prevEl, setPrevEl] = useState(null);
+  const [nextEl, setNextEl] = useState(null);
   const [playingIndex, setPlayingIndex] = useState(null);
+  const [interactedSlides, setInteractedSlides] = useState({});
+  const [iconOverlay, setIconOverlay] = useState(null);
 
-  const pauseAll = (exceptIndex = -1) => {
-    videoRefs.current.forEach((video, index) => {
-      if (video && index !== exceptIndex) {
-        video.pause();
-      }
-    });
-    setPlayingIndex(exceptIndex >= 0 ? exceptIndex : null);
-  };
-
-  const toggleVideo = async (index) => {
-    const video = videoRefs.current[index];
-    if (!video) return;
-    if (video.paused) {
-      pauseAll(index);
-      try {
-        await video.play();
-        setPlayingIndex(index);
-        swiperRef.current?.autoplay?.stop();
-      } catch {
-        setPlayingIndex(null);
-      }
-    } else {
-      video.pause();
-      setPlayingIndex(null);
-      swiperRef.current?.autoplay?.start();
+  const clearIconTimer = useCallback(() => {
+    if (iconTimerRef.current !== null) {
+      window.clearTimeout(iconTimerRef.current);
+      iconTimerRef.current = null;
     }
-  };
+  }, []);
+
+  useEffect(() => () => clearIconTimer(), [clearIconTimer]);
+
+  const showTransientIcon = useCallback(
+    (index, action) => {
+      clearIconTimer();
+
+      setIconOverlay({ index, action, visible: true });
+
+      iconTimerRef.current = window.setTimeout(() => {
+        setIconOverlay((current) =>
+          current && current.index === index
+            ? { ...current, visible: false }
+            : current,
+        );
+
+        iconTimerRef.current = null;
+      }, ICON_HIDE_DELAY_MS);
+    },
+    [clearIconTimer],
+  );
+
+  const pauseAllVideos = useCallback(
+    (exceptIndex = -1, resetOverlay = false) => {
+      videoRefs.current.forEach((video, index) => {
+        if (video && index !== exceptIndex && !video.paused) {
+          video.pause();
+        }
+      });
+
+      if (exceptIndex < 0) {
+        setPlayingIndex(null);
+
+        if (resetOverlay) {
+          clearIconTimer();
+          setIconOverlay(null);
+        }
+      }
+    },
+    [clearIconTimer],
+  );
+
+  const toggleVideo = useCallback(
+    async (index) => {
+      const video = videoRefs.current[index];
+
+      if (!video) return;
+
+      setInteractedSlides((prev) =>
+        prev[index] ? prev : { ...prev, [index]: true },
+      );
+
+      if (video.paused) {
+        pauseAllVideos(index);
+
+        try {
+          await video.play();
+
+          setPlayingIndex(index);
+          swiperRef.current?.autoplay?.stop();
+
+          showTransientIcon(index, 'play');
+        } catch {
+          setPlayingIndex(null);
+          showTransientIcon(index, 'pause');
+        }
+      } else {
+        video.pause();
+
+        setPlayingIndex(null);
+        swiperRef.current?.autoplay?.start();
+
+        showTransientIcon(index, 'pause');
+      }
+    },
+    [pauseAllVideos, showTransientIcon],
+  );
+
+  const handleVideoEnded = useCallback(
+    (index) => {
+      setPlayingIndex((current) =>
+        current === index ? null : current,
+      );
+
+      clearIconTimer();
+      setIconOverlay(null);
+
+      swiperRef.current?.autoplay?.start();
+    },
+    [clearIconTimer],
+  );
 
   return (
-    <section className="about-video-testimonials" aria-labelledby="about-video-testimonials-title">
+    <section
+      className="about-video-testimonials"
+      aria-labelledby="about-video-testimonials-title"
+    >
       <div className="about-video-testimonials__shell">
-        <h2 id="about-video-testimonials-title">Testimonials</h2>
+
+        <h2 id="about-video-testimonials-title">
+          Testimonials
+        </h2>
+
         <Swiper
           className="about-video-testimonials__swiper"
           modules={[Autoplay, Navigation]}
           loop
           speed={700}
-          autoplay={{ delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          navigation={{ prevEl: '.about-testi-prev', nextEl: '.about-testi-next' }}
-          onSwiper={(swiper) => { swiperRef.current = swiper; }}
+          autoplay={{
+            delay: 4500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          navigation={{ prevEl, nextEl }}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
           onSlideChange={() => {
-            pauseAll();
+            pauseAllVideos(-1, true);
             swiperRef.current?.autoplay?.start();
           }}
         >
-          {ABOUT_VIDEO_TESTIMONIALS.map((item, index) => (
-            <SwiperSlide key={item.id}>
-              <article className="about-video-testimonial">
-                <div className="about-video-testimonial__video">
-                  <video
-                    ref={(element) => { videoRefs.current[index] = element; }}
-                    src={item.videoSrc}
-                    poster={resolveImage(item.posterImage, 900)}
-                    muted={false}
-                    playsInline
-                    preload="metadata"
-                    onPause={() => {
-                      if (playingIndex === index) setPlayingIndex(null);
-                    }}
-                    onEnded={() => {
-                      setPlayingIndex(null);
-                      swiperRef.current?.autoplay?.start();
-                    }}
-                  />
-                  <button
-                    type="button"
-                    className="about-video-testimonial__play"
+          {ABOUT_VIDEO_TESTIMONIALS.map((item, index) => {
+            const isPlaying = playingIndex === index;
+            const hasInteracted = Boolean(interactedSlides[index]);
+
+            const isCurrentOverlay = iconOverlay?.index === index;
+
+            const isIconVisible = isCurrentOverlay
+              ? iconOverlay.visible
+              : !hasInteracted;
+
+            const iconAction = isCurrentOverlay
+              ? iconOverlay.action
+              : isPlaying
+                ? 'pause'
+                : 'play';
+
+            return (
+              <SwiperSlide key={item.id}>
+                <article className="about-video-testimonial">
+
+                  {/* Video */}
+                  <div
+                    className="about-video-testimonial__video"
                     onClick={() => toggleVideo(index)}
-                    aria-label={playingIndex === index ? 'Pause testimonial video' : 'Play testimonial video'}
                   >
-                    {playingIndex === index ? <CirclePause size={42} /> : <CirclePlay size={42} />}
-                  </button>
-                </div>
-                <div className="about-video-testimonial__stats">
-                  {item.stats.map((stat) => (
-                    <div key={stat.label}>
-                      <strong>{stat.value}</strong>
-                      <span>{stat.label}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="about-video-testimonial__story">
-                  <blockquote>“{item.quote}”</blockquote>
-                  <div className="about-video-testimonial__author">
-                    <img src={resolveImage(item.authorAvatar, 160)} alt={item.authorName} loading="lazy" />
-                    <div><strong>{item.authorName}</strong><span>{item.authorRole}</span></div>
+                    <video
+                      ref={(element) => {
+                        videoRefs.current[index] = element;
+                      }}
+                      src={item.videoSrc}
+                      poster={resolveImageUrl(item.posterImage, 900)}
+                      muted={false}
+                      playsInline
+                      preload="metadata"
+                      onEnded={() => handleVideoEnded(index)}
+                    />
+
+                    <button
+                      type="button"
+                      className={`about-video-testimonial__play${
+                        isIconVisible
+                          ? ' about-video-testimonial__play--visible'
+                          : ' about-video-testimonial__play--hidden'
+                      }`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleVideo(index);
+                      }}
+                      aria-label={
+                        isPlaying
+                          ? 'Pause testimonial video'
+                          : 'Play testimonial video'
+                      }
+                    >
+                      {iconAction === 'pause' ? (
+                        <CirclePause size={42} aria-hidden="true" />
+                      ) : (
+                        <CirclePlay size={42} aria-hidden="true" />
+                      )}
+                    </button>
                   </div>
-                  <a href={item.storyLink}>Client Story <ArrowRight size={15} /></a>
-                </div>
-              </article>
-            </SwiperSlide>
-          ))}
+
+                  {/* Stats */}
+                  <div className="about-video-testimonial__stats">
+                    {item.stats.map((stat) => (
+                      <div key={stat.label}>
+                        <strong>{stat.value}</strong>
+                        <span>{stat.label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Story */}
+                  <div className="about-video-testimonial__story">
+
+                    <blockquote>
+                      “{item.quote}”
+                    </blockquote>
+
+                    <div className="about-video-testimonial__author">
+                      <img
+                        src={resolveImageUrl(item.authorAvatar, 160)}
+                        alt={item.authorName}
+                        loading="lazy"
+                        decoding="async"
+                      />
+
+                      <div>
+                        <strong>{item.authorName}</strong>
+                        <span>{item.authorRole}</span>
+                      </div>
+                    </div>
+
+                    <Link to={item.storyLink}>
+                      Client Story
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+
+                  </div>
+
+                </article>
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
-        <div className="about-video-testimonials__controls" aria-label="Video testimonial navigation">
-          <button type="button" className="about-testi-prev" aria-label="Previous testimonial"><ArrowLeft size={22} /></button>
-          <button type="button" className="about-testi-next" aria-label="Next testimonial"><ArrowRight size={22} /></button>
+
+        {/* Navigation */}
+        <div
+          className="about-video-testimonials__controls"
+          aria-label="Video testimonial navigation"
+        >
+          <button
+            ref={setPrevEl}
+            type="button"
+            className="about-testi-prev"
+            aria-label="Previous testimonial"
+          >
+            <ArrowLeft size={22} aria-hidden="true" />
+          </button>
+
+          <button
+            ref={setNextEl}
+            type="button"
+            className="about-testi-next"
+            aria-label="Next testimonial"
+          >
+            <ArrowRight size={22} aria-hidden="true" />
+          </button>
         </div>
+
       </div>
     </section>
   );
