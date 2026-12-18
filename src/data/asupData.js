@@ -1,4 +1,5 @@
 import iceCreamStickImg from "../assets/images/hero-slider/ice-cream-stick.webp";
+import bannedVideo from "../assets/videos/banned.mp4";
 
 export const CATEGORY_COLLECTIONS = {
   cutlery: {
@@ -93,16 +94,16 @@ export const PRODUCT_CATEGORIES = [
     image: "photo-1514228742587-6b1558fcca3d",
     imageAlt: "Hot drinks ready for a cafe counter",
   },
-  {
-    id: 6,
-    name: "Plates",
-    slug: "plates",
-    group: "Tableware",
-    description:
-      "Heavy-duty bagasse round & compartment plates for hot gravies.",
-    image: "photo-1603199506016-b9a594b593c0",
-    imageAlt: "Natural fibre disposable plates set for a meal",
-  },
+  // {
+  //   id: 6,
+  //   name: "Plates",
+  //   slug: "plates",
+  //   group: "Tableware",
+  //   description:
+  //     "Heavy-duty bagasse round & compartment plates for hot gravies.",
+  //   image: "photo-1603199506016-b9a594b593c0",
+  //   imageAlt: "Natural fibre disposable plates set for a meal",
+  // },
   {
     id: 7,
     name: "Cups",
@@ -174,7 +175,7 @@ export const PRODUCT_CATEGORIES = [
 ];
 
 export const PRODUCT_GROUPS = [
-  "All Products",
+  "All Category",
   "Cutlery",
   "Tableware",
   "Sticks",
@@ -194,10 +195,10 @@ export function getCategoryPathForProductCategory(productSlug) {
     (filter) => filter.slug === productSlug,
   );
   if (matchingCollection && matchingFilter) {
-    return `/categories/${matchingCollection.slug}${matchingFilter.slug === "all" ? "" : `?sub=${matchingFilter.slug}`}`;
+    return `/categories/${matchingCollection.slug}`;
   }
   if (productSlug === "flags") {
-    return "/categories/flags?sub=wooden-food-flags";
+    return "/categories/flags";
   }
   const defaultCollection = Object.values(CATEGORY_COLLECTIONS)[0];
   return `/categories/${defaultCollection.slug}`;
@@ -320,7 +321,6 @@ export const PLASTIC_IMPACT_ITEMS = [
   //   plasticImageAlt: "Disposable ice-cream and confectionery sticks",
   //   productName: "ASUP Smooth Birchwood Candy & Ice-Cream Sticks",
   //   productSlug: "sticks",
-  //   targetPath: "/categories/cutlery?sub=ice-cream-sticks",
   //   alternativeImage: "photo-1488900128323-21503983a07e",
   //   alternativeImageAlt:
   //     "Frozen desserts and confectionery served on smooth wooden sticks",
@@ -367,7 +367,8 @@ export const PLASTIC_IMPACT_ITEMS = [
     plasticImageAlt: "Single-use decorative plastic flags and food picks",
     productName: "ASUP Eco Paper & Wooden Food Flags",
     productSlug: "flags",
-    targetPath: "/categories/flags?sub=plastic-flags",
+    targetPath: "/categories/flags",
+    targetSubFilter: "plastic-flags",
     alternativeImage: "photo-1568901346375-23c9450c58cd",
     alternativeImageAlt:
       "Burgers and platters styled with eco-friendly paper and wooden flags",
@@ -380,6 +381,90 @@ export const PLASTIC_IMPACT_ITEMS = [
   },
 ];
 export const ADMIN_WHATSAPP = "916355540109";
+
+export const BOTTLE_EXCHANGE_OPTIONS = [
+  {
+    id: "five-one-litre",
+    label: "5 Bottles (1 Litre each)",
+    bottleCount: 5,
+    bottleSize: "1L",
+    price: 150,
+    description: "Exchange 5 × 1L empty plastic bottles",
+  },
+  {
+    id: "ten-500ml",
+    label: "10 Bottles (500 ml each)",
+    bottleCount: 10,
+    bottleSize: "500ml",
+    price: 150,
+    description: "Exchange 10 × 500ml empty plastic bottles",
+  },
+  {
+    id: "twenty-250ml",
+    label: "20 Bottles (250 ml each)",
+    bottleCount: 20,
+    bottleSize: "250ml",
+    price: 150,
+    description: "Exchange 20 × 250ml empty plastic bottles",
+  },
+  {
+    id: "direct-buy",
+    label: "No Bottles (Direct Buy)",
+    bottleCount: 0,
+    bottleSize: null,
+    price: 200,
+    description: "Buy directly without bottle exchange",
+  },
+];
+
+export const ABOUT_VIDEO_TESTIMONIALS = [
+  {
+    id: "waste-recovery-story",
+    videoSrc: bannedVideo,
+    posterImage: "photo-1532996122724-e3c354a0b15b",
+    stats: [
+      { value: "2.5 Tonnes", label: "Plastic waste avoided" },
+      { value: "2.0 Tonnes", label: "Eco alternatives supplied" },
+      { value: "0.8 Tonnes", label: "Carbon footprint reduced" },
+    ],
+    quote: "Working with ASUP has helped us take a more structured and sustainable approach to waste management. Their innovative solutions have given us a better way to manage waste while contributing towards a cleaner environment.",
+    authorName: "Karan Gupta",
+    authorRole: "CTO, Shift",
+    authorAvatar: "photo-1500648767791-00dcc994a43e",
+    storyLink: "/contact",
+  },
+];
+
+export const CATEGORY_TESTIMONIALS = {
+  cutlery: [
+    { id: "cutlery-1", quote: "The wooden cutlery feels sturdy and arrives neatly packed for our daily takeaway orders.", authorName: "Riya Shah", authorRole: "Cafe Owner, Surat", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+    { id: "cutlery-2", quote: "A practical switch for our restaurant without affecting presentation or service quality.", authorName: "Neel Patel", authorRole: "Restaurant Manager", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+    { id: "cutlery-3", quote: "Bulk cartons are consistent and the team responds quickly when we need product guidance.", authorName: "Mira Joshi", authorRole: "Cloud Kitchen", avatar: "photo-1534528741775-53994a69daeb", rating: 5 },
+  ],
+  spoons: [
+    { id: "spoons-1", quote: "The spoons are smooth, strong and work well for desserts and tasting portions.", authorName: "Aarav Mehta", authorRole: "Dessert Brand", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+    { id: "spoons-2", quote: "Easy to order in bulk and reliable for consistent takeaway packaging.", authorName: "Isha Patel", authorRole: "Cafe Founder", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+  ],
+  forks: [
+    { id: "forks-1", quote: "Comfortable wooden forks that hold up well through busy meal-service hours.", authorName: "Jay Desai", authorRole: "Catering Partner", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+  ],
+  knives: [
+    { id: "knives-1", quote: "Useful for bakery portions and soft foods, with a clean natural finish.", authorName: "Naina Shah", authorRole: "Bakery Owner", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+  ],
+  straws: [
+    { id: "straws-1", quote: "A strong alternative for cold drinks and juice counters across our outlets.", authorName: "Dev Rana", authorRole: "Beverage Retailer", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+  ],
+  stirrers: [
+    { id: "stirrers-1", quote: "Smooth stirrers that are easy to stock and work consistently at our cafe counter.", authorName: "Kavya Modi", authorRole: "Cafe Operations", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+  ],
+  flags: [
+    { id: "flags-1", quote: "Custom flag picks add a polished finish to burgers and catering platters.", authorName: "Harsh Patel", authorRole: "QSR Partner", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+    { id: "flags-2", quote: "The bottle exchange option is clear and easy for our team to coordinate.", authorName: "Anjali Shah", authorRole: "Event Planner", avatar: "photo-1494790108377-be9c29b29330", rating: 5 },
+  ],
+  default: [
+    { id: "default-1", quote: "ASUP made sourcing practical alternatives straightforward for our repeat bulk orders.", authorName: "ASUP Customer", authorRole: "B2B Partner", avatar: "photo-1500648767791-00dcc994a43e", rating: 5 },
+  ],
+};
 
 // Admin: Replace or upload your PDF brochure at public/brochure/ASUP-Brochure.pdf
 export const BROCHURE_PDF_URL = "/brochure/ASUP-Brochure.pdf";
@@ -971,6 +1056,10 @@ export const PRODUCTS_CATALOG = productVariants.flatMap((product) => {
     subCategorySlug,
     categorySlug: subCategorySlug,
     categoryLabel: subFilter.label,
+    modalType: product.modalType || (parentCategorySlug === "flags" ? "bottle-exchange" : "custom-logo"),
+    gallery: Array.isArray(product.gallery) && product.gallery.length >= 3
+      ? product.gallery.slice(0, 3)
+      : [product.image, product.image, product.image],
     shortSummary: product.shortSummary || product.description,
     sizesAvailable: product.sizesAvailable || product.availableSizes.join(", "),
     idealFor:
@@ -993,7 +1082,8 @@ export const footerCategories = Object.values(CATEGORY_COLLECTIONS).flatMap(
       .filter((filter) => filter.slug !== "all")
       .map((filter) => ({
         label: filter.label,
-        to: `/categories/${collection.slug}?sub=${filter.slug}`,
+        to: `/categories/${collection.slug}`,
+        initialSubFilter: filter.slug,
       })),
 );
 

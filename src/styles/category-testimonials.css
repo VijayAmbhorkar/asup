@@ -1,0 +1,115 @@
+.category-testimonials {
+  padding: 64px 0 70px;
+  background: #fff;
+}
+
+.category-testimonials h2 {
+  margin: 0 0 28px;
+  color: #0f2944;
+  text-align: center;
+}
+
+.category-testimonials__swiper {
+  width: 100%;
+  padding: 10px 0 38px;
+}
+
+.category-testimonials .swiper-slide {
+  opacity: 0.48;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.category-testimonials .swiper-slide-active {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.category-testimonial-card {
+  position: relative;
+  min-height: 330px;
+  padding: 30px 28px 24px;
+  border: 1px solid #edf0ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(15, 41, 68, 0.05);
+  text-align: center;
+}
+
+.category-testimonials .swiper-slide-active .category-testimonial-card {
+  box-shadow: 0 14px 34px rgba(15, 41, 68, 0.12);
+}
+
+.category-testimonial-card__quote {
+  position: absolute;
+  top: 8px;
+  left: 24px;
+  color: #b0b8b2;
+  font-family: Georgia, serif;
+  font-size: 56px;
+  line-height: 1;
+}
+
+.category-testimonial-card img {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.category-testimonial-card p {
+  min-height: 78px;
+  margin: 0 auto 10px;
+  color: #69736c;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.category-testimonial-card__stars {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 8px;
+  color: #4c9de7;
+}
+
+.category-testimonial-card h3 {
+  margin: 0;
+  color: #0f2944;
+  font-size: 17px;
+}
+
+.category-testimonial-card__role {
+  color: #9aa39d;
+  font-size: 12px;
+}
+
+.category-testimonials .swiper-pagination-bullet-active {
+  background: #21884c;
+}
+
+.category-testimonials .swiper-button-prev,
+.category-testimonials .swiper-button-next {
+  color: #21884c;
+  background: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(15, 41, 68, 0.12);
+}
+
+.category-testimonials .swiper-button-prev::after,
+.category-testimonials .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+@media (max-width: 767px) {
+  .category-testimonials {
+    padding: 48px 0 56px;
+  }
+
+  .category-testimonial-card {
+    min-height: 310px;
+  }
+}

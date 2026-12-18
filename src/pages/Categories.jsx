@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, Link, useParams, useSearchParams } from 'react-router-dom';
+import { Navigate, Link, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,7 +7,6 @@ import {
   ChevronDown,
   MessageCircle,
   Search,
-  ShieldCheck,
   SlidersHorizontal,
   X,
 } from 'lucide-react';
@@ -16,6 +15,8 @@ import Breadcrumb from '../components/common/Breadcrumb.jsx';
 import { useLenis } from '../components/common/LenisWrapper.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import useGsapScroll from '../hooks/useGsapScroll.js';
+import ProductQuickViewModal from '../components/common/ProductQuickViewModal.jsx';
+import CategoryTestimonials from '../components/categories/CategoryTestimonials.jsx';
 import {
   CATEGORY_COLLECTIONS,
   createProductInquiryUrl,
@@ -28,112 +29,9 @@ import '../styles/categories.css';
 const INITIAL_ITEMS = 6;
 const ITEMS_PER_LOAD = 6;
 
-function ProductQuickViewModal({ product, onClose, isClosing }) {
-  const closeButtonRef = useRef(null);
-  const lenis = useLenis();
-
-  useEffect(() => {
-    if (!product) return undefined;
-
-    const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    const previousPaddingRight = document.body.style.paddingRight;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    const hasStableScrollbarGutter =
-      window.CSS?.supports('scrollbar-gutter: stable') &&
-      getComputedStyle(document.documentElement).scrollbarGutter.includes('stable');
-
-    if (!hasStableScrollbarGutter) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    document.body.classList.add('body--modal-open');
-    lenis?.stop();
-    closeButtonRef.current?.focus();
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.classList.remove('body--modal-open');
-      document.body.style.overflow = previousOverflow;
-      document.body.style.paddingRight = previousPaddingRight;
-      lenis?.start();
-      previousFocus?.focus?.();
-    };
-  }, [Boolean(product), lenis, onClose]);
-
-  if (!product) return null;
-
-  return (
-    <div
-      className={`product-modal${isClosing ? ' product-modal--closing' : ''}`}
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <section
-        className="product-modal__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="product-modal-title"
-        data-lenis-prevent
-      >
-        <button
-          className="product-modal__close"
-          type="button"
-          onClick={onClose}
-          aria-label="Close product details"
-          ref={closeButtonRef}
-        >
-          <X size={20} />
-        </button>
-        <div className="product-modal__image">
-          <img src={unsplashImage(product.image, 1100)} alt={product.imageAlt} loading="lazy" />
-          <span className="product-modal__category">{product.categoryLabel}</span>
-        </div>
-        <div className="product-modal__content">
-          <p className="eyebrow"><span className="eyebrow__line" /> Product details</p>
-          <h2 id="product-modal-title">{product.name}</h2>
-          <p className="product-modal__description">{product.shortSummary}</p>
-
-          <div className="product-modal__specifications">
-            <div>
-              <span className="product-modal__label">Material</span>
-              <p>{product.material}</p>
-            </div>
-            <div>
-              <span className="product-modal__label">Available sizes</span>
-              <p>{product.sizesAvailable}</p>
-            </div>
-            <div>
-              <span className="product-modal__label">Ideal for</span>
-              <p>{product.idealFor}</p>
-            </div>
-          </div>
-
-          <p className="product-modal__compliance"><ShieldCheck size={18} /> {product.compliance}</p>
-          <a
-            className="button button--primary product-modal__inquiry"
-            href={createProductInquiryUrl(product)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Inquire on WhatsApp <ArrowUpRight size={16} />
-          </a>
-        </div>
-      </section>
-    </div>
-  );
-}
-
 export default function Categories() {
   const { categorySlug } = useParams();
+  const location = useLocation();
   const requestedCollection = CATEGORY_COLLECTIONS[categorySlug];
   const activeCollection = requestedCollection || CATEGORY_COLLECTIONS.cutlery;
   const pageRef = useRef(null);
@@ -148,8 +46,12 @@ export default function Categories() {
   const lenis = useLenis();
   const { siteData } = useSiteData();
   const { settings } = siteData;
-  const [searchParams, setSearchParams] = useSearchParams();
-  const activeSubFilter = searchParams.get('sub') || 'all';
+  const initialLocationFilter = location.state?.initialSubFilter;
+  const [activeSubFilter, setActiveSubFilter] = useState(
+    activeCollection.subFilters.some((filter) => filter.slug === initialLocationFilter)
+      ? initialLocationFilter
+      : 'all',
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(INITIAL_ITEMS);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -235,15 +137,12 @@ export default function Categories() {
   }, []);
 
   useEffect(() => {
+    const requestedFilter = location.state?.initialSubFilter;
     const validFilter = activeCollection.subFilters.some(
-      (filter) => filter.slug === activeSubFilter,
+      (filter) => filter.slug === requestedFilter,
     );
-    if (validFilter) return;
-
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.delete('sub');
-    setSearchParams(nextParams, { replace: true, preventScrollReset: true });
-  }, [activeCollection.subFilters, activeSubFilter, searchParams, setSearchParams]);
+    setActiveSubFilter(validFilter ? requestedFilter : 'all');
+  }, [categorySlug, location.state, activeCollection.subFilters]);
 
   useEffect(() => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
@@ -335,10 +234,7 @@ export default function Categories() {
     setVisibleCount(INITIAL_ITEMS);
     setIsFilterOpen(false);
 
-    const nextParams = new URLSearchParams(searchParams);
-    if (subFilterSlug && subFilterSlug !== 'all') nextParams.set('sub', subFilterSlug);
-    else nextParams.delete('sub');
-    setSearchParams(nextParams, { preventScrollReset: true });
+    setActiveSubFilter(subFilterSlug || 'all');
   }
 
   function updateSearch(event) {
@@ -514,14 +410,14 @@ export default function Categories() {
                       >
                         View Product <ArrowRight size={14} />
                       </button>
-                      <a
+                      {/* <a
                         className="catalogue-card__button catalogue-card__button--inquiry"
                         href={createProductInquiryUrl(product, settings.whatsappNumber)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         Inquiry <ArrowUpRight size={14} />
-                      </a>
+                      </a> */}
                     </div>
                   </div>
                 </article>
@@ -537,7 +433,11 @@ export default function Categories() {
                   : 'Try a different search or choose another category.'}
               </p>
               {activeSubFilter === 'plastic-flags' && (
-                <Link className="button button--outline" to="/categories/flags?sub=wooden-food-flags">
+                <Link
+                  className="button button--outline"
+                  to="/categories/flags"
+                  state={{ initialSubFilter: 'wooden-food-flags' }}
+                >
                   Explore Eco Paper &amp; Wooden Flags
                 </Link>
               )}
@@ -584,6 +484,8 @@ export default function Categories() {
           )}
         </div>
       </section>
+
+      <CategoryTestimonials categorySlug={categorySlug} activeSubFilter={activeSubFilter} />
 
       <section className="categories-bottom-cta" aria-labelledby="categories-cta-title">
         <div className="container categories-bottom-cta__inner">

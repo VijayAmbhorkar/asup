@@ -491,7 +491,8 @@
 }
 
 .quote-form label {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   gap: 6px;
   color: #37463a;
@@ -499,9 +500,9 @@
   font-weight: 700;
 }
 
-.quote-form__full {
+/* .quote-form__full {
   grid-column: 1 / -1;
-}
+} */
 
 .quote-form input,
 .quote-form select,
@@ -1827,9 +1828,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .quote-form__full {
+  /* .quote-form__full {
     grid-column: auto;
-  }
+  } */
 
   .product-filters {
     flex-wrap: nowrap;

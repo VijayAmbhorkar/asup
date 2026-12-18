@@ -100,8 +100,7 @@
   transition: transform 180ms ease;
 }
 
-.nav-category-menu:hover .nav-category-menu__trigger svg,
-.nav-category-menu:focus-within .nav-category-menu__trigger svg {
+.nav-category-menu:has(.nav-category-menu__dropdown--open) .nav-category-menu__trigger svg {
   transform: rotate(180deg);
 }
 
@@ -136,8 +135,7 @@
   content: "";
 }
 
-.nav-category-menu:hover .nav-category-menu__dropdown,
-.nav-category-menu:focus-within .nav-category-menu__dropdown {
+.nav-category-menu__dropdown--open {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, 0);

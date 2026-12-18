@@ -71,8 +71,8 @@
 
 .country-phone-input__number:focus,
 .country-phone-input__search:focus-within {
-  /* border-color: var(--color-green-primary);
-  box-shadow: 0 0 0 3px rgba(33, 136, 76, 0.1); */
+  border-color: var(--color-green-primary);
+  box-shadow: 0 0 0 3px rgba(33, 136, 76, 0.1);
   outline: 0;
 }
 
@@ -94,6 +94,7 @@
   display: flex !important;
   height: 42px;
   align-items: center;
+  flex-direction: row !important;
   gap: 9px;
   padding: 0 11px;
   border: 1px solid var(--color-green-primary);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDownToLine, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSiteData } from '../../context/SiteDataContext.jsx';
@@ -19,12 +19,26 @@ const BULK_ENQUIRY_URL = createWhatsAppUrl(
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [categoriesExpanded, setCategoriesExpanded] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const { siteData } = useSiteData();
   const { navigation } = siteData;
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const categories = Object.values(CATEGORY_COLLECTIONS);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setCategoriesExpanded(false);
+    setIsDropdownOpen(false);
+    document.activeElement?.blur?.();
+  };
+
+  useEffect(() => {
+    setIsDropdownOpen(false);
+    setMenuOpen(false);
+    setCategoriesExpanded(false);
+    document.activeElement?.blur?.();
+  }, [location.pathname]);
 
   return (
     <header className="asup-header site-header">
@@ -36,19 +50,26 @@ export default function Header() {
         {/* ── Desktop nav ── */}
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => item.categoryMenu ? (
-            <div className="nav-category-menu" key={item.to}>
+            <div
+              className="nav-category-menu"
+              key={item.to}
+              onMouseEnter={() => setIsDropdownOpen(true)}
+              onMouseLeave={() => setIsDropdownOpen(false)}
+              onFocus={() => setIsDropdownOpen(true)}
+            >
               <NavLink
-                // to={item.to}
                 className={`nav-link nav-category-menu__trigger${pathname.startsWith('/categories') ? ' nav-link--active' : ''}`}
+                onClick={closeMenu}
               >
                 {item.label}<ChevronDown size={14} aria-hidden="true" />
               </NavLink>
-              <div className="nav-category-menu__dropdown">
+              <div className={`nav-category-menu__dropdown${isDropdownOpen ? ' nav-category-menu__dropdown--open' : ''}`}>
                 {categories.map((category) => (
                   <Link
                     className="nav-category-menu__item"
                     key={category.slug}
                     to={`/categories/${category.slug}`}
+                    onClick={closeMenu}
                   >
                     <span>
                       <strong>{category.navLabel}</strong>
@@ -65,6 +86,7 @@ export default function Header() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) => `nav-link${isActive ? ' nav-link--active' : ''}`}
+              onClick={closeMenu}
             >
               {item.label}
             </NavLink>

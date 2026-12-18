@@ -180,16 +180,16 @@ export default function AboutQuoteSection() {
                 />
               </label>
               <label className="quote-form__full">
-                Product category
+                Product Interest
                 <select name="category" defaultValue="" required>
-                  <option value="" disabled>Select a category</option>
+                  <option value="" disabled>Select a product</option>
                   {productCategories.map(({ name }) => (
                     <option key={name} value={name}>{name}</option>
                   ))}
                 </select>
               </label>
               <label className="quote-form__full">
-                Message / quantity
+                Your Message
                 <textarea
                   name="message"
                   rows="3"

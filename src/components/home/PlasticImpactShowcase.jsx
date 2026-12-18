@@ -89,6 +89,7 @@ function ImpactWorkflow({ item }) {
           <Link
             className="button button--primary impact-solution__link"
             to={item.targetPath}
+            state={item.targetSubFilter ? { initialSubFilter: item.targetSubFilter } : undefined}
           >
             Explore Alternative <ArrowRight size={16} />
           </Link>

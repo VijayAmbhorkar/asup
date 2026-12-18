@@ -83,7 +83,7 @@ const countries = [
 export default function CountryCodePhoneInput({
   id,
   name = 'phone',
-  label = 'Phone number',
+  label = 'Phone / WhatsApp',
   value,
   onChange,
   required = true,
@@ -145,7 +145,7 @@ export default function CountryCodePhoneInput({
 
   return (
     <div className="country-phone-input" ref={containerRef}>
-      <label className="country-phone-input__label" htmlFor={inputId}>{label}</label>
+      {label && <label className="country-phone-input__label" htmlFor={inputId}>{label}</label>}
       <div className="country-phone-input__control">
         <button
           className="country-phone-input__toggle"

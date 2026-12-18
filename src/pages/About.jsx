@@ -15,6 +15,7 @@ import {
 import { Link } from 'react-router-dom';
 import Breadcrumb from '../components/common/Breadcrumb.jsx';
 import VideoModal from '../components/common/VideoModal.jsx';
+import AboutVideoTestimonials from '../components/about/AboutVideoTestimonials.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { unsplashImage } from '../data/asupData.js';
 import useGsapScroll from '../hooks/useGsapScroll.js';
@@ -232,6 +233,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <AboutVideoTestimonials />
 
       {/* <section className="about-values section-pad">
         <div className="container">

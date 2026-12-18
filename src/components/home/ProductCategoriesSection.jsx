@@ -10,10 +10,10 @@ import {
 } from '../../data/asupData.js';
 
 export default function ProductCategoriesSection() {
-  const [activeTab, setActiveTab] = useState('All Products');
+  const [activeTab, setActiveTab] = useState('All Category');
   const { siteData } = useSiteData();
   const products = siteData.productCategories;
-  const visibleProducts = activeTab === 'All Products'
+  const visibleProducts = activeTab === 'All Category'
     ? products
     : products.filter((product) => product.group === activeTab);
 

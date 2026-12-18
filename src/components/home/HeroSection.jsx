@@ -48,7 +48,7 @@ export default function HeroSection() {
           </p>
           <p className="hero-left__sub">{home.heroSummary}</p>
           <div className="hero-actions">
-            <a
+            {/* <a
               className="button button--light"
               href={sampleKitUrl}
               target="_blank"
@@ -56,7 +56,10 @@ export default function HeroSection() {
             >
               Request sample Kit
               <ArrowRight size={16} />
-            </a>
+            </a> */}
+            <Link className="button button--light" to="/contact">
+              Get Enquiry <ArrowUpRight size={16} />
+            </Link>
             {/* <Link className="button button--translucent" to="/products">
               Bulk &amp; retail catalogue <ArrowUpRight size={15} />
             </Link> */}
@@ -112,7 +115,7 @@ export default function HeroSection() {
           effect="fade"
           fadeEffect={{ crossFade: true }}
           speed={750}
-          autoplay={{ delay: 4200, disableOnInteraction: false }}
+          autoplay={{ delay: 4200, disableOnInteraction: false, pauseOnMouseEnter: true }}
           loop
           pagination={{ clickable: true }}
         >

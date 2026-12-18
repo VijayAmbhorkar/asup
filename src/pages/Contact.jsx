@@ -94,7 +94,7 @@ export default function Contact() {
       name        && `• Name: ${name}`,
       business    && `• Business / Shop: ${business}`,
       `• Mobile: ${phone.dialCode} ${cleanPhone}`,
-      inquiryType && `• Inquiry Type: ${inquiryType}`,
+      // inquiryType && `• Inquiry Type: ${inquiryType}`,
       category    && `• Product Category: ${category}`,
       message     && `• Requirement / Message: ${message}`,
     ].filter(Boolean);
@@ -238,7 +238,7 @@ export default function Contact() {
                     phoneError={phoneError}
                   />
                 </div>
-                <label>
+                {/* <label>
                   Inquiry Type
                   <select name="inquiryType" defaultValue="" required>
                     <option value="" disabled>Select an enquiry type</option>
@@ -247,11 +247,11 @@ export default function Contact() {
                     <option>Custom Flags / Branding</option>
                     <option>Home / Event Pack</option>
                   </select>
-                </label>
+                </label> */}
                 <label className="contact-form__full">
                   Product Interest
                   <select name="productInterest" defaultValue="" required>
-                    <option value="" disabled>Select a product category</option>
+                    <option value="" disabled>Select a product</option>
                     {productCategories.map(({ name }) => (
                       <option key={name} value={name}>{name}</option>
                     ))}
