@@ -52,7 +52,7 @@ export const navigation = [
 ];
 
 export const PRODUCT_CATEGORIES = [
-  { id: 0, name: "All Products", slug: "all", group: "All Products" },
+  // { id: 0, name: "All Products", slug: "all", group: "All Products" },
   {
     id: 1,
     name: "Forks",
@@ -132,7 +132,7 @@ export const PRODUCT_CATEGORIES = [
   },
 ];
 
-export const PRODUCT_GROUPS = ["All Category", "Cutlery", "Flags"];
+export const PRODUCT_GROUPS = ["Cutlery", "Flags"];
 
 export const productCategories = PRODUCT_CATEGORIES.filter(
   (category) => category.slug !== "all",
@@ -1263,14 +1263,27 @@ export const faqs = [
   },
   {
     question:
-      "What is the minimum order quantity and delivery time from Surat?",
+      "How do I participate in the Circular Flag Drive, and how many PET bottles are required?",
     answer:
-      "Minimum quantities and dispatch timelines depend on the product and current stock. We confirm the MOQ and estimated delivery window with your quotation; local and pan-India orders are supported.",
+      "Joining is simple. Collect clean, empty post-consumer PET bottles and send them to ASUP’s Material Recovery Facility (MRF) in Surat using our standardized recovery tiers: 5 bottles (1-litre), 10 bottles (500 ml / ½-litre), or 20 bottles (250 ml / ¼-litre). We recycle the collected PET into durable rPET fiber, print your Indian National Flag (or flags of other nations), and dispatch them back to you or your organization at a nominal cost.",
   },
   {
-    question: "Can I request a sample kit before buying in bulk?",
+    question:
+      "How does this drive support Extended Producer Responsibility (EPR) and the Plastic Ban?",
     answer:
-      "Yes. Send us the categories you want to test, your business name and delivery city using the bulk enquiry form. Our team can confirm sample availability and shipping.",
+      "Our drive is an Extended Individual Responsibility model designed to help achieve EPR compliance under the MSW Rules, 2016, while directly supporting India’s Single-Use Plastic Ban (effective 1 July 2022) and the Har Ghar Tiranga campaign. By replacing banned single-use plastic flags with recycled fabric flags made from recovered PET waste, participants turn everyday waste into a responsible, circular action.  ",
+  },
+  {
+    question:
+      "What proof or recognition do participants receive after submitting PET bottles?",
+    answer:
+      "Every batch sent to our MRF plant is weighed, logged, and assigned a traceability ID. Upon completion, participants receive verified PET bottle waste traceability and recycling certification along with IEC (Information, Education, and Communication) recognition—valuable credentials for school initiatives, corporate ESG reports, and CSR documentation.  ",
+  },
+  {
+    question:
+      "Who can join the drive—is it only for individuals, or can businesses and institutions participate?",
+    answer:
+      "Anyone can join. The Circular Flag Drive is open to individual citizens, schools, colleges, housing societies, corporate offices, retail brands, and event organizers across India. Whether you are submitting a small batch of bottles for Har Ghar Tiranga or organizing a large-scale corporate or international event, our team can coordinate bulk recovery and custom flag printing directly from Surat.",
   },
 ];
 
