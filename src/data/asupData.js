@@ -32,9 +32,10 @@ export const CATEGORY_COLLECTIONS = {
     slug: "flags",
     navLabel: "Flags",
     navDescription: "Food-safe presentation flags & picks",
-    heroTitle: "Food-Safe Presentation Flags & Picks",
+    heroTitle:
+      "​The World’s 1st Extended Individual Responsibility Drive — Give PET Bottles, Get Flags, Achieve MSW 2016 EPR.",
     heroSubtitle:
-      "Sturdy, customisable flags and decorative picks for burgers, sandwiches, bakery platters, and catering events.",
+      "​Every Citizen Informed. Every Bottle Accounted. Every Flag Earned.",
     heroImage: "photo-1555939594-58d7cb561ad1",
     subFilters: [
       { slug: "all", label: "All Flags & Picks" },
@@ -1326,7 +1327,7 @@ export const siteContent = {
         "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, straws, stirrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
       heading: "Committed to Practical Alternatives to Single-Use Plastics",
       summary:
-        "Based in Surat, Gujarat, ASUP manufactures and supplies sturdy, CPCB-compliant wooden cutlery, food-grade sticks, and presentation flags built for Indian kitchens, brands, and households.",
+        "Based in Surat, Gujarat, ASUP manufactures and supplies sturdy, CPCB-compliant.",
     },
     contact: {
       title:

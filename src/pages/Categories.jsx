@@ -250,9 +250,9 @@ export default function Categories() {
         }}
       >
         <div className="container categories-hero__content gsap-hero-enter">
-          <p className="eyebrow"><span className="eyebrow__line" /> ASUP product catalogue</p>
+          <p className="eyebrow"><span className="eyebrow__line" /> HAR GHAR TIRANGA | CIRCULAR ECONOMY</p>
           <h1>{activeCollection.heroTitle}</h1>
-          <Breadcrumb
+          {/* <Breadcrumb
             items={[
               { label: 'Home', to: '/' },
               { label: 'Our Categories', to: '/categories/cutlery' },
@@ -261,7 +261,7 @@ export default function Categories() {
                 ? [{ label: activeSubFilterLabel }]
                 : []),
             ]}
-          />
+          /> */}
           <p className="categories-hero__subtitle">{activeCollection.heroSubtitle}</p>
         </div>
       </section>
