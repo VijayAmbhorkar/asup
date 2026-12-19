@@ -7,6 +7,7 @@ import { ABOUT_VIDEO_TESTIMONIALS, resolveImageUrl } from "../data/asupData.js";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import "../styles/about.css";
+import WorkMachine from 
 
 export default function About() {
   const pageRef = useRef(null);

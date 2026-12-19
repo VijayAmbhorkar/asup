@@ -1,7 +1,7 @@
 /* Deep Navy + Warm Amber Video Testimonial Slider (shared by About & Categories pages) */
 .about-video-testimonials {
   padding: 48px 24px 56px;
-  background: #0f2944;
+  /* background: #0f2944; */
   color: #fff;
 }
 
@@ -12,7 +12,7 @@
 
 .about-video-testimonials h2 {
   margin: 0 0 28px;
-  color: #fff;
+  color: #163451;
   text-align: center;
 }
 
@@ -198,13 +198,13 @@
 
 .about-video-testimonials__controls button {
   display: grid;
-  width: 52px;
-  height: 46px;
+  padding: 5px;
   place-items: center;
   color: #0f2944;
   background: #fff;
   border: 0;
-  border-radius: 0;
+  border-radius: 50%;
+  box-shadow: 0px 0px 3px #0f2944;
   cursor: pointer;
   transition:
     background-color 160ms ease,
