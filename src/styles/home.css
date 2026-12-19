@@ -702,7 +702,7 @@
 .product-card__image {
   position: relative;
   display: block;
-  height: clamp(160px, 16vw, 215px);
+  height: fit-content;
   overflow: hidden;
   background: #e8e9df;
 }
@@ -1713,10 +1713,6 @@
     gap: 13px;
   }
 
-  .product-card__image {
-    height: 210px;
-  }
-
   .video-showcase__image,
   .video-showcase__content {
     min-height: 410px;
@@ -1848,10 +1844,6 @@
 
   .product-grid {
     gap: 10px;
-  }
-
-  .product-card__image {
-    height: 150px;
   }
 
   .product-card__body {

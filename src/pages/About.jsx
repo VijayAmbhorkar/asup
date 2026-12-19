@@ -3,10 +3,7 @@ import { Leaf, ShieldCheck } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb.jsx";
 import AboutVideoTestimonials from "../components/about/AboutVideoTestimonials.jsx";
 import { useSiteData } from "../context/SiteDataContext.jsx";
-import {
-  ABOUT_VIDEO_TESTIMONIALS,
-  resolveImageUrl,
-} from "../data/asupData.js";
+import { ABOUT_VIDEO_TESTIMONIALS, resolveImageUrl } from "../data/asupData.js";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import "../styles/about.css";
@@ -32,7 +29,8 @@ export default function About() {
           />
           <div className="about-hero__intro gsap-hero-enter">
             <p className="eyebrow">
-              <span className="eyebrow__line" /> Sustainable Choices for a Better Everyday—Without Compromise.
+              <span className="eyebrow__line" /> Sustainable Choices for a
+              Better Everyday—Without Compromise.
             </p>
             <h1>{aboutCopy.heading}</h1>
             <p className="about-hero__summary">{aboutCopy.summary}</p>
@@ -60,7 +58,15 @@ export default function About() {
                 Everyday cutlery &amp; sticks, supplied from Surat
               </figcaption>
             </figure>
-        
+            <figure className="about-gallery__item about-gallery__item--right gsap-hero-enter">
+              <img
+                src={resolveImageUrl("photo-1544145945-f90425340c7e", 900)}
+                alt="Cold drinks prepared with paper straws and beverage sterrers"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>For straws, sterrers &amp; more</figcaption>
+            </figure>
           </div>
         </div>
       </section>

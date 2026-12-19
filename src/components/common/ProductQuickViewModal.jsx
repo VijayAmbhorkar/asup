@@ -285,16 +285,16 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
             <span className="product-modal__badge">{badge}</span>
             <Swiper
               className="product-modal__main-swiper"
-              modules={[Autoplay, EffectFade]}
+              // modules={[Autoplay, EffectFade]}
               effect="fade"
               fadeEffect={{ crossFade: true }}
               loop
               speed={700}
-              autoplay={{
-                delay: 3500,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }}
+              // autoplay={{
+              //   delay: 3500,
+              //   disableOnInteraction: false,
+              //   pauseOnMouseEnter: true,
+              // }}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
               }}
@@ -378,11 +378,11 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
                 </div>
               )}
 
-              <p className="product-modal__compliance">
+              {/* <p className="product-modal__compliance">
                 <ShieldCheck size={17} />
                 Confirm current product-specific plastic-ban and material
                 documentation before ordering.
-              </p>
+              </p> */}
               <button
                 type="button"
                 className="product-modal__primary"
