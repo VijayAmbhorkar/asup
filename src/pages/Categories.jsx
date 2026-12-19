@@ -1,5 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, useLocation, useParams } from 'react-router-dom';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { Navigate, useLocation, useParams } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,22 +16,22 @@ import {
   Search,
   SlidersHorizontal,
   X,
-} from 'lucide-react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Breadcrumb from '../components/common/Breadcrumb.jsx';
-import { useLenis } from '../components/common/LenisWrapper.jsx';
-import { useSiteData } from '../context/SiteDataContext.jsx';
-import useGsapScroll from '../hooks/useGsapScroll.js';
-import usePageSeo from '../hooks/usePageSeo.js';
-import ProductQuickViewModal from '../components/common/ProductQuickViewModal.jsx';
-import CategoryTestimonials from '../components/categories/CategoryTestimonials.jsx';
+} from "lucide-react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Breadcrumb from "../components/common/Breadcrumb.jsx";
+import { useLenis } from "../components/common/LenisWrapper.jsx";
+import { useSiteData } from "../context/SiteDataContext.jsx";
+import useGsapScroll from "../hooks/useGsapScroll.js";
+import usePageSeo from "../hooks/usePageSeo.js";
+import ProductQuickViewModal from "../components/common/ProductQuickViewModal.jsx";
+import CategoryTestimonials from "../components/categories/CategoryTestimonials.jsx";
 import {
   CATEGORY_COLLECTIONS,
   createWhatsAppUrl,
   PRODUCTS_CATALOG,
   unsplashImage,
-} from '../data/asupData.js';
-import '../styles/categories.css';
+} from "../data/asupData.js";
+import "../styles/categories.css";
 
 const INITIAL_ITEMS = 6;
 const ITEMS_PER_LOAD = 6;
@@ -47,11 +54,13 @@ export default function Categories() {
   const { settings } = siteData;
   const initialLocationFilter = location.state?.initialSubFilter;
   const [activeSubFilter, setActiveSubFilter] = useState(
-    activeCollection.subFilters.some((filter) => filter.slug === initialLocationFilter)
+    activeCollection.subFilters.some(
+      (filter) => filter.slug === initialLocationFilter,
+    )
       ? initialLocationFilter
-      : 'all',
+      : "all",
   );
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(INITIAL_ITEMS);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -61,7 +70,10 @@ export default function Categories() {
   useGsapScroll(pageRef);
 
   const collectionProducts = useMemo(
-    () => PRODUCTS_CATALOG.filter((product) => product.parentCategorySlug === categorySlug),
+    () =>
+      PRODUCTS_CATALOG.filter(
+        (product) => product.parentCategorySlug === categorySlug,
+      ),
     [categorySlug],
   );
 
@@ -69,7 +81,8 @@ export default function Categories() {
     const query = searchQuery.trim().toLowerCase();
     return collectionProducts.filter((product) => {
       const matchesSubFilter =
-        activeSubFilter === 'all' || product.subCategorySlug === activeSubFilter;
+        activeSubFilter === "all" ||
+        product.subCategorySlug === activeSubFilter;
       const matchesQuery =
         !query ||
         [
@@ -78,30 +91,37 @@ export default function Categories() {
           product.shortSummary,
           product.material,
           product.sizesAvailable,
-        ].join(' ').toLowerCase().includes(query);
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(query);
       return matchesSubFilter && matchesQuery;
     });
   }, [activeSubFilter, collectionProducts, searchQuery]);
 
   const filtersWithCounts = useMemo(
-    () => activeCollection.subFilters.map((filter) => {
-      const query = searchQuery.trim().toLowerCase();
-      const count = collectionProducts.filter((product) => {
-        const matchesSubFilter =
-          filter.slug === 'all' || product.subCategorySlug === filter.slug;
-        const matchesQuery =
-          !query ||
-          [
-            product.name,
-            product.categoryLabel,
-            product.shortSummary,
-            product.material,
-            product.sizesAvailable,
-          ].join(' ').toLowerCase().includes(query);
-        return matchesSubFilter && matchesQuery;
-      }).length;
-      return { ...filter, count };
-    }),
+    () =>
+      activeCollection.subFilters.map((filter) => {
+        const query = searchQuery.trim().toLowerCase();
+        const count = collectionProducts.filter((product) => {
+          const matchesSubFilter =
+            filter.slug === "all" || product.subCategorySlug === filter.slug;
+          const matchesQuery =
+            !query ||
+            [
+              product.name,
+              product.categoryLabel,
+              product.shortSummary,
+              product.material,
+              product.sizesAvailable,
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(query);
+          return matchesSubFilter && matchesQuery;
+        }).length;
+        return { ...filter, count };
+      }),
     [activeCollection.subFilters, collectionProducts, searchQuery],
   );
 
@@ -109,10 +129,13 @@ export default function Categories() {
   const progress = filteredProducts.length
     ? Math.min((visibleProducts.length / filteredProducts.length) * 100, 100)
     : 0;
-  const hasActiveFilters = Boolean(activeSubFilter !== 'all' || searchQuery.trim());
+  const hasActiveFilters = Boolean(
+    activeSubFilter !== "all" || searchQuery.trim(),
+  );
 
   const openProductModal = useCallback((product) => {
-    if (modalCloseTimerRef.current) window.clearTimeout(modalCloseTimerRef.current);
+    if (modalCloseTimerRef.current)
+      window.clearTimeout(modalCloseTimerRef.current);
     closingModalRef.current = false;
     setIsClosingModal(false);
     setSelectedProduct(product);
@@ -130,17 +153,21 @@ export default function Categories() {
     }, 280);
   }, [selectedProduct]);
 
-  useEffect(() => () => {
-    if (modalCloseTimerRef.current) window.clearTimeout(modalCloseTimerRef.current);
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (modalCloseTimerRef.current)
+        window.clearTimeout(modalCloseTimerRef.current);
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const requestedFilter = location.state?.initialSubFilter;
     const validFilter = activeCollection.subFilters.some(
       (filter) => filter.slug === requestedFilter,
     );
-    setActiveSubFilter(validFilter ? requestedFilter : 'all');
+    setActiveSubFilter(validFilter ? requestedFilter : "all");
   }, [categorySlug, location.state, activeCollection.subFilters]);
 
   useEffect(() => {
@@ -155,7 +182,7 @@ export default function Categories() {
     (filter) => filter.slug === activeSubFilter,
   );
   const seoDescription =
-    activeFilterMeta && activeFilterMeta.slug !== 'all'
+    activeFilterMeta && activeFilterMeta.slug !== "all"
       ? `Browse ${activeFilterMeta.label.toLowerCase()} from ASUP Surat. Explore product details and contact our team directly on WhatsApp for bulk enquiries.`
       : activeCollection.heroSubtitle;
 
@@ -167,16 +194,18 @@ export default function Categories() {
 
   useLayoutEffect(() => {
     lenis?.scrollTo(0, { immediate: true });
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const refreshFrame = window.requestAnimationFrame(() =>
+      ScrollTrigger.refresh(),
+    );
     return () => window.cancelAnimationFrame(refreshFrame);
   }, [activeSubFilter, categorySlug, lenis]);
 
   useEffect(() => {
     activeCategoryButtonRef.current?.scrollIntoView({
-      block: 'nearest',
-      inline: 'nearest',
-      behavior: 'smooth',
+      block: "nearest",
+      inline: "nearest",
+      behavior: "smooth",
     });
   }, [activeSubFilter]);
 
@@ -187,7 +216,9 @@ export default function Categories() {
     setIsLoadingMore(true);
     const resultCount = filteredProducts.length;
     timerRef.current = window.setTimeout(() => {
-      setVisibleCount((currentCount) => Math.min(currentCount + ITEMS_PER_LOAD, resultCount));
+      setVisibleCount((currentCount) =>
+        Math.min(currentCount + ITEMS_PER_LOAD, resultCount),
+      );
       loadingRef.current = false;
       setIsLoadingMore(false);
       timerRef.current = null;
@@ -198,11 +229,15 @@ export default function Categories() {
 
   useEffect(() => {
     const sentinel = loadMoreRef.current;
-    if (!sentinel || !('IntersectionObserver' in window)) return undefined;
+    if (!sentinel || !("IntersectionObserver" in window)) return undefined;
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) latestLoadMore.current?.();
-    }, { rootMargin: '0px 0px 120px 0px' });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting))
+          latestLoadMore.current?.();
+      },
+      { rootMargin: "0px 0px 120px 0px" },
+    );
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, [filteredProducts.length]);
@@ -215,7 +250,7 @@ export default function Categories() {
     setVisibleCount(INITIAL_ITEMS);
     setIsFilterOpen(false);
 
-    setActiveSubFilter(subFilterSlug || 'all');
+    setActiveSubFilter(subFilterSlug || "all");
   }
 
   function updateSearch(event) {
@@ -228,14 +263,16 @@ export default function Categories() {
   }
 
   function resetFilters() {
-    setSearchQuery('');
-    chooseSubFilter('all');
+    setSearchQuery("");
+    chooseSubFilter("all");
   }
 
-  if (!requestedCollection) return <Navigate to="/categories/cutlery" replace />;
+  if (!requestedCollection)
+    return <Navigate to="/categories/cutlery" replace />;
 
-  const activeSubFilterLabel =
-    activeCollection.subFilters.find((filter) => filter.slug === activeSubFilter)?.label;
+  const activeSubFilterLabel = activeCollection.subFilters.find(
+    (filter) => filter.slug === activeSubFilter,
+  )?.label;
   const bulkWhatsAppUrl = createWhatsAppUrl(
     `Hello ASUP Surat, please share your ${activeCollection.navLabel.toLowerCase()} catalogue, availability and bulk carton details.`,
     settings.whatsappNumber,
@@ -250,7 +287,10 @@ export default function Categories() {
         }}
       >
         <div className="container categories-hero__content gsap-hero-enter">
-          <p className="eyebrow"><span className="eyebrow__line" /> HAR GHAR TIRANGA | CIRCULAR ECONOMY</p>
+          <p className="eyebrow">
+            <span className="eyebrow__line" /> HAR GHAR TIRANGA | CIRCULAR
+            ECONOMY
+          </p>
           <h1>{activeCollection.heroTitle}</h1>
           {/* <Breadcrumb
             items={[
@@ -262,11 +302,16 @@ export default function Categories() {
                 : []),
             ]}
           /> */}
-          <p className="categories-hero__subtitle">{activeCollection.heroSubtitle}</p>
+          <p className="categories-hero__subtitle">
+            {activeCollection.heroSubtitle}
+          </p>
         </div>
       </section>
 
-      <section className="categories-workspace container" aria-label={`${activeCollection.navLabel} catalogue`}>
+      <section
+        className="categories-workspace container"
+        aria-label={`${activeCollection.navLabel} catalogue`}
+      >
         <button
           className="categories-mobile-filter-toggle"
           type="button"
@@ -278,13 +323,16 @@ export default function Categories() {
         </button>
 
         <aside
-          className={`categories-sidebar${isFilterOpen ? ' categories-sidebar--open' : ''}`}
+          className={`categories-sidebar${isFilterOpen ? " categories-sidebar--open" : ""}`}
           id="categories-sidebar"
           aria-label={`${activeCollection.navLabel} catalogue filters`}
           data-lenis-prevent
         >
           <div className="categories-sidebar__heading">
-            <div><p className="eyebrow">Find your product</p><h2>Filters</h2></div>
+            <div>
+              <p className="eyebrow">Find your product</p>
+              <h2>Filters</h2>
+            </div>
             <button
               type="button"
               className="categories-sidebar__close"
@@ -316,14 +364,16 @@ export default function Categories() {
                 return (
                   <button
                     ref={isActive ? activeCategoryButtonRef : null}
-                    className={`categories-category-filter__item${isActive ? ' categories-category-filter__item--active' : ''}`}
+                    className={`categories-category-filter__item${isActive ? " categories-category-filter__item--active" : ""}`}
                     type="button"
                     key={filter.slug}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => chooseSubFilter(filter.slug)}
                   >
                     <span>{filter.label}</span>
-                    <span className="categories-category-filter__count">{filter.count}</span>
+                    <span className="categories-category-filter__count">
+                      {filter.count}
+                    </span>
                   </button>
                 );
               })}
@@ -331,7 +381,9 @@ export default function Categories() {
           </div>
 
           <div className="categories-help-card">
-            <span className="categories-help-card__icon"><MessageCircle size={19} /></span>
+            <span className="categories-help-card__icon">
+              <MessageCircle size={19} />
+            </span>
             <h3>Need custom sizes or bulk cartons?</h3>
             <p>Tell us what you serve and where it needs to go.</p>
             <a href={bulkWhatsAppUrl} target="_blank" rel="noopener noreferrer">
@@ -355,12 +407,17 @@ export default function Categories() {
               <p className="eyebrow">Browse ASUP range</p>
               <h2>{activeSubFilterLabel || activeCollection.navLabel}</h2>
               <p className="categories-toolbar__count">
-                {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
-                {searchQuery.trim() ? ' found' : ' in this collection'}
+                {filteredProducts.length}{" "}
+                {filteredProducts.length === 1 ? "product" : "products"}
+                {searchQuery.trim() ? " found" : " in this collection"}
               </p>
             </div>
             {hasActiveFilters && (
-              <button className="categories-reset" type="button" onClick={resetFilters}>
+              <button
+                className="categories-reset"
+                type="button"
+                onClick={resetFilters}
+              >
                 <X size={14} /> Reset filter
               </button>
             )}
@@ -376,11 +433,20 @@ export default function Categories() {
                     onClick={() => openProductModal(product)}
                     aria-label={`View ${product.name}`}
                   >
-                    <img src={unsplashImage(product.image, 720)} alt={product.imageAlt} loading="lazy" decoding="async" />
-                    <span className="catalogue-card__view-indicator"><ArrowUpRight size={16} /></span>
+                    <img
+                      src={product.image}
+                      alt={product.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="catalogue-card__view-indicator">
+                      <ArrowUpRight size={16} />
+                    </span>
                   </button>
                   <div className="catalogue-card__content">
-                    <span className="catalogue-card__category">{product.categoryLabel}</span>
+                    <span className="catalogue-card__category">
+                      {product.categoryLabel}
+                    </span>
                     <h3>{product.name}</h3>
                     <p>{product.shortSummary}</p>
                     <div className="catalogue-card__actions">
@@ -409,7 +475,11 @@ export default function Categories() {
               <Search size={25} />
               <h3>No matching products</h3>
               <p>Try a different search or choose another category.</p>
-              <button className="button button--outline" type="button" onClick={resetFilters}>
+              <button
+                className="button button--outline"
+                type="button"
+                onClick={resetFilters}
+              >
                 Reset search
               </button>
             </div>
@@ -418,7 +488,8 @@ export default function Categories() {
           {filteredProducts.length > 0 && (
             <div className="categories-load-more">
               <p className="categories-load-more__text">
-                You&apos;ve viewed {visibleProducts.length} of {filteredProducts.length} products
+                You&apos;ve viewed {visibleProducts.length} of{" "}
+                {filteredProducts.length} products
               </p>
               <div
                 className="categories-load-more__track"
@@ -437,23 +508,33 @@ export default function Categories() {
                   onClick={() => latestLoadMore.current?.()}
                   disabled={isLoadingMore}
                 >
-                  {isLoadingMore
-                    ? <span className="categories-spinner" aria-hidden="true" />
-                    : <ChevronDown size={16} />}
-                  {isLoadingMore ? 'Loading products' : 'Load more products'}
+                  {isLoadingMore ? (
+                    <span className="categories-spinner" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown size={16} />
+                  )}
+                  {isLoadingMore ? "Loading products" : "Load more products"}
                 </button>
               ) : (
                 <p className="categories-load-more__complete">
-                  <Check size={15} /> All {filteredProducts.length} products displayed
+                  <Check size={15} /> All {filteredProducts.length} products
+                  displayed
                 </p>
               )}
-              <div className="categories-load-more__sentinel" ref={loadMoreRef} aria-hidden="true" />
+              <div
+                className="categories-load-more__sentinel"
+                ref={loadMoreRef}
+                aria-hidden="true"
+              />
             </div>
           )}
         </div>
       </section>
 
-      <CategoryTestimonials categorySlug={categorySlug} activeSubFilter={activeSubFilter} />
+      <CategoryTestimonials
+        categorySlug={categorySlug}
+        activeSubFilter={activeSubFilter}
+      />
 
       {/* <section className="categories-bottom-cta" aria-labelledby="categories-cta-title">
         <div className="container categories-bottom-cta__inner">

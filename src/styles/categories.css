@@ -44,7 +44,9 @@
 }
 
 .categories-hero .asup-breadcrumb a,
-.categories-hero .asup-breadcrumb__item > span:not(.asup-breadcrumb__separator) {
+.categories-hero
+  .asup-breadcrumb__item
+  > span:not(.asup-breadcrumb__separator) {
   color: #fff;
 }
 
@@ -371,7 +373,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(154px, 16vw, 205px);
+  height: fit-content;
   overflow: hidden;
   padding: 0;
   border: 0;
@@ -1007,10 +1009,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .catalogue-card__image {
-    height: clamp(180px, 31vw, 260px);
-  }
-
   .catalogue-card__content {
     min-height: 170px;
     padding: 15px;
@@ -1091,11 +1089,6 @@
   .catalogue-card {
     border-radius: 12px;
   }
-
-  .catalogue-card__image {
-    height: clamp(175px, 55vw, 240px);
-  }
-
   .catalogue-card__content {
     min-height: 0;
     padding: 14px;

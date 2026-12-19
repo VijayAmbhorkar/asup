@@ -1,6 +1,86 @@
 import iceCreamStickImg from "../assets/images/hero-slider/ice-cream-stick.webp";
 import bannedVideo from "../assets/videos/banned.mp4";
 
+// -------------------------------- Local Product Images --------------------------------
+// -------------------------------- Cutlery Categories Product Images --------------------------------
+
+// Spoons
+import NineFiveSpoon from "../assets/images/products/spoons/NineFive/NineFive.jpg";
+import NineFiveUseSpoon from "../assets/images/products/spoons/NineFive/NineFive-use.webp";
+import NineFiveCompostSpoon from "../assets/images/products/spoons/NineFive/NineFive-compost.jpg";
+
+import OneFourZeroSpoon from "../assets/images/products/spoons/OneFourZero/OneFourZero.jpg";
+import OneFourZeroUseSpoon from "../assets/images/products/spoons/OneFourZero/OneFourZero-use.jpg";
+import OneFourZeroCompostSpoon from "../assets/images/products/spoons/OneFourZero/OneFourZero-compost.jpg";
+
+import OneOneZeroSpoon from "../assets/images/products/spoons/OneOneZero/OneOneZero.jpg";
+import OneOneZeroUseSpoon from "../assets/images/products/spoons/OneOneZero/OneOneZero-use.jpg";
+import OneOneZeroCompostSpoon from "../assets/images/products/spoons/OneOneZero/OneOneZero-compost.jpg";
+
+import OneSixZeroSpoon from "../assets/images/products/spoons/OneSixZero/OneSixZero.jpg";
+import OneSixZeroUseSpoon from "../assets/images/products/spoons/OneSixZero/OneSixZero-use.jpg";
+import OneSixZeroCompostSpoon from "../assets/images/products/spoons/OneSixZero/OneSixZero-compost.jpg";
+
+import OneZeroZeroSpoon from "../assets/images/products/spoons/OneZeroZero/OneZeroZero.webp";
+import OneZeroZeroUseSpoon from "../assets/images/products/spoons/OneZeroZero/OneZeroZero-use.jpg";
+import OneZeroZeroCompostSpoon from "../assets/images/products/spoons/OneZeroZero/OneZeroZero-compost.jpg";
+
+import RomanOneSixZeroSpoon from "../assets/images/products/spoons/RomanOneSixZero/Roman-OneSixZero.jpg";
+import RomanOneSixZeroUseSpoon from "../assets/images/products/spoons/RomanOneSixZero/Roman-OneSixZero-use.webp";
+import RomanOneSixZeroCompostSpoon from "../assets/images/products/spoons/RomanOneSixZero/Roman-OneSixZero-compost.jpg";
+
+// Spork
+import OneSixZeroSpork from "../assets/images/products/spork/OneSixZero.webp";
+import OneSixZeroUseSpork from "../assets/images/products/spork/OneSixZero-use.jpg";
+import OneSixZeroCompostSpork from "../assets/images/products/spork/OneSixZero-compost.jpg";
+
+// Sterrer
+import sterrerOneFourZeroSterrer from "../assets/images/products/sterrer/OneFourZero.jpg";
+import sterrerOneOneZeroSterrer from "../assets/images/products/sterrer/OneOneZero.webp";
+import sterrerUseSterrer from "../assets/images/products/sterrer/sterrer-use.webp";
+import sterrerCompostSterrer from "../assets/images/products/sterrer/sterrer-compost.jpg";
+
+// Forks
+import CompostForks from "../assets/images/products/forks/OneFourZero-compost.jpg";
+import OneFourZeroForks from "../assets/images/products/forks/OneFourZero/OneFourZero.jpg";
+import OneFourZeroUseForks from "../assets/images/products/forks/OneFourZero/OneFourZero-use.webp";
+import OneSixZeroForks from "../assets/images/products/forks/OneSixZero/OneSixZero.jpg";
+import OneSixZeroUseForks from "../assets/images/products/forks/OneSixZero/OneSixZero-use.jpg";
+
+// Candy Stick
+import OneOneFourCandyStick from "../assets/images/products/candy-stick/OneOneFour.jpg";
+import OneOneFourUseCandyStick from "../assets/images/products/candy-stick/OneOneFour-use.webp";
+import OneOneFourCompostCandyStick from "../assets/images/products/candy-stick/OneOneFour-compost.jpg";
+
+// Knives
+import OneSixFiveKnives from "../assets/images/products/knives/OneSixFive.jpg";
+import OneSixFiveUseKnives from "../assets/images/products/knives/OneSixFive-use.jpg";
+import OneSixFiveCompostKnives from "../assets/images/products/knives/OneSixFive-compost.jpg";
+
+// Paddle Stick
+import OneSixZeroPaddleStick from "../assets/images/products/paddle-stick/NineFive.jpg";
+import OneSixZeroUsePaddleStick from "../assets/images/products/paddle-stick/NineFive-use.jpg";
+import OneSixZeroCompostPaddleStick from "../assets/images/products/paddle-stick/NineFive-compost.jpg";
+
+// Scoop
+import SevenFiveScoop from "../assets/images/products/scoop/SevenFive.jpg";
+import SevenFiveUseScoop from "../assets/images/products/scoop/SevenFive-use.jpg";
+import SevenFiveCompostScoop from "../assets/images/products/scoop/SevenFive-compost.jpg";
+
+// Skewer
+import OneFiveZeroSkewer from "../assets/images/products/skewer/OneFiveZero.jpg";
+import OneTwoZeroSkewer from "../assets/images/products/skewer/OneTwoZero.jpg";
+import UseSkewer from "../assets/images/products/skewer/skewer-use.webp";
+import CompostSkewer from "../assets/images/products/skewer/skewer-compost.jpg";
+
+// -------------------------------- Flag Categories Product Images --------------------------------
+// Indian Flag
+import FirstIndianFlag from "../assets/images/products/flags/indian-flag-first.webp";
+import SecondIndianFlag from "../assets/images/products/flags/indian-flag-second.webp";
+import ThirdIndianFlag from "../assets/images/products/flags/indian-flag-third.webp";
+
+import FirstSdgFlag from  "../assets/images/products/flags/sdg/sdg-flag-first.webp"
+
 export const SITE_URL = "https://asup.in";
 export const ADMIN_WHATSAPP = "916355540109";
 
@@ -15,7 +95,7 @@ export const CATEGORY_COLLECTIONS = {
     navDescription: "Wooden cutlery, straws & food sticks",
     heroTitle: "Eco-Friendly Cutlery & Food Sticks",
     heroSubtitle:
-      "Splinter-free wooden forks, spoons, knives, straws, stirrers, candy sticks, and ice-cream sticks supplied from Surat across India.",
+      "Splinter-free wooden forks, spoons, knives, straws, sterrers, skewers, candy sticks, and ice-cream sticks supplied from Surat across India.",
     heroImage: "photo-1546549032-9571cd6b27df",
     subFilters: [
       { slug: "all", label: "All Cutlery & Sticks" },
@@ -23,7 +103,8 @@ export const CATEGORY_COLLECTIONS = {
       { slug: "spoons", label: "Spoons" },
       { slug: "knives", label: "Knives" },
       { slug: "straws", label: "Straws" },
-      { slug: "stirrers", label: "Stirrers" },
+      { slug: "sterrers", label: "Sterrers" },
+      { slug: "skewers", label: "Skewers" },
       { slug: "candy-sticks", label: "Candy Sticks" },
       { slug: "ice-cream-sticks", label: "Ice-Cream Sticks" },
     ],
@@ -33,9 +114,9 @@ export const CATEGORY_COLLECTIONS = {
     navLabel: "Flags",
     navDescription: "Food-safe presentation flags & picks",
     heroTitle:
-      "​The World’s 1st Extended Individual Responsibility Drive — Give PET Bottles, Get Flags, Achieve MSW 2016 EPR.",
+      "The World’s 1st Extended Individual Responsibility Drive — Give PET Bottles, Get Flags, Achieve MSW 2016 EPR.",
     heroSubtitle:
-      "​Every Citizen Informed. Every Bottle Accounted. Every Flag Earned.",
+      "Every Citizen Informed. Every Bottle Accounted. Every Flag Earned.",
     heroImage: "photo-1555939594-58d7cb561ad1",
     subFilters: [
       { slug: "all", label: "All Flags & Picks" },
@@ -52,7 +133,6 @@ export const navigation = [
 ];
 
 export const PRODUCT_CATEGORIES = [
-  // { id: 0, name: "All Products", slug: "all", group: "All Products" },
   {
     id: 1,
     name: "Forks",
@@ -60,7 +140,7 @@ export const PRODUCT_CATEGORIES = [
     group: "Cutlery",
     description:
       "Smooth-finished wooden forks for starters, meals, and events.",
-    image: "photo-1546549032-9571cd6b27df",
+    image: OneFourZeroForks,
     imageAlt: "Wooden cutlery ready for a meal",
   },
   {
@@ -70,7 +150,7 @@ export const PRODUCT_CATEGORIES = [
     group: "Cutlery",
     description:
       "Splinter-free wooden spoons for meals, desserts, and tastings.",
-    image: "photo-1547592180-85f173990554",
+    image: OneFourZeroSpoon,
     imageAlt: "Wooden spoon beside a prepared meal",
   },
   {
@@ -79,7 +159,7 @@ export const PRODUCT_CATEGORIES = [
     slug: "knives",
     group: "Cutlery",
     description: "Practical wooden knives for soft foods and bakery portions.",
-    image: "photo-1499195333224-3ce974eecb47",
+    image: OneSixFiveKnives,
     imageAlt: "Bakery portions prepared for serving",
   },
   {
@@ -93,35 +173,45 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 5,
-    name: "Stirrers",
-    slug: "stirrers",
+    name: "Sterrers",
+    slug: "sterrers",
     group: "Cutlery",
     description:
-      "Food-service stirrers for tea, coffee, and beverage counters.",
-    image: "photo-1514228742587-6b1558fcca3d",
+      "Food-service sterrers for tea, coffee, and beverage counters.",
+    image: sterrerOneFourZeroSterrer,
     imageAlt: "Hot drinks ready for a cafe counter",
   },
   {
     id: 6,
+    name: "Skewers",
+    slug: "skewers",
+    group: "Cutlery",
+    description:
+      "Sturdy wooden skewers for starters, kebabs, snacks, and platters.",
+    image: OneFiveZeroSkewer,
+    imageAlt: "Wooden skewers prepared for food service",
+  },
+  {
+    id: 7,
     name: "Candy Sticks",
     slug: "candy-sticks",
     group: "Cutlery",
     description: "Precision-finished sticks for confectionery and lollipops.",
-    image: "photo-1499195333224-3ce974eecb47",
+    image: OneOneFourCandyStick,
     imageAlt: "Candy and confectionery assortment",
   },
   {
-    id: 7,
+    id: 8,
     name: "Ice-Cream Sticks",
     slug: "ice-cream-sticks",
     group: "Cutlery",
     description:
       "Food-grade, smooth-finish sticks for kulfi & ice-cream brands.",
-    image: "photo-1488900128323-21503983a07e",
+    image: OneSixZeroPaddleStick,
     imageAlt: "Colourful ice cream ready for serving",
   },
   {
-    id: 8,
+    id: 9,
     name: "Flags",
     slug: "flags",
     group: "Flags",
@@ -169,9 +259,9 @@ export function getCategoryPathForProductCategory(productSlug) {
 export const HERO_RIGHT_SLIDES = [
   {
     badge: "CPCB PLASTIC-BAN COMPLIANT",
-    title: "Wooden Cutlery, Straws & Stirrers Supplied From Surat Across India",
+    title: "Wooden Cutlery, Straws & Sterrers Supplied From Surat Across India",
     description:
-      "Splinter-free wooden forks, spoons, knives, drinking straws, and beverage stirrers built for dine-in service, cafes, and takeaway orders.",
+      "Splinter-free wooden forks, spoons, knives, drinking straws, and beverage sterrers built for dine-in service, cafes, and takeaway orders.",
     image: "photo-1547592180-85f173990554",
     imageAlt: "Wooden cutlery beside a prepared Indian meal",
   },
@@ -207,7 +297,7 @@ export const PLASTIC_IMPACT_ITEMS = [
   {
     id: "plastic-cutlery",
     side: "left",
-    name: "Forks, Spoons, Knives, Straws, Stirrers, Candy Sticks, Ice-Cream Sticks",
+    name: "Forks, Spoons, Knives, Straws, Sterrers, Skewers, Candy Sticks, Ice-Cream Sticks",
     bannedCate: "Plastic Cutlery & Straws",
     category: "Cutlery",
     plasticImage: "photo-1584346133934-a3afd2a33c4c",
@@ -217,13 +307,13 @@ export const PLASTIC_IMPACT_ITEMS = [
     targetPath: "/categories/cutlery",
     alternativeImage: "photo-1547592180-85f173990554",
     alternativeImageAlt:
-      "Smooth wooden forks, spoons, knives, straws and stirrers for dining",
+      "Smooth wooden forks, spoons, knives, straws and sterrers for dining",
     effects: [
-      "Single-use plastic forks, spoons, knives, straws, and stirrers frequently snap under dense food or shed fragments when exposed to heat.",
-      "Lightweight discarded straws and stirrers slip through waste collection, clogging local drains and polluting soil.",
+      "Single-use plastic forks, spoons, knives, straws, and sterrers frequently snap under dense food or shed fragments when exposed to heat.",
+      "Lightweight discarded straws and sterrers slip through waste collection, clogging local drains and polluting soil.",
     ],
     benefit:
-      "Smooth, splinter-free wooden forks, spoons, knives, stirrers, drinking straws, candy sticks, and ice-cream sticks built for dependable food service.",
+      "Smooth, splinter-free wooden forks, spoons, knives, sterrers, skewers, drinking straws, candy sticks, and ice-cream sticks built for dependable food service.",
   },
   {
     id: "flags",
@@ -311,7 +401,7 @@ export const ABOUT_VIDEO_TESTIMONIALS = [
       { value: "100%", label: "CPCB compliant dispatch" },
     ],
     quote:
-      "ASUP's wooden forks, spoons, and stirrers hold up smoothly through hot meals and busy takeaway rushes without splintering or bending.",
+      "ASUP's wooden forks, spoons, and sterrers hold up smoothly through hot meals and busy takeaway rushes without splintering or bending.",
     authorName: "Riya Deshmukh",
     authorRole: "Operations Lead, BrewCraft Cafes",
     authorAvatar: "photo-1494790108377-be9c29b29330",
@@ -401,7 +491,7 @@ export const CATEGORY_TESTIMONIALS = {
     {
       id: "cutlery-6",
       quote:
-        "Our beverage and dessert counters switched smoothly to ASUP straws, stirrers, and sticks.",
+        "Our beverage and dessert counters switched smoothly to ASUP straws, sterrers, and sticks.",
       authorName: "Rohan Desai",
       authorRole: "Hospitality Buyer",
       avatar: "photo-1506794778202-cad84cf45f1d",
@@ -560,18 +650,18 @@ export const CATEGORY_TESTIMONIALS = {
       rating: 5,
     },
   ],
-  stirrers: [
+  sterrers: [
     {
-      id: "stirrers-1",
+      id: "sterrers-1",
       quote:
-        "Smooth stirrers that are easy to stock and work consistently at our cafe counter.",
+        "Smooth sterrers that are easy to stock and work consistently at our cafe counter.",
       authorName: "Kavya Modi",
       authorRole: "Cafe Operations",
       avatar: "photo-1494790108377-be9c29b29330",
       rating: 5,
     },
     {
-      id: "stirrers-2",
+      id: "sterrers-2",
       quote:
         "Zero wood taste in hot masala chai or espresso, with neat rounded ends.",
       authorName: "Harshad Parmar",
@@ -580,7 +670,7 @@ export const CATEGORY_TESTIMONIALS = {
       rating: 5,
     },
     {
-      id: "stirrers-3",
+      id: "sterrers-3",
       quote:
         "Great bulk value for corporate pantry stations and office coffee kiosks.",
       authorName: "Ritika Sen",
@@ -589,12 +679,32 @@ export const CATEGORY_TESTIMONIALS = {
       rating: 5,
     },
     {
-      id: "stirrers-4",
+      id: "sterrers-4",
       quote:
         "Uniform lengths make dispensing tidy and quick during high-volume morning service.",
       authorName: "Parth Trivedi",
       authorRole: "Coffee Roastery",
       avatar: "photo-1507003211169-0a1dd7228f2d",
+      rating: 5,
+    },
+  ],
+  skewers: [
+    {
+      id: "skewers-1",
+      quote:
+        "Sturdy wooden skewers that hold starters and grilled platters cleanly during catering events.",
+      authorName: "Rohan Desai",
+      authorRole: "Event Caterer",
+      avatar: "photo-1500648767791-00dcc994a43e",
+      rating: 5,
+    },
+    {
+      id: "skewers-2",
+      quote:
+        "Consistent sizing and smooth finish make food presentation effortless across our outlets.",
+      authorName: "Sneha Iyer",
+      authorRole: "Kitchen Operations",
+      avatar: "photo-1494790108377-be9c29b29330",
       rating: 5,
     },
   ],
@@ -814,16 +924,18 @@ export function createProductInquiryUrl(
 }
 
 const productVariants = [
+  // ---------------- Spoons ----------------
   {
     id: "birchwood-dessert-spoon",
     category: "Spoons",
     name: "Birchwood Dessert Spoon",
     description:
       "A smooth-finished spoon for ice cream, desserts and tastings.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Wooden spoon served with a dessert",
+    image: NineFiveSpoon,
+    gallery: [NineFiveSpoon, NineFiveUseSpoon, NineFiveCompostSpoon],
+    imageAlt: "Wooden dessert spoon",
     material: "Birchwood",
-    availableSizes: ["Short dessert size"],
+    availableSizes: ["95mm", "100mm", "110mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Suitable for single-serving desserts and cold foods.",
@@ -832,304 +944,172 @@ const productVariants = [
     id: "birchwood-meal-spoon",
     category: "Spoons",
     name: "Birchwood Meal Spoon",
-    description: "A full-size wooden spoon for rice meals and takeaway boxes.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Meal service with a smooth wooden spoon",
+    description:
+      "A full-size wooden spoon for rice meals, curries and takeaway boxes.",
+    image: OneFourZeroSpoon,
+    gallery: [OneFourZeroSpoon, OneFourZeroUseSpoon, OneFourZeroCompostSpoon],
+    imageAlt: "Wooden meal spoon",
     material: "Birchwood",
-    availableSizes: ["Meal size"],
+    availableSizes: ["140mm", "160mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Try with your meal and serving duration before bulk use.",
   },
   {
-    id: "birchwood-tasting-spoon",
+    id: "birchwood-roman-spoon",
     category: "Spoons",
-    name: "Birchwood Tasting Spoon",
+    name: "Birchwood Roman Spoon",
+    description: "A sturdy, deep-bowl Roman-style wooden spoon for meals.",
+    image: RomanOneSixZeroSpoon,
+    gallery: [
+      RomanOneSixZeroSpoon,
+      RomanOneSixZeroUseSpoon,
+      RomanOneSixZeroCompostSpoon,
+    ],
+    imageAlt: "Roman wooden spoon",
+    material: "Birchwood",
+    availableSizes: ["160mm"],
+    packOptions: ["Wrapped pack", "Bulk carton"],
+    durability: "Smooth-finished for meal service and takeaway.",
+  },
+  {
+    id: "birchwood-spork",
+    category: "Spoons",
+    name: "Birchwood Spork",
     description:
-      "A compact spoon for samples, tasting counters and dessert portions.",
-    image: "photo-1490645935967-10de6ba17061",
-    imageAlt: "Small tasting portions arranged for a food counter",
+      "A combined spoon and fork design for noodles, rice and salads.",
+    image: OneSixZeroSpork,
+    gallery: [OneSixZeroSpork, OneSixZeroUseSpork, OneSixZeroCompostSpork],
+    imageAlt: "Wooden spork",
     material: "Birchwood",
-    availableSizes: ["Tasting size"],
+    availableSizes: ["160mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
-    durability: "Smooth-finished for tasting portions and single servings.",
+    durability: "Smooth-finished for versatile meal service.",
   },
   {
-    id: "birchwood-snack-fork",
-    category: "Forks",
-    name: "Birchwood Snack Fork",
-    description: "A handy fork for starters, snack boxes and event platters.",
-    image: "photo-1546549032-9571cd6b27df",
-    imageAlt: "Fork and starter food prepared for a gathering",
+    id: "birchwood-ice-cream-scoop",
+    category: "Spoons",
+    name: "Birchwood Ice-Cream Scoop Spoon",
+    description:
+      "A compact scoop spoon ideal for ice cream cups, gelato and tastings.",
+    image: SevenFiveScoop,
+    gallery: [SevenFiveScoop, SevenFiveUseScoop, SevenFiveCompostScoop],
+    imageAlt: "Wooden scoop spoon",
     material: "Birchwood",
-    availableSizes: ["Short snack size"],
+    availableSizes: ["75mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
-    durability: "Smooth-finished for starters and snack portions.",
+    durability: "Smooth-finished for single-serving desserts and sampling.",
   },
+
+  // ---------------- Forks ----------------
   {
-    id: "birchwood-meal-fork",
+    id: "birchwood-fork",
     category: "Forks",
-    name: "Birchwood Meal Fork",
-    description: "A full-size fork for pasta, noodles and plated meals.",
-    image: "photo-1546549032-9571cd6b27df",
-    imageAlt: "Meal with a wooden dining fork",
+    name: "Birchwood Fork",
+    description:
+      "A handy wooden fork for starters, pasta, noodles and meal platters.",
+    image: OneFourZeroForks,
+    gallery: [OneFourZeroForks, OneFourZeroUseForks, CompostForks],
+    imageAlt: "Wooden fork",
     material: "Birchwood",
-    availableSizes: ["Meal size"],
+    availableSizes: ["140mm", "160mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Check fork strength with the foods you serve.",
   },
+
+  // ---------------- Knives ----------------
   {
-    id: "birchwood-dessert-fork",
-    category: "Forks",
-    name: "Birchwood Dessert Fork",
-    description: "A compact fork for cakes, pastries and dessert counters.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Dessert portions ready to serve with wooden forks",
-    material: "Birchwood",
-    availableSizes: ["Dessert size"],
-    packOptions: ["Wrapped pack", "Bulk carton"],
-    durability: "Smooth-finished for cakes and dessert servings.",
-  },
-  {
-    id: "birchwood-snack-knife",
+    id: "birchwood-knife",
     category: "Knives",
-    name: "Birchwood Snack Knife",
-    description: "A compact knife for bakery portions and soft snacks.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Bakery snack served with disposable wooden cutlery",
+    name: "Birchwood Knife",
+    description: "A smooth-finished knife for meal boxes, cakes and catering.",
+    image: OneSixFiveKnives,
+    gallery: [OneSixFiveKnives, OneSixFiveUseKnives, OneSixFiveCompostKnives],
+    imageAlt: "Wooden knife",
     material: "Birchwood",
-    availableSizes: ["Short snack size"],
-    packOptions: ["Wrapped pack", "Bulk carton"],
-    durability:
-      "Intended for soft foods. This disposable knife is not designed for hard cutting.",
-  },
-  {
-    id: "birchwood-meal-knife",
-    category: "Knives",
-    name: "Birchwood Meal Knife",
-    description: "A smooth-finished option for meal boxes and catering.",
-    image: "photo-1546549032-9571cd6b27df",
-    imageAlt: "Catered meal served with wooden cutlery",
-    material: "Birchwood",
-    availableSizes: ["Meal size"],
+    availableSizes: ["165mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "For soft food service. Check the sample with your menu before placing a large order.",
   },
+
+  // ---------------- Sterrers ----------------
   {
-    id: "birchwood-bakery-knife",
-    category: "Knives",
-    name: "Birchwood Bakery Knife",
-    description: "A serving knife for cake slices and soft bakery items.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Cake and bakery portions ready for serving",
+    id: "wooden-sterrer",
+    category: "Sterrers",
+    name: "Wooden Beverage Sterrer",
+    description:
+      "A smooth wooden sterrer for hot coffee, tea and cafe counters.",
+    image: sterrerOneFourZeroSterrer,
+    gallery: [
+      sterrerOneFourZeroSterrer,
+      sterrerUseSterrer,
+      sterrerCompostSterrer,
+    ],
+    imageAlt: "Wooden beverage sterrer",
     material: "Birchwood",
-    availableSizes: ["Bakery size"],
-    packOptions: ["Wrapped pack", "Bulk carton"],
-    durability:
-      "Made for soft bakery portions, not hard crusts or heavy cutting.",
-  },
-  {
-    id: "paper-straw-standard",
-    category: "Straws",
-    name: "Standard Paper Straw",
-    description: "A paper straw for juices and everyday cold drinks.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Cold juice with a paper straw",
-    material: "Food-grade paper",
-    availableSizes: ["Standard length", "Multiple diameters"],
-    packOptions: ["Loose pack", "Individually wrapped"],
-    durability:
-      "Designed for cold drinks. Soak time varies by beverage; test with your menu.",
-  },
-  {
-    id: "paper-straw-wide",
-    category: "Straws",
-    name: "Wide Paper Shake Straw",
-    description: "A wider bore for thick shakes, smoothies and cold coffee.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Thick cold shake served with a wide paper straw",
-    material: "Food-grade paper",
-    availableSizes: ["Wide diameter", "Multiple lengths"],
-    packOptions: ["Loose pack", "Individually wrapped"],
-    durability:
-      "For cold shakes and smoothies. Confirm bore size and hold time with your recipe.",
-  },
-  {
-    id: "wrapped-paper-straw",
-    category: "Straws",
-    name: "Individually Wrapped Paper Straw",
-    description: "A wrapped straw for takeaway counters and table service.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Individually prepared drinks for takeaway service",
-    material: "Food-grade paper with paper wrap",
-    availableSizes: ["Standard length", "Wide diameter options"],
-    packOptions: ["Individually wrapped bulk carton"],
-    durability:
-      "For cold beverages. Match the size and soak time to the drinks you serve.",
-  },
-  {
-    id: "birchwood-kulfi-stick",
-    category: "Ice-Cream Sticks",
-    name: "Birchwood Kulfi Stick",
-    description: "A smooth, food-grade stick for kulfi and frozen desserts.",
-    image: "photo-1488900128323-21503983a07e",
-    imageAlt: "Kulfi and frozen desserts prepared with wooden sticks",
-    material: "Birchwood",
-    availableSizes: ["Multiple lengths and widths"],
+    availableSizes: ["110mm", "140mm"],
     packOptions: ["Bulk carton"],
-    durability:
-      "Smooth-finished for frozen dessert production. Confirm dimensions with your mould.",
+    durability: "Smooth-finished for hot and cold beverages.",
   },
+
+  // ---------------- Skewers ----------------
   {
-    id: "birchwood-ice-cream-stick",
-    category: "Ice-Cream Sticks",
-    name: "Birchwood Ice-Cream Stick",
-    description: "A clean-finish stick for ice-cream bars and dessert makers.",
-    image: "photo-1488900128323-21503983a07e",
-    imageAlt: "Ice cream bars ready for serving",
+    id: "wooden-skewer",
+    category: "Skewers",
+    name: "Wooden Skewer",
+    description:
+      "A sturdy wooden skewer for starters, kebabs, snacks and platters.",
+    image: OneFiveZeroSkewer,
+    gallery: [OneFiveZeroSkewer, UseSkewer, CompostSkewer],
+    imageAlt: "Wooden skewer",
     material: "Birchwood",
-    availableSizes: ["Standard and custom lengths"],
+    availableSizes: ["120mm", "150mm"],
     packOptions: ["Bulk carton"],
-    durability:
-      "For frozen products. Request a sample to verify fit and finish on your line.",
+    durability: "Smooth-finished for food presentation and catering service.",
   },
-  {
-    id: "birchwood-mini-dessert-stick",
-    category: "Ice-Cream Sticks",
-    name: "Birchwood Mini Dessert Stick",
-    description: "A short stick for mini bars, bite-size kulfi and samples.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Mini frozen dessert portions on small wooden sticks",
-    material: "Birchwood",
-    availableSizes: ["Mini length", "Custom dimensions on request"],
-    packOptions: ["Bulk carton"],
-    durability: "Smooth-finished for small frozen desserts and sampling.",
-  },
-  {
-    id: "birchwood-lollipop-stick",
-    category: "Candy Sticks",
-    name: "Birchwood Lollipop Stick",
-    description: "A smooth stick for lollipops and confectionery production.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Lollipops and confectionery ready for packing",
-    material: "Birchwood",
-    availableSizes: ["Multiple lengths and diameters"],
-    packOptions: ["Bulk carton"],
-    durability:
-      "Food-grade smooth finish. Match stick dimensions to your lollipop weight and mould.",
-  },
+
+  // ---------------- Candy Sticks ----------------
   {
     id: "birchwood-candy-stick",
     category: "Candy Sticks",
     name: "Birchwood Candy Stick",
-    description: "A precision-finished stick for candy makers and sweet shops.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Assorted candies prepared with wooden sticks",
-    material: "Birchwood",
-    availableSizes: ["Multiple lengths"],
-    packOptions: ["Bulk carton"],
-    durability:
-      "Smooth-finished for confectionery use. Ask for a sample to check production fit.",
-  },
-  {
-    id: "birchwood-cake-pop-stick",
-    category: "Candy Sticks",
-    name: "Birchwood Cake Pop Stick",
-    description: "A neat stick for cake pops, dipped sweets and party treats.",
-    image: "photo-1499195333224-3ce974eecb47",
-    imageAlt: "Cake pops arranged for a party",
-    material: "Birchwood",
-    availableSizes: ["Multiple lengths"],
-    packOptions: ["Bulk carton"],
-    durability: "Smooth-finished for confectionery and cake-pop assembly.",
-  },
-  {
-    id: "food-grade-stirrer-stick",
-    category: "Stirrers",
-    name: "Food-Grade Stirrer Stick",
-    description: "A compact stirrer option for beverage and sampling counters.",
-    image: "photo-1514228742587-6b1558fcca3d",
-    imageAlt: "Drink service prepared with beverage stirrers",
-    material: "Food-grade compliant material",
-    availableSizes: ["Multiple lengths"],
-    packOptions: ["Bulk carton"],
-    durability:
-      "Confirm material and current CPCB rules for this specific item before ordering.",
-  },
-  {
-    id: "food-grade-utility-stick",
-    category: "Stirrers",
-    name: "Wooden Beverage Stirrer",
     description:
-      "A utility format for food presentation and controlled serving use.",
-    image: "photo-1555939594-58d7cb561ad1",
-    imageAlt: "Food presentation arranged for counter service",
-    material: "Food-grade compliant material",
-    availableSizes: ["Product-specific options"],
+      "A precision-finished stick for lollipops, candy makers and sweet shops.",
+    image: OneOneFourCandyStick,
+    gallery: [
+      OneOneFourCandyStick,
+      OneOneFourUseCandyStick,
+      OneOneFourCompostCandyStick,
+    ],
+    imageAlt: "Wooden candy stick",
+    material: "Birchwood",
+    availableSizes: ["114mm"],
     packOptions: ["Bulk carton"],
     durability:
-      "Use only for approved applications. Verify the product specification and applicable rules.",
+      "Food-grade smooth finish. Match stick dimensions to your mould.",
   },
+
+  // ---------------- Ice-Cream Sticks / Paddle Sticks ----------------
   {
-    id: "wooden-coffee-stirrer",
-    category: "Stirrers",
-    name: "Natural Wood Coffee Stirrer",
-    description: "A smooth wooden stirrer for hot drinks and cafe service.",
-    image: "photo-1514228742587-6b1558fcca3d",
-    imageAlt: "Hot drinks ready for service with wooden stirrers",
-    material: "Natural wood",
-    availableSizes: ["Multiple lengths"],
-    packOptions: ["Bulk carton"],
-    durability:
-      "Request current product-specific compliance documents before purchase or use.",
-  },
-  {
-    id: "custom-burger-flag-pick",
-    category: "Flags",
-    parentCategorySlug: "flags",
-    subCategorySlug: "plastic-flags",
-    name: "Custom Burger Flag Pick",
+    id: "birchwood-paddle-stick",
+    category: "Ice-Cream Sticks",
+    name: "Birchwood Paddle Stick",
     description:
-      "A customisable food flag for burgers, sliders and takeaway boxes.",
-    image: "photo-1555939594-58d7cb561ad1",
-    imageAlt: "Burgers ready for service with food flag picks",
-    material: "Food-grade compliant flag & pick assembly",
-    availableSizes: ["Custom flag artwork and pick lengths"],
-    packOptions: ["Bulk custom order"],
+      "A smooth, food-grade paddle stick for kulfi, ice cream and frozen desserts.",
+    image: OneSixZeroPaddleStick,
+    gallery: [
+      OneSixZeroPaddleStick,
+      OneSixZeroUsePaddleStick,
+      OneSixZeroCompostPaddleStick,
+    ],
+    imageAlt: "Wooden paddle stick",
+    material: "Birchwood",
+    availableSizes: ["95mm"],
+    packOptions: ["Bulk carton"],
     durability:
-      "Artwork and construction depend on the approved specification. Confirm legal compliance before production.",
-  },
-  {
-    id: "sandwich-flag-pick",
-    category: "Flags",
-    parentCategorySlug: "flags",
-    subCategorySlug: "plastic-flags",
-    name: "Sandwich Flag Pick",
-    description: "A branded pick for sandwiches, wraps and café platters.",
-    image: "photo-1555939594-58d7cb561ad1",
-    imageAlt: "Sandwich platter arranged for a cafe event",
-    material: "Food-grade compliant flag & pick assembly",
-    availableSizes: ["Custom artwork and pick lengths"],
-    packOptions: ["Bulk custom order"],
-    durability:
-      "Confirm flag material, pick dimensions and applicable compliance documentation for the order.",
-  },
-  {
-    id: "custom-platter-flag-pick",
-    category: "Flags",
-    parentCategorySlug: "flags",
-    subCategorySlug: "plastic-flags",
-    name: "Custom Platter Flag Pick",
-    description: "A branded food pick for catering platters and event service.",
-    image: "photo-1555939594-58d7cb561ad1",
-    imageAlt: "Catering platter prepared with branded food picks",
-    material: "Food-grade compliant flag & pick assembly",
-    availableSizes: ["Custom artwork and pick lengths"],
-    packOptions: ["Bulk custom order"],
-    durability:
-      "Confirm current product-specific material and compliance requirements before production.",
+      "Smooth-finished for frozen dessert production. Confirm dimensions with your mould.",
   },
 ];
 
@@ -1254,7 +1234,7 @@ export const faqs = [
   {
     question: "Can your wooden cutlery handle hot meals and hot beverages?",
     answer:
-      "Our birchwood forks, spoons, knives, and stirrers are built for everyday Indian food and beverage service. Request a sample kit to check finish and strength against your serving conditions.",
+      "Our birchwood forks, spoons, knives, and sterrers are built for everyday Indian food and beverage service. Request a sample kit to check finish and strength against your serving conditions.",
   },
   {
     question: "Can I order cartons of ice-cream or candy sticks?",
@@ -1271,13 +1251,13 @@ export const faqs = [
     question:
       "How does this drive support Extended Producer Responsibility (EPR) and the Plastic Ban?",
     answer:
-      "Our drive is an Extended Individual Responsibility model designed to help achieve EPR compliance under the MSW Rules, 2016, while directly supporting India’s Single-Use Plastic Ban (effective 1 July 2022) and the Har Ghar Tiranga campaign. By replacing banned single-use plastic flags with recycled fabric flags made from recovered PET waste, participants turn everyday waste into a responsible, circular action.  ",
+      "Our drive is an Extended Individual Responsibility model designed to help achieve EPR compliance under the MSW Rules, 2016, while directly supporting India’s Single-Use Plastic Ban (effective 1 July 2022) and the Har Ghar Tiranga campaign. By replacing banned single-use plastic flags with recycled fabric flags made from recovered PET waste, participants turn everyday waste into a responsible, circular action.",
   },
   {
     question:
       "What proof or recognition do participants receive after submitting PET bottles?",
     answer:
-      "Every batch sent to our MRF plant is weighed, logged, and assigned a traceability ID. Upon completion, participants receive verified PET bottle waste traceability and recycling certification along with IEC (Information, Education, and Communication) recognition—valuable credentials for school initiatives, corporate ESG reports, and CSR documentation.  ",
+      "Every batch sent to our MRF plant is weighed, logged, and assigned a traceability ID. Upon completion, participants receive verified PET bottle waste traceability and recycling certification along with IEC (Information, Education, and Communication) recognition—valuable credentials for school initiatives, corporate ESG reports, and CSR documentation.",
   },
   {
     question:
@@ -1321,7 +1301,7 @@ export const siteContent = {
       title:
         "ASUP | Eco-Friendly Cutlery, Food Sticks & Flags Supplier in Surat, India",
       description:
-        "Shop CPCB-compliant wooden forks, spoons, knives, straws, stirrers, ice-cream sticks, candy sticks & custom flags in Surat, Gujarat. Bulk B2B & retail dispatch across India.",
+        "Shop CPCB-compliant wooden forks, spoons, knives, straws, sterrers, ice-cream sticks, candy sticks & custom flags in Surat, Gujarat. Bulk B2B & retail dispatch across India.",
       heroKicker:
         "Sustainable Choices for a Better Everyday—Without Compromise.",
       heroDisplay: ["PLASTIC", "WASTE", "STOPS", "HERE"],
@@ -1331,13 +1311,13 @@ export const siteContent = {
       heroTitle:
         "Plastic-ban compliant cutlery and food sticks supplied from Surat across India",
       heroDescription:
-        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy wooden cutlery, straws, stirrers, candy sticks, ice-cream sticks, and flags across India.",
+        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy wooden cutlery, straws, sterrers, candy sticks, ice-cream sticks, and flags across India.",
     },
     about: {
       title:
         "About ASUP | Eco-Friendly Cutlery & Sticks Supplier in Surat, India",
       description:
-        "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, straws, stirrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
+        "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, straws, sterrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
       heading: "Committed to Practical Alternatives to Single-Use Plastics",
       summary:
         "Based in Surat, Gujarat, ASUP manufactures and supplies sturdy, CPCB-compliant.",
@@ -1346,13 +1326,13 @@ export const siteContent = {
       title:
         "Contact ASUP | Bulk & Retail Cutlery & Sticks Supplier in Surat, Gujarat",
       description:
-        "Contact ASUP in Surat, Gujarat for bulk wooden cutlery, straws, stirrers, food sticks, sample kits, and custom flags. Send your requirement directly to our team on WhatsApp.",
+        "Contact ASUP in Surat, Gujarat for bulk wooden cutlery, straws, sterrers, food sticks, sample kits, and custom flags. Send your requirement directly to our team on WhatsApp.",
     },
     products: {
       title:
         "Eco-Friendly Cutlery, Food Sticks & Flags Catalogue | ASUP Surat, India",
       description:
-        "Browse ASUP wooden forks, spoons, knives, straws, stirrers, candy sticks, ice-cream sticks, and flags. Explore product specifications and contact our Surat team directly on WhatsApp.",
+        "Browse ASUP wooden forks, spoons, knives, straws, sterrers, candy sticks, ice-cream sticks, and flags. Explore product specifications and contact our Surat team directly on WhatsApp.",
     },
   },
 };
