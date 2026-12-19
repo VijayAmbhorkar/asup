@@ -59,7 +59,7 @@ import OneSixFiveCompostKnives from "../assets/images/products/knives/OneSixFive
 
 // Paddle Stick
 import OneSixZeroPaddleStick from "../assets/images/products/paddle-stick/NineFive.jpg";
-import OneSixZeroUsePaddleStick from "../assets/images/products/paddle-stick/NineFive-use.jpg";
+// import OneSixZeroUsePaddleStick from "../assets/images/products/paddle-stick/NineFive-use.jpg";
 import OneSixZeroCompostPaddleStick from "../assets/images/products/paddle-stick/NineFive-compost.jpg";
 
 // Scoop
