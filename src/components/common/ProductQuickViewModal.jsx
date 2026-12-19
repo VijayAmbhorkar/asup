@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useLenis } from "./LenisWrapper.jsx";
 import CountryCodePhoneInput from "./CountryCodePhoneInput.jsx";
 import {
   ADMIN_WHATSAPP,
@@ -23,59 +22,95 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 
 export default function ProductQuickViewModal({ product, onClose, isClosing }) {
-  const lenis = useLenis();
+  const isOpen = Boolean(product);
   const closeButtonRef = useRef(null);
   const fileInputRef = useRef(null);
   const swiperRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   const [activeSlide, setActiveSlide] = useState(0);
   const [viewMode, setViewMode] = useState("details");
   const [errors, setErrors] = useState({});
   const [logoFile, setLogoFile] = useState(null);
   const [logoForm, setLogoForm] = useState({
+    size: "",
     company: "",
     contact: { dialCode: "+91", phone: "" },
     address: "",
   });
   const [exchangeForm, setExchangeForm] = useState({
     optionId: BOTTLE_EXCHANGE_OPTIONS[0]?.id || "",
+    size: "",
     name: "",
     contact: { dialCode: "+91", phone: "" },
     address: "",
   });
 
+  // Lock page scroll without horizontal layout jump when modal opens
   useEffect(() => {
-    if (!product) return undefined;
-    const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    const previousPaddingRight = document.body.style.paddingRight;
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
+    if (!isOpen) return undefined;
 
-    document.body.style.paddingRight = `${scrollbarWidth}px`;
+    const previousFocus = document.activeElement;
+    const prevClientWidth = document.documentElement.clientWidth;
+    const fixedHeader = document.querySelector(".asup-header");
+    const prevHeaderWidth = fixedHeader
+      ? fixedHeader.getBoundingClientRect().width
+      : 0;
+
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyPaddingRight = document.body.style.paddingRight;
+    const prevHeaderPaddingRight = fixedHeader
+      ? fixedHeader.style.paddingRight
+      : "";
+
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     document.body.classList.add("body--modal-open");
-    const header = document.querySelector(".asup-header");
-    if (header && scrollbarWidth > 0)
-      header.style.paddingRight = `${scrollbarWidth + 24}px`;
-    lenis?.stop();
+
+    // Only compensate if locking overflow actually collapsed a scrollbar gutter
+    const bodyWidthShift =
+      document.documentElement.clientWidth - prevClientWidth;
+    if (bodyWidthShift > 0) {
+      const computedBodyPaddingRight =
+        Number.parseFloat(window.getComputedStyle(document.body).paddingRight) ||
+        0;
+      document.body.style.paddingRight = `${computedBodyPaddingRight + bodyWidthShift}px`;
+    }
+
+    if (fixedHeader) {
+      const headerWidthShift =
+        fixedHeader.getBoundingClientRect().width - prevHeaderWidth;
+      if (headerWidthShift > 0) {
+        const computedHeaderPaddingRight =
+          Number.parseFloat(window.getComputedStyle(fixedHeader).paddingRight) ||
+          0;
+        fixedHeader.style.paddingRight = `${computedHeaderPaddingRight + headerWidthShift}px`;
+      }
+    }
+
+    window.lenis?.stop?.();
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") onCloseRef.current?.();
     };
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.classList.remove("body--modal-open");
-      document.body.style.overflow = previousOverflow;
-      document.body.style.paddingRight = previousPaddingRight;
-      const header = document.querySelector(".asup-header");
-      if (header) header.style.paddingRight = "";
-      lenis?.start();
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.paddingRight = prevBodyPaddingRight;
+      if (fixedHeader) {
+        fixedHeader.style.paddingRight = prevHeaderPaddingRight;
+      }
+      window.lenis?.start?.();
       previousFocus?.focus?.();
     };
-  }, [Boolean(product), lenis, onClose]);
+  }, [isOpen]);
 
   useEffect(() => {
     setActiveSlide(0);
@@ -83,17 +118,42 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
     setErrors({});
     setLogoFile(null);
     setLogoForm({
+      size: "",
       company: "",
       contact: { dialCode: "+91", phone: "" },
       address: "",
     });
     setExchangeForm({
       optionId: BOTTLE_EXCHANGE_OPTIONS[0]?.id || "",
+      size: "",
       name: "",
       contact: { dialCode: "+91", phone: "" },
       address: "",
     });
   }, [product?.id]);
+
+  // Dynamic size options per product, falling back cleanly by splitting sizesAvailable
+  const sizeOptions = useMemo(() => {
+    if (Array.isArray(product?.sizeOptions) && product.sizeOptions.length) {
+      return product.sizeOptions;
+    }
+    if (
+      Array.isArray(product?.availableSizes) &&
+      product.availableSizes.length
+    ) {
+      return product.availableSizes;
+    }
+    if (
+      typeof product?.sizesAvailable === "string" &&
+      product.sizesAvailable.trim()
+    ) {
+      return product.sizesAvailable
+        .split(",")
+        .map((size) => size.trim())
+        .filter(Boolean);
+    }
+    return [];
+  }, [product]);
 
   if (!product) return null;
 
@@ -125,25 +185,32 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
   const submitLogoForm = (event) => {
     event.preventDefault();
     const nextErrors = {};
-    if (!logoForm.company.trim())
+    if (sizeOptions.length > 0 && !logoForm.size.trim()) {
+      nextErrors.size = "Please select an available size.";
+    }
+    if (!logoForm.company.trim()) {
       nextErrors.company = "Company or brand name is required.";
+    }
     const contact = validateMobile(logoForm.contact);
-    if (!contact)
+    if (!contact) {
       nextErrors.contact = "Please enter a valid 10-digit mobile number.";
-    if (!logoForm.address.trim())
+    }
+    if (!logoForm.address.trim()) {
       nextErrors.address = "City or delivery address is required.";
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
     const lines = [
       "Hello ASUP Surat, I want a custom logo printing quote.",
       "",
-      `Product: ${product.name}`,
-      `Company / Brand: ${logoForm.company.trim()}`,
-      `Contact Number: ${logoForm.contact.dialCode} ${contact}`,
-      `City / Delivery Address: ${logoForm.address.trim()}`,
+      `• Product: ${product.name}`,
+      logoForm.size ? `• Selected Size: ${logoForm.size}` : null,
+      `• Company / Brand: ${logoForm.company.trim()}`,
+      `• Contact Number: ${logoForm.contact.dialCode} ${contact}`,
+      `• City / Delivery Address: ${logoForm.address.trim()}`,
       logoFile
-        ? `Logo File Selected: ${logoFile.name} (I will attach it in this WhatsApp chat)`
+        ? `• Logo File Selected: ${logoFile.name} (I will attach it in this WhatsApp chat)`
         : null,
     ].filter(Boolean);
     openWhatsApp(lines.join("\n"));
@@ -152,12 +219,19 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
   const submitBottleExchangeForm = (event) => {
     event.preventDefault();
     const nextErrors = {};
+    if (sizeOptions.length > 0 && !exchangeForm.size.trim()) {
+      nextErrors.size = "Please select an available size.";
+    }
     const contact = validateMobile(exchangeForm.contact);
-    if (!exchangeForm.name.trim()) nextErrors.name = "Full name is required.";
-    if (!contact)
+    if (!exchangeForm.name.trim()) {
+      nextErrors.name = "Full name is required.";
+    }
+    if (!contact) {
       nextErrors.contact = "Please enter a valid 10-digit mobile number.";
-    if (!exchangeForm.address.trim())
+    }
+    if (!exchangeForm.address.trim()) {
       nextErrors.address = "Delivery or pickup address is required.";
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
@@ -171,18 +245,19 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
         ? "Hello ASUP Surat, I want to place a flag order."
         : "Hello ASUP Surat, I want to place a bottle exchange.",
       "",
-      `Product: ${product.name}`,
-      `Selected Option: ${optionLabel}`,
-      `Full Name: ${exchangeForm.name.trim()}`,
-      `Contact Number: ${exchangeForm.contact.dialCode} ${contact}`,
-      `Delivery / Pickup Address: ${exchangeForm.address.trim()}`,
-    ];
+      `• Product: ${product.name}`,
+      exchangeForm.size ? `• Selected Size: ${exchangeForm.size}` : null,
+      `• Selected Option: ${optionLabel}`,
+      `• Full Name: ${exchangeForm.name.trim()}`,
+      `• Contact Number: ${exchangeForm.contact.dialCode} ${contact}`,
+      `• Delivery / Pickup Address: ${exchangeForm.address.trim()}`,
+    ].filter(Boolean);
     openWhatsApp(lines.join("\n"));
   };
 
   return (
     <div
-      className={`product-modal${isClosing ? " product-modal--closing" : ""}`}
+      className={`product-modal product-modal-backdrop${isClosing ? " product-modal--closing" : ""}`}
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -375,6 +450,30 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
                   </label>
                 ))}
               </fieldset>
+              <label className="product-modal__field">
+                Select Size
+                <select
+                  value={exchangeForm.size}
+                  onChange={(event) => {
+                    const size = event.target.value;
+                    setExchangeForm((current) => ({ ...current, size }));
+                    if (size) {
+                      setErrors((current) => ({ ...current, size: undefined }));
+                    }
+                  }}
+                  aria-invalid={errors.size ? "true" : undefined}
+                >
+                  <option value="">Select available size</option>
+                  {sizeOptions.map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+                {errors.size && (
+                  <small className="product-modal__error">{errors.size}</small>
+                )}
+              </label>
               <div className="product-modal__field-row">
                 <label>
                   Full Name
@@ -457,6 +556,30 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
               <p className="product-modal__form-subtitle">
                 Share your brand details for a quick WhatsApp quote
               </p>
+              <label className="product-modal__field">
+                Select Size
+                <select
+                  value={logoForm.size}
+                  onChange={(event) => {
+                    const size = event.target.value;
+                    setLogoForm((current) => ({ ...current, size }));
+                    if (size) {
+                      setErrors((current) => ({ ...current, size: undefined }));
+                    }
+                  }}
+                  aria-invalid={errors.size ? "true" : undefined}
+                >
+                  <option value="">Select available size</option>
+                  {sizeOptions.map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+                {errors.size && (
+                  <small className="product-modal__error">{errors.size}</small>
+                )}
+              </label>
               <label className="product-modal__field">
                 Company / Brand Name
                 <input

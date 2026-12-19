@@ -3,7 +3,10 @@ import { Leaf, ShieldCheck } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb.jsx";
 import AboutVideoTestimonials from "../components/about/AboutVideoTestimonials.jsx";
 import { useSiteData } from "../context/SiteDataContext.jsx";
-import { resolveImageUrl } from "../data/asupData.js";
+import {
+  ABOUT_VIDEO_TESTIMONIALS,
+  resolveImageUrl,
+} from "../data/asupData.js";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import "../styles/about.css";
@@ -145,7 +148,11 @@ export default function About() {
         </div>
       </section>
 
-      <AboutVideoTestimonials />
+      <AboutVideoTestimonials
+        items={ABOUT_VIDEO_TESTIMONIALS}
+        sliderKey="about-combined-testimonials"
+        title="Testimonials"
+      />
     </div>
   );
 }

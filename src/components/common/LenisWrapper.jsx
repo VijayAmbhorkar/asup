@@ -24,6 +24,7 @@ export default function LenisWrapper({ children }) {
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    window.lenis = lenis;
 
     const updateTicker = (time) => lenis.raf(time * 1000);
     lenis.on('scroll', ScrollTrigger.update);
@@ -34,6 +35,9 @@ export default function LenisWrapper({ children }) {
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;
+      if (window.lenis === lenis) {
+        delete window.lenis;
+      }
     };
   }, []);
 

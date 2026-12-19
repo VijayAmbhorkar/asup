@@ -75,11 +75,13 @@ import CompostSkewer from "../assets/images/products/skewer/skewer-compost.jpg";
 
 // -------------------------------- Flag Categories Product Images --------------------------------
 // Indian Flag
-import FirstIndianFlag from "../assets/images/products/flags/indian-flag-first.webp";
-import SecondIndianFlag from "../assets/images/products/flags/indian-flag-second.webp";
-import ThirdIndianFlag from "../assets/images/products/flags/indian-flag-third.webp";
+import FirstIndianFlag from "../assets/images/products/flags/indian/Indian-flag-first.webp";
+import SecondIndianFlag from "../assets/images/products/flags/indian/Indian-flag-second.webp";
+import ThirdIndianFlag from "../assets/images/products/flags/indian/Indian-flag-third.webp";
 
-import FirstSdgFlag from  "../assets/images/products/flags/sdg/sdg-flag-first.webp"
+import FirstSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-first.webp";
+import SecondSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-second.webp";
+import ThirdSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-third.webp";
 
 export const SITE_URL = "https://asup.in";
 export const ADMIN_WHATSAPP = "916355540109";
@@ -374,9 +376,71 @@ export const BOTTLE_EXCHANGE_OPTIONS = [
   },
 ];
 
-export const ABOUT_VIDEO_TESTIMONIALS = [
+// -------------------------------- Video Testimonials Datasets --------------------------------
+// Flags video testimonials (Circular Flag Drive & custom presentation flags)
+export const FLAGS_VIDEO_TESTIMONIALS = [
+  {
+    id: "catering-flags-supply",
+    category: "flags",
+    subCategories: ["flags", "plastic-flags"],
+    videoSrc: bannedVideo,
+    posterImage: "photo-1555939594-58d7cb561ad1",
+    stats: [
+      { value: "1.4 Tonnes", label: "Bottles exchanged" },
+      { value: "120+ Events", label: "Branded platters served" },
+      { value: "24 Hours", label: "Quick local turnaround" },
+    ],
+    quote:
+      "Their bottle-exchange programme for custom flags gave our catering events both a cleaner presentation and a practical recycling workflow.",
+    authorName: "Anjali Shah",
+    authorRole: "Founder, Saffron Events",
+    authorAvatar: "photo-1534528741775-53994a69daeb",
+    storyLink: "/contact",
+  },
+  {
+    id: "qsr-har-ghar-tiranga-flags",
+    category: "flags",
+    subCategories: ["flags", "plastic-flags"],
+    videoSrc: bannedVideo,
+    posterImage: FirstIndianFlag,
+    stats: [
+      { value: "18,000+", label: "PET bottles recovered" },
+      { value: "3,600+", label: "rPET flags issued" },
+      { value: "100%", label: "MSW 2016 EPR logged" },
+    ],
+    quote:
+      "Collecting empty PET bottles from our outlets and receiving durable recycled Indian flags made our Har Ghar Tiranga initiative effortless and verifiable.",
+    authorName: "Harsh Patel",
+    authorRole: "QSR Partner, Surat",
+    authorAvatar: "photo-1500648767791-00dcc994a43e",
+    storyLink: "/contact",
+  },
+  {
+    id: "campus-sdg-flag-drive",
+    category: "flags",
+    subCategories: ["flags", "plastic-flags"],
+    videoSrc: bannedVideo,
+    posterImage: FirstSdgFlag,
+    stats: [
+      { value: "950 kg", label: "PET waste diverted" },
+      { value: "40+ Schools", label: "Circular drives hosted" },
+      { value: "100%", label: "Traceability certified" },
+    ],
+    quote:
+      "Students loved trading collected plastic bottles for crisp SDG and Tiranga flags. ASUP's Surat MRF team logged every batch transparently.",
+    authorName: "Nidhi Parekh",
+    authorRole: "CSR & Campus Coordinator",
+    authorAvatar: "photo-1494790108377-be9c29b29330",
+    storyLink: "/contact",
+  },
+];
+
+// Spoons, Cutlery & Food Sticks video testimonials
+export const CUTLERY_VIDEO_TESTIMONIALS = [
   {
     id: "waste-recovery-story",
+    category: "cutlery",
+    subCategories: ["spoons", "forks", "knives", "sterrers", "skewers"],
     videoSrc: bannedVideo,
     posterImage: "photo-1532996122724-e3c354a0b15b",
     stats: [
@@ -393,6 +457,8 @@ export const ABOUT_VIDEO_TESTIMONIALS = [
   },
   {
     id: "cafe-cutlery-transition",
+    category: "cutlery",
+    subCategories: ["spoons", "forks", "knives", "straws", "sterrers"],
     videoSrc: bannedVideo,
     posterImage: "photo-1547592180-85f173990554",
     stats: [
@@ -408,7 +474,27 @@ export const ABOUT_VIDEO_TESTIMONIALS = [
     storyLink: "/contact",
   },
   {
+    id: "spoons-dessert-parlour-story",
+    category: "cutlery",
+    subCategories: ["spoons", "ice-cream-sticks", "candy-sticks"],
+    videoSrc: bannedVideo,
+    posterImage: OneFourZeroSpoon,
+    stats: [
+      { value: "4.5M+", label: "Birchwood spoons served" },
+      { value: "Zero", label: "Splinter complaints" },
+      { value: "28 Cities", label: "Pan-India franchise supply" },
+    ],
+    quote:
+      "From 95mm tasting scoops to 160mm dining spoons, ASUP's birchwood finish stays smooth in both hot curries and frozen desserts.",
+    authorName: "Aarav Mehta",
+    authorRole: "Founder, MeltCraft Desserts",
+    authorAvatar: "photo-1506794778202-cad84cf45f1d",
+    storyLink: "/contact",
+  },
+  {
     id: "dairy-sticks-supply",
+    category: "cutlery",
+    subCategories: ["ice-cream-sticks", "candy-sticks", "straws", "skewers"],
     videoSrc: bannedVideo,
     posterImage: "photo-1488900128323-21503983a07e",
     stats: [
@@ -423,23 +509,51 @@ export const ABOUT_VIDEO_TESTIMONIALS = [
     authorAvatar: "photo-1507003211169-0a1dd7228f2d",
     storyLink: "/contact",
   },
-  {
-    id: "catering-flags-supply",
-    videoSrc: bannedVideo,
-    posterImage: "photo-1555939594-58d7cb561ad1",
-    stats: [
-      { value: "1.4 Tonnes", label: "Bottles exchanged" },
-      { value: "120+ Events", label: "Branded platters served" },
-      { value: "24 Hours", label: "Quick local turnaround" },
-    ],
-    quote:
-      "Their bottle-exchange programme for custom flags gave our catering events both a cleaner presentation and a practical recycling workflow.",
-    authorName: "Anjali Shah",
-    authorRole: "Founder, Saffron Events",
-    authorAvatar: "photo-1534528741775-53994a69daeb",
-    storyLink: "/contact",
-  },
 ];
+
+function dedupeTestimonialsById(items) {
+  const seen = new Set();
+  return items.filter((item) => {
+    if (!item?.id || seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+}
+
+// Combined Flags + Spoons/Cutlery video testimonials shown on About page
+export const ABOUT_VIDEO_TESTIMONIALS = dedupeTestimonialsById([
+  ...FLAGS_VIDEO_TESTIMONIALS,
+  ...CUTLERY_VIDEO_TESTIMONIALS,
+]);
+
+/**
+ * Returns video testimonials tailored to the active category and sub-filter,
+ * ensuring at least two slides so Swiper infinite loop operates cleanly.
+ */
+export function getCategoryVideoTestimonials(categorySlug, activeSubFilter = "all") {
+  if (categorySlug === "flags" || activeSubFilter === "plastic-flags") {
+    return FLAGS_VIDEO_TESTIMONIALS;
+  }
+
+  const baseList =
+    categorySlug === "cutlery"
+      ? CUTLERY_VIDEO_TESTIMONIALS
+      : ABOUT_VIDEO_TESTIMONIALS;
+
+  if (!activeSubFilter || activeSubFilter === "all") {
+    return baseList;
+  }
+
+  const matched = baseList.filter((item) =>
+    item.subCategories?.includes(activeSubFilter),
+  );
+
+  if (matched.length >= 2) {
+    return matched;
+  }
+
+  return dedupeTestimonialsById([...matched, ...baseList]);
+}
 
 export const CATEGORY_TESTIMONIALS = {
   cutlery: [
@@ -936,6 +1050,11 @@ const productVariants = [
     imageAlt: "Wooden dessert spoon",
     material: "Birchwood",
     availableSizes: ["95mm", "100mm", "110mm"],
+    sizeOptions: [
+      "95mm Tasting Spoon",
+      "100mm Mini Dessert Spoon",
+      "110mm Dessert Spoon",
+    ],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Suitable for single-serving desserts and cold foods.",
@@ -951,6 +1070,7 @@ const productVariants = [
     imageAlt: "Wooden meal spoon",
     material: "Birchwood",
     availableSizes: ["140mm", "160mm"],
+    sizeOptions: ["140mm Medium Spoon", "160mm Full Dining Spoon"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Try with your meal and serving duration before bulk use.",
@@ -969,6 +1089,7 @@ const productVariants = [
     imageAlt: "Roman wooden spoon",
     material: "Birchwood",
     availableSizes: ["160mm"],
+    sizeOptions: ["160mm Roman Dining Spoon"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability: "Smooth-finished for meal service and takeaway.",
   },
@@ -983,6 +1104,7 @@ const productVariants = [
     imageAlt: "Wooden spork",
     material: "Birchwood",
     availableSizes: ["160mm"],
+    sizeOptions: ["160mm Full Dining Spork"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability: "Smooth-finished for versatile meal service.",
   },
@@ -997,6 +1119,7 @@ const productVariants = [
     imageAlt: "Wooden scoop spoon",
     material: "Birchwood",
     availableSizes: ["75mm"],
+    sizeOptions: ["75mm Gelato Scoop Spoon"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability: "Smooth-finished for single-serving desserts and sampling.",
   },
@@ -1013,6 +1136,7 @@ const productVariants = [
     imageAlt: "Wooden fork",
     material: "Birchwood",
     availableSizes: ["140mm", "160mm"],
+    sizeOptions: ["140mm Medium Fork", "160mm Full Dining Fork"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Check fork strength with the foods you serve.",
@@ -1029,6 +1153,7 @@ const productVariants = [
     imageAlt: "Wooden knife",
     material: "Birchwood",
     availableSizes: ["165mm"],
+    sizeOptions: ["165mm Dining Knife"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "For soft food service. Check the sample with your menu before placing a large order.",
@@ -1050,6 +1175,7 @@ const productVariants = [
     imageAlt: "Wooden beverage sterrer",
     material: "Birchwood",
     availableSizes: ["110mm", "140mm"],
+    sizeOptions: ["110mm Cup Sterrer", "140mm Tall Beverage Sterrer"],
     packOptions: ["Bulk carton"],
     durability: "Smooth-finished for hot and cold beverages.",
   },
@@ -1066,6 +1192,7 @@ const productVariants = [
     imageAlt: "Wooden skewer",
     material: "Birchwood",
     availableSizes: ["120mm", "150mm"],
+    sizeOptions: ["120mm Starter Skewer", "150mm Platter Skewer"],
     packOptions: ["Bulk carton"],
     durability: "Smooth-finished for food presentation and catering service.",
   },
@@ -1086,6 +1213,7 @@ const productVariants = [
     imageAlt: "Wooden candy stick",
     material: "Birchwood",
     availableSizes: ["114mm"],
+    sizeOptions: ["114mm Standard Candy Stick"],
     packOptions: ["Bulk carton"],
     durability:
       "Food-grade smooth finish. Match stick dimensions to your mould.",
@@ -1107,9 +1235,48 @@ const productVariants = [
     imageAlt: "Wooden paddle stick",
     material: "Birchwood",
     availableSizes: ["95mm"],
+    sizeOptions: ["95mm Standard Paddle Stick"],
     packOptions: ["Bulk carton"],
     durability:
       "Smooth-finished for frozen dessert production. Confirm dimensions with your mould.",
+  },
+
+  // ---------------- Flags (Circular PET Bottle Exchange & Direct Order) ----------------
+  {
+    id: "indian-national-flag",
+    category: "Flags",
+    parentCategorySlug: "flags",
+    subCategorySlug: "plastic-flags",
+    name: "Recycled rPET Indian National Flag",
+    description:
+      "Durable Har Ghar Tiranga flag crafted from recovered PET bottles—available via Empty Bottle Exchange (₹150) or direct order (₹200).",
+    image: FirstIndianFlag,
+    gallery: [FirstIndianFlag, SecondIndianFlag, ThirdIndianFlag],
+    imageAlt: "Recycled rPET Indian National Flag from ASUP",
+    material: "Recycled rPET fabric & food-safe birchwood/recycled mount",
+    availableSizes: ["Standard (6×4 cm)", "Medium (8×5 cm)", "Large (10×6 cm)"],
+    sizeOptions: ["Standard (6×4 cm)", "Medium (8×5 cm)", "Large (10×6 cm)"],
+    packOptions: ["Bottle Exchange", "Bulk & Retail Order"],
+    durability:
+      "Crafted from recovered PET waste under ASUP's MSW 2016 Extended Individual Responsibility drive.",
+  },
+  {
+    id: "sdg-awareness-flag",
+    category: "Flags",
+    parentCategorySlug: "flags",
+    subCategorySlug: "plastic-flags",
+    name: "Circular SDG & Custom Presentation Flag",
+    description:
+      "Sustainable rPET presentation and SDG awareness flag for corporate ESG drives, schools, events, and hospitality platters.",
+    image: FirstSdgFlag,
+    gallery: [FirstSdgFlag, SecondSdgFlag, ThirdSdgFlag],
+    imageAlt: "Circular SDG and custom presentation flag from ASUP",
+    material: "Recycled rPET fabric & eco-safe pole assembly",
+    availableSizes: ["Standard (6×4 cm)", "Medium (8×5 cm)", "Large (10×6 cm)"],
+    sizeOptions: ["Standard (6×4 cm)", "Medium (8×5 cm)", "Large (10×6 cm)"],
+    packOptions: ["Bottle Exchange", "Bulk Custom Order"],
+    durability:
+      "Traceable rPET recycling certification available for institutional, corporate, and event batches.",
   },
 ];
 
@@ -1165,6 +1332,17 @@ export const PRODUCTS_CATALOG = productVariants.flatMap((product) => {
       shortSummary: product.shortSummary || product.description,
       sizesAvailable:
         product.sizesAvailable || product.availableSizes.join(", "),
+      sizeOptions:
+        Array.isArray(product.sizeOptions) && product.sizeOptions.length
+          ? product.sizeOptions
+          : Array.isArray(product.availableSizes) && product.availableSizes.length
+            ? product.availableSizes
+            : typeof product.sizesAvailable === "string"
+              ? product.sizesAvailable
+                  .split(",")
+                  .map((size) => size.trim())
+                  .filter(Boolean)
+              : [],
       idealFor:
         product.idealFor ||
         categoryUseCases[legacyCategory?.group] ||

@@ -1,7 +1,11 @@
-.product-modal {
+.product-modal,
+.product-modal-backdrop {
   position: fixed;
   z-index: 1600;
   inset: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
   display: grid;
   place-items: center;
   padding: 20px;
@@ -18,7 +22,7 @@
 .product-modal__dialog {
   position: relative;
   display: grid;
-  width: min(840px, calc(100vw - 40px));
+  width: min(840px, 100%);
   max-height: calc(100svh - 40px);
   grid-template-columns: 50% 50%;
   overflow: hidden;
@@ -322,7 +326,9 @@
 }
 
 .product-modal__field input,
-.product-modal__field-row input {
+.product-modal__field select,
+.product-modal__field-row input,
+.product-modal__field-row select {
   width: 100%;
   min-height: 38px;
   box-sizing: border-box;
@@ -334,10 +340,20 @@
   padding: 0 11px;
   font-size: 11.5px;
   font-weight: 400;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.product-modal__field select,
+.product-modal__field-row select {
+  cursor: pointer;
 }
 
 .product-modal__field input:focus,
-.product-modal__field-row input:focus {
+.product-modal__field select:focus,
+.product-modal__field-row input:focus,
+.product-modal__field-row select:focus {
   border-color: #21884c;
   box-shadow: 0 0 0 3px rgba(33, 136, 76, 0.08);
 }

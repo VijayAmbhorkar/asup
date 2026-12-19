@@ -1,6 +1,7 @@
-
+/* Deep Navy + Warm Amber Video Testimonial Slider (shared by About & Categories pages) */
 .about-video-testimonials {
-  padding: 30px 24px 48px;
+  padding: 48px 24px 56px;
+  background: #0f2944;
   color: #fff;
 }
 
@@ -10,8 +11,9 @@
 }
 
 .about-video-testimonials h2 {
+  margin: 0 0 28px;
+  color: #fff;
   text-align: center;
-  color: #0f2944;
 }
 
 /* Swiper */
@@ -27,6 +29,8 @@
   grid-template-columns: 38% 17% 45%;
   margin: 0 auto;
   overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 18px 42px rgba(5, 16, 28, 0.35);
 }
 
 /* Video */
@@ -57,12 +61,17 @@
   border: 0;
   border-radius: 50%;
   color: #fff;
-  background: rgba(33, 136, 76, 0.82);
+  background: rgba(33, 136, 76, 0.86);
   transform: translate(-50%, -50%) scale(1);
   cursor: pointer;
   transition:
     opacity 200ms ease,
-    transform 200ms ease;
+    transform 200ms ease,
+    background-color 160ms ease;
+}
+
+.about-video-testimonial__play:hover {
+  background: #21884c;
 }
 
 .about-video-testimonial__play--visible {
@@ -81,7 +90,7 @@
   pointer-events: auto;
 }
 
-/* Stats */
+/* Warm Amber Impact Metrics Strip */
 .about-video-testimonial__stats {
   display: grid;
   grid-template-rows: repeat(3, 1fr);
@@ -109,9 +118,10 @@
 .about-video-testimonial__stats span {
   margin-top: 3px;
   font-size: 10px;
+  font-weight: 600;
 }
 
-/* Story */
+/* Story Panel */
 .about-video-testimonial__story {
   display: flex;
   height: 330px;
@@ -153,6 +163,7 @@
 
 .about-video-testimonial__author strong {
   font-size: 12px;
+  color: #fff;
 }
 
 .about-video-testimonial__author span {
@@ -170,26 +181,43 @@
   color: #fff;
   font-size: 12px;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Navigation Controls */
+.about-video-testimonial__story a:hover {
+  color: #f39c12;
+}
+
+/* Bottom Centered Prev/Next White Square Arrow Buttons */
 .about-video-testimonials__controls {
   display: flex;
   justify-content: center;
-  margin-top: 18px;
-  gap: 8px;
+  margin-top: 22px;
+  gap: 0;
 }
 
 .about-video-testimonials__controls button {
   display: grid;
+  width: 52px;
+  height: 46px;
   place-items: center;
   color: #0f2944;
   background: #fff;
   border: 0;
+  border-radius: 0;
   cursor: pointer;
-  box-shadow: 0px 0px 3px #163451;
-  border-radius: 50%;
-  padding: 5px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.about-video-testimonials__controls button:first-child {
+  border-right: 1px solid #dfe4eb;
+}
+
+.about-video-testimonials__controls button:hover {
+  background: #f39c12;
+  color: #0f2944;
 }
 
 /* Tablet */
@@ -211,7 +239,7 @@
 /* Mobile */
 @media (max-width: 576px) {
   .about-video-testimonials {
-    padding: 24px 16px 36px;
+    padding: 36px 16px 44px;
   }
 
   .about-video-testimonial {
@@ -233,7 +261,7 @@
   }
 
   .about-video-testimonial__stats div {
-    padding: 10px 5px;
+    padding: 10px 8px;
     border-right: 1px solid rgba(15, 41, 68, 0.22);
     border-bottom: 0;
   }
@@ -243,8 +271,8 @@
   }
 
   .about-video-testimonial__story {
-    height: 220px;
-    min-height: 220px;
+    height: auto;
+    min-height: 210px;
     padding: 18px 16px;
   }
 

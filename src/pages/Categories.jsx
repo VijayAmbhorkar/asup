@@ -24,10 +24,11 @@ import { useSiteData } from "../context/SiteDataContext.jsx";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import ProductQuickViewModal from "../components/common/ProductQuickViewModal.jsx";
-import CategoryTestimonials from "../components/categories/CategoryTestimonials.jsx";
+import AboutVideoTestimonials from "../components/about/AboutVideoTestimonials.jsx";
 import {
   CATEGORY_COLLECTIONS,
   createWhatsAppUrl,
+  getCategoryVideoTestimonials,
   PRODUCTS_CATALOG,
   unsplashImage,
 } from "../data/asupData.js";
@@ -126,6 +127,10 @@ export default function Categories() {
   );
 
   const visibleProducts = filteredProducts.slice(0, visibleCount);
+  const categoryVideoTestimonials = useMemo(
+    () => getCategoryVideoTestimonials(categorySlug, activeSubFilter),
+    [categorySlug, activeSubFilter],
+  );
   const progress = filteredProducts.length
     ? Math.min((visibleProducts.length / filteredProducts.length) * 100, 100)
     : 0;
@@ -531,9 +536,10 @@ export default function Categories() {
         </div>
       </section>
 
-      <CategoryTestimonials
-        categorySlug={categorySlug}
-        activeSubFilter={activeSubFilter}
+      <AboutVideoTestimonials
+        items={categoryVideoTestimonials}
+        sliderKey={`${categorySlug}-${activeSubFilter}`}
+        title="Testimonials"
       />
 
       {/* <section className="categories-bottom-cta" aria-labelledby="categories-cta-title">
