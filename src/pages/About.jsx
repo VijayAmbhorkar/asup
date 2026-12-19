@@ -7,7 +7,10 @@ import { ABOUT_VIDEO_TESTIMONIALS, resolveImageUrl } from "../data/asupData.js";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import "../styles/about.css";
-import WorkMachine from 
+import CenterImg from "../assets/images/about-us/center-group.jpg";
+import leftCelebrate from "../assets/images/about-us/left-group.png";
+import RightAward from "../assets/images/about-us/right-award.png";
+import StartedGroup from "../assets/images/about-us/started-group.jpg";
 
 export default function About() {
   const pageRef = useRef(null);
@@ -43,7 +46,7 @@ export default function About() {
           >
             <figure className="about-gallery__item about-gallery__item--left gsap-hero-enter">
               <img
-                src={resolveImageUrl("photo-1547592180-85f173990554", 900)}
+                src={RightAward}
                 alt="Hot meal served with smooth wooden cutlery"
                 fetchPriority="high"
               />
@@ -51,7 +54,7 @@ export default function About() {
             </figure>
             <figure className="about-gallery__item about-gallery__item--center gsap-hero-enter">
               <img
-                src={resolveImageUrl("photo-1603199506016-b9a594b593c0", 1400)}
+                src={CenterImg}
                 alt="Eco-friendly cutlery and sticks arranged for everyday food service"
                 fetchPriority="high"
               />
@@ -61,7 +64,7 @@ export default function About() {
             </figure>
             <figure className="about-gallery__item about-gallery__item--right gsap-hero-enter">
               <img
-                src={resolveImageUrl("photo-1544145945-f90425340c7e", 900)}
+                src={leftCelebrate}
                 alt="Cold drinks prepared with paper straws and beverage sterrers"
                 loading="lazy"
                 decoding="async"
@@ -118,14 +121,14 @@ export default function About() {
             <div className="about-story-card__visual gsap-from-right">
               <img
                 className="about-story-card__main-image"
-                src={resolveImageUrl("photo-1603199506016-b9a594b593c0", 1000)}
+                src={StartedGroup}
                 alt="Wooden cutlery and food service essentials set out for a meal"
                 loading="lazy"
                 decoding="async"
               />
               <img
                 className="about-story-card__inset-image"
-                src={resolveImageUrl("photo-1499195333224-3ce974eecb47", 500)}
+                src={CenterImg}
                 alt="Colourful confectionery served on food sticks"
                 loading="lazy"
                 decoding="async"

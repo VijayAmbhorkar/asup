@@ -120,7 +120,6 @@
   margin-bottom: 11px;
   color: #5a625b;
   font-size: 16px;
-  line-height: 1.85;
 }
 
 .about-story-block p:last-child {
@@ -860,7 +859,6 @@
 
   .about-story-block p:not(.eyebrow) {
     font-size: 14px;
-    line-height: 1.5;
   }
 
   .about-story-card__visual {
