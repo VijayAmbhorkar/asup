@@ -59,7 +59,7 @@ import OneSixFiveCompostKnives from "../assets/images/products/knives/OneSixFive
 
 // Paddle Stick
 import OneSixZeroPaddleStick from "../assets/images/products/paddle-stick/NineFive.jpg";
-// import OneSixZeroUsePaddleStick from "../assets/images/products/paddle-stick/NineFive-use.jpg";
+import OneSixZeroUsePaddleStick from "../assets/images/products/paddle-stick/NineFive-use.jpg";
 import OneSixZeroCompostPaddleStick from "../assets/images/products/paddle-stick/NineFive-compost.jpg";
 
 // Scoop
@@ -94,17 +94,16 @@ export const CATEGORY_COLLECTIONS = {
   cutlery: {
     slug: "cutlery",
     navLabel: "Cutlery",
-    navDescription: "Wooden cutlery, straws & food sticks",
+    navDescription: "Wooden cutlery, food sticks",
     heroTitle: "Eco-Friendly Cutlery & Food Sticks",
     heroSubtitle:
-      "Splinter-free wooden forks, spoons, knives, straws, sterrers, skewers, candy sticks, and ice-cream sticks supplied from Surat across India.",
+      "Splinter-free wooden forks, spoons, knives, sterrers, skewers, candy sticks, and ice-cream sticks supplied from Surat across India.",
     heroImage: "photo-1546549032-9571cd6b27df",
     subFilters: [
       { slug: "all", label: "All Cutlery & Sticks" },
       { slug: "forks", label: "Forks" },
       { slug: "spoons", label: "Spoons" },
       { slug: "knives", label: "Knives" },
-      { slug: "straws", label: "Straws" },
       { slug: "sterrers", label: "Sterrers" },
       { slug: "skewers", label: "Skewers" },
       { slug: "candy-sticks", label: "Candy Sticks" },
@@ -166,15 +165,6 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 4,
-    name: "Straws",
-    slug: "straws",
-    group: "Cutlery",
-    description: "Drinking straws for juices, shakes, and takeaway orders.",
-    image: "photo-1544145945-f90425340c7e",
-    imageAlt: "Cold drinks prepared for serving",
-  },
-  {
-    id: 5,
     name: "Sterrers",
     slug: "sterrers",
     group: "Cutlery",
@@ -184,7 +174,7 @@ export const PRODUCT_CATEGORIES = [
     imageAlt: "Hot drinks ready for a cafe counter",
   },
   {
-    id: 6,
+    id: 5,
     name: "Skewers",
     slug: "skewers",
     group: "Cutlery",
@@ -194,7 +184,7 @@ export const PRODUCT_CATEGORIES = [
     imageAlt: "Wooden skewers prepared for food service",
   },
   {
-    id: 7,
+    id: 6,
     name: "Candy Sticks",
     slug: "candy-sticks",
     group: "Cutlery",
@@ -203,7 +193,7 @@ export const PRODUCT_CATEGORIES = [
     imageAlt: "Candy and confectionery assortment",
   },
   {
-    id: 8,
+    id: 7,
     name: "Ice-Cream Sticks",
     slug: "ice-cream-sticks",
     group: "Cutlery",
@@ -213,7 +203,7 @@ export const PRODUCT_CATEGORIES = [
     imageAlt: "Colourful ice cream ready for serving",
   },
   {
-    id: 9,
+    id: 8,
     name: "Flags",
     slug: "flags",
     group: "Flags",
@@ -261,9 +251,9 @@ export function getCategoryPathForProductCategory(productSlug) {
 export const HERO_RIGHT_SLIDES = [
   {
     badge: "CPCB PLASTIC-BAN COMPLIANT",
-    title: "Wooden Cutlery, Straws & Sterrers Supplied From Surat Across India",
+    title: "Wooden Cutlery, Sterrers Supplied From Surat Across India",
     description:
-      "Splinter-free wooden forks, spoons, knives, drinking straws, and beverage sterrers built for dine-in service, cafes, and takeaway orders.",
+      "Splinter-free wooden forks, spoons, knives, and beverage sterrers built for dine-in service, cafes, and takeaway orders.",
     image: "photo-1547592180-85f173990554",
     imageAlt: "Wooden cutlery beside a prepared Indian meal",
   },
@@ -299,23 +289,23 @@ export const PLASTIC_IMPACT_ITEMS = [
   {
     id: "plastic-cutlery",
     side: "left",
-    name: "Forks, Spoons, Knives, Straws, Sterrers, Skewers, Candy Sticks, Ice-Cream Sticks",
-    bannedCate: "Plastic Cutlery & Straws",
+    name: "Forks, Spoons, Knives, Sterrers, Skewers, Candy Sticks, Ice-Cream Sticks",
+    bannedCate: "Plastic Cutlery",
     category: "Cutlery",
     plasticImage: "photo-1584346133934-a3afd2a33c4c",
-    plasticImageAlt: "Single-use disposable plastic cutlery, spoons and straws",
-    productName: "ASUP Wooden Cutlery, Straws & Food Sticks",
+    plasticImageAlt: "Single-use disposable plastic cutlery, spoons",
+    productName: "ASUP Wooden Cutlery, Food Sticks",
     productSlug: "cutlery",
     targetPath: "/categories/cutlery",
     alternativeImage: "photo-1547592180-85f173990554",
     alternativeImageAlt:
-      "Smooth wooden forks, spoons, knives, straws and sterrers for dining",
+      "Smooth wooden forks, spoons, knives and sterrers for dining",
     effects: [
-      "Single-use plastic forks, spoons, knives, straws, and sterrers frequently snap under dense food or shed fragments when exposed to heat.",
-      "Lightweight discarded straws and sterrers slip through waste collection, clogging local drains and polluting soil.",
+      "Single-use plastic forks, spoons, knives and sterrers frequently snap under dense food or shed fragments when exposed to heat.",
+      "Sterrers slip through waste collection, clogging local drains and polluting soil.",
     ],
     benefit:
-      "Smooth, splinter-free wooden forks, spoons, knives, sterrers, skewers, drinking straws, candy sticks, and ice-cream sticks built for dependable food service.",
+      "Smooth, splinter-free wooden forks, spoons, knives, sterrers, skewers, candy sticks, and ice-cream sticks built for dependable food service.",
   },
   {
     id: "flags",
@@ -458,7 +448,7 @@ export const CUTLERY_VIDEO_TESTIMONIALS = [
   {
     id: "cafe-cutlery-transition",
     category: "cutlery",
-    subCategories: ["spoons", "forks", "knives", "straws", "sterrers"],
+    subCategories: ["spoons", "forks", "knives", "sterrers"],
     videoSrc: bannedVideo,
     posterImage: "photo-1547592180-85f173990554",
     stats: [
@@ -494,7 +484,7 @@ export const CUTLERY_VIDEO_TESTIMONIALS = [
   {
     id: "dairy-sticks-supply",
     category: "cutlery",
-    subCategories: ["ice-cream-sticks", "candy-sticks", "straws", "skewers"],
+    subCategories: ["ice-cream-sticks", "candy-sticks", "skewers"],
     videoSrc: bannedVideo,
     posterImage: "photo-1488900128323-21503983a07e",
     stats: [
@@ -530,7 +520,10 @@ export const ABOUT_VIDEO_TESTIMONIALS = dedupeTestimonialsById([
  * Returns video testimonials tailored to the active category and sub-filter,
  * ensuring at least two slides so Swiper infinite loop operates cleanly.
  */
-export function getCategoryVideoTestimonials(categorySlug, activeSubFilter = "all") {
+export function getCategoryVideoTestimonials(
+  categorySlug,
+  activeSubFilter = "all",
+) {
   if (categorySlug === "flags" || activeSubFilter === "plastic-flags") {
     return FLAGS_VIDEO_TESTIMONIALS;
   }
@@ -605,7 +598,7 @@ export const CATEGORY_TESTIMONIALS = {
     {
       id: "cutlery-6",
       quote:
-        "Our beverage and dessert counters switched smoothly to ASUP straws, sterrers, and sticks.",
+        "Our beverage and dessert counters switched smoothly to ASUP sterrers, and sticks.",
       authorName: "Rohan Desai",
       authorRole: "Hospitality Buyer",
       avatar: "photo-1506794778202-cad84cf45f1d",
@@ -723,44 +716,6 @@ export const CATEGORY_TESTIMONIALS = {
       authorName: "Manav Soni",
       authorRole: "Cafe Procurement",
       avatar: "photo-1507003211169-0a1dd7228f2d",
-      rating: 5,
-    },
-  ],
-  straws: [
-    {
-      id: "straws-1",
-      quote:
-        "A strong alternative for cold drinks and juice counters across our outlets.",
-      authorName: "Dev Rana",
-      authorRole: "Beverage Retailer",
-      avatar: "photo-1500648767791-00dcc994a43e",
-      rating: 5,
-    },
-    {
-      id: "straws-2",
-      quote:
-        "Wide shake straws handle thick smoothies and cold coffee without collapsing mid-drink.",
-      authorName: "Zoya Khan",
-      authorRole: "Smoothie Bar Owner",
-      avatar: "photo-1494790108377-be9c29b29330",
-      rating: 5,
-    },
-    {
-      id: "straws-3",
-      quote:
-        "Individually wrapped options give our delivery orders a clean, hygienic touch.",
-      authorName: "Nikhil Jain",
-      authorRole: "Cafe Chain Buyer",
-      avatar: "photo-1507003211169-0a1dd7228f2d",
-      rating: 5,
-    },
-    {
-      id: "straws-4",
-      quote:
-        "Steady carton supply and responsive Surat support during peak summer demand.",
-      authorName: "Aditi Sharma",
-      authorRole: "Juice Counter Operator",
-      avatar: "photo-1534528741775-53994a69daeb",
       rating: 5,
     },
   ],
@@ -1229,7 +1184,7 @@ const productVariants = [
     image: OneSixZeroPaddleStick,
     gallery: [
       OneSixZeroPaddleStick,
-      // OneSixZeroUsePaddleStick,
+      OneSixZeroUsePaddleStick,
       OneSixZeroCompostPaddleStick,
     ],
     imageAlt: "Wooden paddle stick",
@@ -1335,7 +1290,8 @@ export const PRODUCTS_CATALOG = productVariants.flatMap((product) => {
       sizeOptions:
         Array.isArray(product.sizeOptions) && product.sizeOptions.length
           ? product.sizeOptions
-          : Array.isArray(product.availableSizes) && product.availableSizes.length
+          : Array.isArray(product.availableSizes) &&
+              product.availableSizes.length
             ? product.availableSizes
             : typeof product.sizesAvailable === "string"
               ? product.sizesAvailable
@@ -1479,7 +1435,7 @@ export const siteContent = {
       title:
         "ASUP | Eco-Friendly Cutlery, Food Sticks & Flags Supplier in Surat, India",
       description:
-        "Shop CPCB-compliant wooden forks, spoons, knives, straws, sterrers, ice-cream sticks, candy sticks & custom flags in Surat, Gujarat. Bulk B2B & retail dispatch across India.",
+        "Shop CPCB-compliant wooden forks, spoons, knives, sterrers, ice-cream sticks, candy sticks & custom flags in Surat, Gujarat. Bulk B2B & retail dispatch across India.",
       heroKicker:
         "Sustainable Choices for a Better Everyday—Without Compromise.",
       heroDisplay: ["PLASTIC", "WASTE", "STOPS", "HERE"],
@@ -1489,13 +1445,13 @@ export const siteContent = {
       heroTitle:
         "Plastic-ban compliant cutlery and food sticks supplied from Surat across India",
       heroDescription:
-        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy wooden cutlery, straws, sterrers, candy sticks, ice-cream sticks, and flags across India.",
+        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy wooden cutlery, sterrers, candy sticks, ice-cream sticks, and flags across India.",
     },
     about: {
       title:
         "About ASUP | Eco-Friendly Cutlery & Sticks Supplier in Surat, India",
       description:
-        "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, straws, sterrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
+        "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, sterrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
       heading: "Committed to Practical Alternatives to Single-Use Plastics",
       summary:
         "Based in Surat, Gujarat, ASUP manufactures and supplies sturdy, CPCB-compliant.",
@@ -1504,13 +1460,13 @@ export const siteContent = {
       title:
         "Contact ASUP | Bulk & Retail Cutlery & Sticks Supplier in Surat, Gujarat",
       description:
-        "Contact ASUP in Surat, Gujarat for bulk wooden cutlery, straws, sterrers, food sticks, sample kits, and custom flags. Send your requirement directly to our team on WhatsApp.",
+        "Contact ASUP in Surat, Gujarat for bulk wooden cutlery, sterrers, food sticks, sample kits, and custom flags. Send your requirement directly to our team on WhatsApp.",
     },
     products: {
       title:
         "Eco-Friendly Cutlery, Food Sticks & Flags Catalogue | ASUP Surat, India",
       description:
-        "Browse ASUP wooden forks, spoons, knives, straws, sterrers, candy sticks, ice-cream sticks, and flags. Explore product specifications and contact our Surat team directly on WhatsApp.",
+        "Browse ASUP wooden forks, spoons, knives, sterrers, candy sticks, ice-cream sticks, and flags. Explore product specifications and contact our Surat team directly on WhatsApp.",
     },
   },
 };

@@ -60,15 +60,7 @@ export default function About() {
                 Everyday cutlery &amp; sticks, supplied from Surat
               </figcaption>
             </figure>
-            <figure className="about-gallery__item about-gallery__item--right gsap-hero-enter">
-              <img
-                src={resolveImageUrl("photo-1544145945-f90425340c7e", 900)}
-                alt="Cold drinks prepared with paper straws and beverage sterrers"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>For straws, sterrers &amp; more</figcaption>
-            </figure>
+        
           </div>
         </div>
       </section>
