@@ -1229,7 +1229,7 @@ const productVariants = [
     image: OneSixZeroPaddleStick,
     gallery: [
       OneSixZeroPaddleStick,
-      OneSixZeroUsePaddleStick,
+      // OneSixZeroUsePaddleStick,
       OneSixZeroCompostPaddleStick,
     ],
     imageAlt: "Wooden paddle stick",
