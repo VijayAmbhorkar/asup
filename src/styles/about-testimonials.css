@@ -193,7 +193,7 @@
   display: flex;
   justify-content: center;
   margin-top: 22px;
-  gap: 0;
+  gap: 8px;
 }
 
 .about-video-testimonials__controls button {

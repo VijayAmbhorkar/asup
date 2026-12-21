@@ -82,8 +82,10 @@ import ThirdIndianFlag from "../assets/images/products/flags/indian/Indian-flag-
 import FirstSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-first.webp";
 import SecondSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-second.webp";
 import ThirdSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-third.webp";
-
 import IndianSdgFlag from "../assets/images/products/flags/indian-sdg.webp";
+
+// -------------------------------- Hero banner images --------------------------------
+
 
 export const SITE_URL = "https://asup.in";
 export const ADMIN_WHATSAPP = "916355540109";
@@ -137,6 +139,7 @@ export const navigation = [
 ];
 
 export const PRODUCT_CATEGORIES = [
+  // ---------------- Cutlery ----------------
   {
     id: 1,
     name: "Forks",
@@ -145,7 +148,7 @@ export const PRODUCT_CATEGORIES = [
     description:
       "Smooth-finished wooden forks for starters, meals, and events.",
     image: OneFourZeroForks,
-    imageAlt: "Wooden cutlery ready for a meal",
+    imageAlt: "Birchwood wooden forks ready for food service",
   },
   {
     id: 2,
@@ -153,67 +156,111 @@ export const PRODUCT_CATEGORIES = [
     slug: "spoons",
     group: "Cutlery",
     description:
-      "Splinter-free wooden spoons for meals, desserts, and tastings.",
+      "Splinter-free wooden spoons in 95mm–160mm sizes for meals, desserts, and tastings.",
     image: OneFourZeroSpoon,
-    imageAlt: "Wooden spoon beside a prepared meal",
+    imageAlt: "Birchwood wooden spoons beside a prepared meal",
   },
   {
     id: 3,
-    name: "Knives",
-    slug: "knives",
+    name: "Roman Spoon",
+    slug: "roman-spoon",
     group: "Cutlery",
-    description: "Practical wooden knives for soft foods and bakery portions.",
-    image: OneSixFiveKnives,
-    imageAlt: "Bakery portions prepared for serving",
+    description:
+      "Sturdy, deep-bowl 160mm Roman-style wooden spoons for meal service and takeaway.",
+    image: RomanOneSixZeroSpoon,
+    imageAlt: "Birchwood Roman spoon for meals",
   },
   {
     id: 4,
+    name: "Spork",
+    slug: "spork",
+    group: "Cutlery",
+    description:
+      "Combined 160mm wooden spoon and fork for noodles, rice bowls, and salads.",
+    image: OneSixZeroSpork,
+    imageAlt: "Birchwood wooden spork for takeaway meals",
+  },
+  {
+    id: 5,
+    name: "Ice-Cream Scoop",
+    slug: "ice-cream-scoop",
+    group: "Cutlery",
+    description:
+      "Compact 75mm wooden scoop spoons for ice cream cups, gelato, and tastings.",
+    image: SevenFiveScoop,
+    imageAlt: "Birchwood ice-cream scoop spoon",
+  },
+  {
+    id: 6,
+    name: "Knives",
+    slug: "knives",
+    group: "Cutlery",
+    description:
+      "Practical 165mm wooden knives for meal boxes, soft foods, and bakery portions.",
+    image: OneSixFiveKnives,
+    imageAlt: "Birchwood wooden knives for bakery and catering",
+  },
+  {
+    id: 7,
     name: "Sterrers",
     slug: "sterrers",
     group: "Cutlery",
     description:
-      "Food-service sterrers for tea, coffee, and beverage counters.",
+      "Food-service wooden sterrers in 110mm and 140mm for tea, coffee, and beverage counters.",
     image: sterrerOneFourZeroSterrer,
-    imageAlt: "Hot drinks ready for a cafe counter",
+    imageAlt: "Wooden beverage sterrers for cafes and tea counters",
   },
   {
-    id: 5,
+    id: 8,
     name: "Skewers",
     slug: "skewers",
     group: "Cutlery",
     description:
-      "Sturdy wooden skewers for starters, kebabs, snacks, and platters.",
+      "Sturdy wooden skewers in 120mm and 150mm for starters, kebabs, snacks, and platters.",
     image: OneFiveZeroSkewer,
     imageAlt: "Wooden skewers prepared for food service",
   },
   {
-    id: 6,
+    id: 9,
     name: "Candy Sticks",
     slug: "candy-sticks",
     group: "Cutlery",
-    description: "Precision-finished sticks for confectionery and lollipops.",
+    description:
+      "Precision-finished 114mm birchwood sticks for confectionery and lollipops.",
     image: OneOneFourCandyStick,
-    imageAlt: "Candy and confectionery assortment",
+    imageAlt: "Birchwood candy sticks for confectionery",
   },
   {
-    id: 7,
+    id: 10,
     name: "Ice-Cream Sticks",
     slug: "ice-cream-sticks",
     group: "Cutlery",
     description:
-      "Food-grade, smooth-finish sticks for kulfi & ice-cream brands.",
+      "Food-grade, smooth-finish 95mm paddle sticks for kulfi and ice-cream brands.",
     image: OneSixZeroPaddleStick,
-    imageAlt: "Colourful ice cream ready for serving",
+    imageAlt: "Birchwood ice-cream paddle sticks",
   },
+
+  // ---------------- Flags ----------------
   {
-    id: 8,
-    name: "Flags",
-    slug: "flags",
+    id: 11,
+    name: "Indian Flag",
+    slug: "indian-flags",
     group: "Flags",
     description:
-      "Customisable flags and picks for burgers, sandwiches, and platters.",
-    image: IndianSdgFlag,
-    imageAlt: "Food platter set out for an event",
+      "Recycled rPET Indian National Flag under our Empty Bottle Exchange drive.",
+    image: FirstIndianFlag,
+    imageAlt: "Recycled rPET Indian National Flag from ASUP",
+  },
+  {
+    id: 12,
+    name: "SDG Flag",
+    slug: "sdg-flags",
+    group: "Flags",
+    description:
+      "Circular SDG and custom presentation flags for corporate ESG drives and events.",
+    image: FirstSdgFlag,
+    imageAlt: "Circular SDG and custom presentation flag from ASUP",
   },
 ];
 

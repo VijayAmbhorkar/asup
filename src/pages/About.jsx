@@ -89,7 +89,7 @@ export default function About() {
                   alternatives that actually work. <br />
                 </p>
                 <p>
-                  &nbsp;&nbsp;&nbsp;&nbsp;ASUP, an initiative by the Zero Group
+                  ASUP, an initiative by the Zero Group
                   of Companies —stepped forward from Surat to turn policy into
                   practical everyday action. We go beyond manufacturing
                   eco-friendly tableware and wooden food-service essentials.
