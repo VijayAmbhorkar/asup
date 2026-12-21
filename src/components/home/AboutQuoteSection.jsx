@@ -96,7 +96,7 @@ export default function AboutQuoteSection() {
           <p className="eyebrow"><span className="eyebrow__line" /> Who we are</p>
           <h2>Built in Surat to replace banned single-use plastics.</h2>
           <p className="about-story__copy">
-            From a beverage Sterrer at the coffee counter to smooth wooden cutlery for a wedding, the
+            From a beverage Stirrer at the coffee counter to smooth wooden cutlery for a wedding, the
             right disposable essentials should simply do their job. ASUP brings
             practical, plastic-ban-compliant options together for businesses and
             homes.

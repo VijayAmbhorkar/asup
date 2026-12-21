@@ -5,73 +5,73 @@ import bannedVideo from "../assets/videos/banned.mp4";
 // -------------------------------- Cutlery Categories Product Images --------------------------------
 
 // Spoons
-import NineFiveSpoon from "../assets/images/products/spoons/NineFive/NineFive.jpg";
-import NineFiveUseSpoon from "../assets/images/products/spoons/NineFive/NineFive-use.webp";
-import NineFiveCompostSpoon from "../assets/images/products/spoons/NineFive/NineFive-compost.jpg";
+import NineFiveSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive.jpg";
+import NineFiveUseSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive-use.webp";
+import NineFiveCompostSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive-compost.jpg";
 
-import OneFourZeroSpoon from "../assets/images/products/spoons/OneFourZero/OneFourZero.jpg";
-import OneFourZeroUseSpoon from "../assets/images/products/spoons/OneFourZero/OneFourZero-use.jpg";
-import OneFourZeroCompostSpoon from "../assets/images/products/spoons/OneFourZero/OneFourZero-compost.jpg";
+import OneFourZeroSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero.jpg";
+import OneFourZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero-use.jpg";
+import OneFourZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero-compost.jpg";
 
-import OneOneZeroSpoon from "../assets/images/products/spoons/OneOneZero/OneOneZero.jpg";
-import OneOneZeroUseSpoon from "../assets/images/products/spoons/OneOneZero/OneOneZero-use.jpg";
-import OneOneZeroCompostSpoon from "../assets/images/products/spoons/OneOneZero/OneOneZero-compost.jpg";
+import OneOneZeroSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero.jpg";
+import OneOneZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero-use.jpg";
+import OneOneZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero-compost.jpg";
 
-import OneSixZeroSpoon from "../assets/images/products/spoons/OneSixZero/OneSixZero.jpg";
-import OneSixZeroUseSpoon from "../assets/images/products/spoons/OneSixZero/OneSixZero-use.jpg";
-import OneSixZeroCompostSpoon from "../assets/images/products/spoons/OneSixZero/OneSixZero-compost.jpg";
+import OneSixZeroSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero.jpg";
+import OneSixZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero-use.jpg";
+import OneSixZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero-compost.jpg";
 
-import OneZeroZeroSpoon from "../assets/images/products/spoons/OneZeroZero/OneZeroZero.webp";
-import OneZeroZeroUseSpoon from "../assets/images/products/spoons/OneZeroZero/OneZeroZero-use.jpg";
-import OneZeroZeroCompostSpoon from "../assets/images/products/spoons/OneZeroZero/OneZeroZero-compost.jpg";
+import OneZeroZeroSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero.webp";
+import OneZeroZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero-use.jpg";
+import OneZeroZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero-compost.jpg";
 
-import RomanOneSixZeroSpoon from "../assets/images/products/spoons/RomanOneSixZero/Roman-OneSixZero.jpg";
-import RomanOneSixZeroUseSpoon from "../assets/images/products/spoons/RomanOneSixZero/Roman-OneSixZero-use.webp";
-import RomanOneSixZeroCompostSpoon from "../assets/images/products/spoons/RomanOneSixZero/Roman-OneSixZero-compost.jpg";
+import RomanOneSixZeroSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero.jpg";
+import RomanOneSixZeroUseSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero-use.webp";
+import RomanOneSixZeroCompostSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero-compost.jpg";
 
 // Spork
-import OneSixZeroSpork from "../assets/images/products/spork/OneSixZero.webp";
-import OneSixZeroUseSpork from "../assets/images/products/spork/OneSixZero-use.jpg";
-import OneSixZeroCompostSpork from "../assets/images/products/spork/OneSixZero-compost.jpg";
+import OneSixZeroSpork from "../assets/images/products/cutlery/spork/OneSixZero.webp";
+import OneSixZeroUseSpork from "../assets/images/products/cutlery/spork/OneSixZero-use.jpg";
+import OneSixZeroCompostSpork from "../assets/images/products/cutlery/spork/OneSixZero-compost.jpg";
 
-// Sterrer
-import sterrerOneFourZeroSterrer from "../assets/images/products/sterrer/OneFourZero.jpg";
-import sterrerOneOneZeroSterrer from "../assets/images/products/sterrer/OneOneZero.webp";
-import sterrerUseSterrer from "../assets/images/products/sterrer/sterrer-use.webp";
-import sterrerCompostSterrer from "../assets/images/products/sterrer/sterrer-compost.jpg";
+// Stirrer
+import stirrerOneFourZeroStirrer from "../assets/images/products/cutlery/stirrer/OneFourZero.jpg";
+import stirrerOneOneZeroStirrer from "../assets/images/products/cutlery/stirrer/OneOneZero.webp";
+import stirrerUseStirrer from "../assets/images/products/cutlery/stirrer/stirrer-use.webp";
+import stirrerCompostStirrer from "../assets/images/products/cutlery/stirrer/stirrer-compost.jpg";
 
 // Forks
-import CompostForks from "../assets/images/products/forks/OneFourZero-compost.jpg";
-import OneFourZeroForks from "../assets/images/products/forks/OneFourZero/OneFourZero.jpg";
-import OneFourZeroUseForks from "../assets/images/products/forks/OneFourZero/OneFourZero-use.webp";
-import OneSixZeroForks from "../assets/images/products/forks/OneSixZero/OneSixZero.jpg";
-import OneSixZeroUseForks from "../assets/images/products/forks/OneSixZero/OneSixZero-use.jpg";
+import CompostForks from "../assets/images/products/cutlery/forks/OneFourZero-compost.jpg";
+import OneFourZeroForks from "../assets/images/products/cutlery/forks/OneFourZero/OneFourZero.jpg";
+import OneFourZeroUseForks from "../assets/images/products/cutlery/forks/OneFourZero/OneFourZero-use.webp";
+import OneSixZeroForks from "../assets/images/products/cutlery/forks/OneSixZero/OneSixZero.jpg";
+import OneSixZeroUseForks from "../assets/images/products/cutlery/forks/OneSixZero/OneSixZero-use.jpg";
 
 // Candy Stick
-import OneOneFourCandyStick from "../assets/images/products/candy-stick/OneOneFour.jpg";
-import OneOneFourUseCandyStick from "../assets/images/products/candy-stick/OneOneFour-use.webp";
-import OneOneFourCompostCandyStick from "../assets/images/products/candy-stick/OneOneFour-compost.jpg";
+import OneOneFourCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour.jpg";
+import OneOneFourUseCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour-use.webp";
+import OneOneFourCompostCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour-compost.jpg";
 
 // Knives
-import OneSixFiveKnives from "../assets/images/products/knives/OneSixFive.jpg";
-import OneSixFiveUseKnives from "../assets/images/products/knives/OneSixFive-use.jpg";
-import OneSixFiveCompostKnives from "../assets/images/products/knives/OneSixFive-compost.jpg";
+import OneSixFiveKnives from "../assets/images/products/cutlery/knives/OneSixFive.jpg";
+import OneSixFiveUseKnives from "../assets/images/products/cutlery/knives/OneSixFive-use.jpg";
+import OneSixFiveCompostKnives from "../assets/images/products/cutlery/knives/OneSixFive-compost.jpg";
 
 // Paddle Stick
-import OneSixZeroPaddleStick from "../assets/images/products/paddle-stick/NineFive.jpg";
-import OneSixZeroUsePaddleStick from "../assets/images/products/paddle-stick/NineFive-use.jpg";
-import OneSixZeroCompostPaddleStick from "../assets/images/products/paddle-stick/NineFive-compost.jpg";
+import OneSixZeroPaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive.jpg";
+import OneSixZeroUsePaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive-use.jpg";
+import OneSixZeroCompostPaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive-compost.jpg";
 
 // Scoop
-import SevenFiveScoop from "../assets/images/products/scoop/SevenFive.jpg";
-import SevenFiveUseScoop from "../assets/images/products/scoop/SevenFive-use.jpg";
-import SevenFiveCompostScoop from "../assets/images/products/scoop/SevenFive-compost.jpg";
+import SevenFiveScoop from "../assets/images/products/cutlery/scoop/SevenFive.jpg";
+import SevenFiveUseScoop from "../assets/images/products/cutlery/scoop/SevenFive-use.jpg";
+import SevenFiveCompostScoop from "../assets/images/products/cutlery/scoop/SevenFive-compost.jpg";
 
 // Skewer
-import OneFiveZeroSkewer from "../assets/images/products/skewer/OneFiveZero.jpg";
-import OneTwoZeroSkewer from "../assets/images/products/skewer/OneTwoZero.jpg";
-import UseSkewer from "../assets/images/products/skewer/skewer-use.webp";
-import CompostSkewer from "../assets/images/products/skewer/skewer-compost.jpg";
+import OneFiveZeroSkewer from "../assets/images/products/cutlery/skewer/OneFiveZero.jpg";
+import OneTwoZeroSkewer from "../assets/images/products/cutlery/skewer/OneTwoZero.jpg";
+import UseSkewer from "../assets/images/products/cutlery/skewer/skewer-use.webp";
+import CompostSkewer from "../assets/images/products/cutlery/skewer/skewer-compost.jpg";
 
 // -------------------------------- Flag Categories Product Images --------------------------------
 // Indian Flag
@@ -84,8 +84,14 @@ import SecondSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-second.w
 import ThirdSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-third.webp";
 import IndianSdgFlag from "../assets/images/products/flags/indian-sdg.webp";
 
-// -------------------------------- Hero banner images --------------------------------
+// -------------------------------- Hero Cutlery and Flags banner images --------------------------------
+import CutleryBanner from "../assets/images/products/cutlery/banner.jpg";
 
+// --------------------------------  WHY THE SWITCH MATTERS images --------------------------------
+import cutleryPlasticAternative from "../assets/images/products/cutlery/cutlery-alternative.webp";
+
+// -------------------------------- Hero banner images --------------------------------
+import PlasticFlagBanner from "../assets/images/products/flags/plastic-bottle-flags.webp";
 
 export const SITE_URL = "https://asup.in";
 export const ADMIN_WHATSAPP = "916355540109";
@@ -98,17 +104,19 @@ export const CATEGORY_COLLECTIONS = {
   cutlery: {
     slug: "cutlery",
     navLabel: "Cutlery",
-    navDescription: "Wooden cutlery, food sticks",
-    heroTitle: "Eco-Friendly Cutlery & Food Sticks",
+    navDescription: "Wooden forks, spoons, knives, stirrers & food sticks",
+    heroEyebrow:
+      "Sustainable Choices for a Better Everyday—Without Compromise.",
+    heroTitle: "Natural Elegance",
     heroSubtitle:
-      "Splinter-free wooden forks, spoons, knives, sterrers, skewers, candy sticks, and ice-cream sticks supplied from Surat across India.",
-    heroImage: "photo-1546549032-9571cd6b27df",
+      "Smooth, splinter-free birchwood forks, spoons, Roman spoons, sporks, scoop spoons, knives, stirrers, Bamboo skewers, candy sticks, and ice-cream sticks—supplied in bulk cartons from Surat across India.",
+    heroImage: CutleryBanner,
     subFilters: [
       { slug: "all", label: "All Cutlery & Sticks" },
       { slug: "forks", label: "Forks" },
       { slug: "spoons", label: "Spoons" },
       { slug: "knives", label: "Knives" },
-      { slug: "sterrers", label: "Sterrers" },
+      { slug: "stirrers", label: "Stirrers" },
       { slug: "skewers", label: "Skewers" },
       { slug: "candy-sticks", label: "Candy Sticks" },
       { slug: "ice-cream-sticks", label: "Ice-Cream Sticks" },
@@ -117,11 +125,12 @@ export const CATEGORY_COLLECTIONS = {
   flags: {
     slug: "flags",
     navLabel: "Flags",
-    navDescription: "Food-safe presentation flags & picks",
+    navDescription: "Recycled yarn flags made from empty PET bottles",
+    heroEyebrow: "HAR GHAR TIRANGA | CIRCULAR ECONOMY",
     heroTitle:
-      "The World’s 1st Extended Individual Responsibility Drive — Give PET Bottles, Get Flags, Achieve MSW 2016 EPR.",
+      "The World’s 1st Extended Individual Responsibility Drive — Give PET Bottles, Get Recycled Yarn Flags.",
     heroSubtitle:
-      "Every Citizen Informed. Every Bottle Accounted. Every Flag Earned.",
+      "Collected PET bottles are processed into recycled yarn, woven into durable fabric flags, and traced under MSW 2016 EPR. Every Bottle Accounted. Every Flag Earned.",
     heroImage: "photo-1555939594-58d7cb561ad1",
     subFilters: [
       { slug: "all", label: "All Flags" },
@@ -202,13 +211,13 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 7,
-    name: "Sterrers",
-    slug: "sterrers",
+    name: "Stirrers",
+    slug: "stirrers",
     group: "Cutlery",
     description:
-      "Food-service wooden sterrers in 110mm and 140mm for tea, coffee, and beverage counters.",
-    image: sterrerOneFourZeroSterrer,
-    imageAlt: "Wooden beverage sterrers for cafes and tea counters",
+      "Food-service wooden stirrers in 110mm and 140mm for tea, coffee, and beverage counters.",
+    image: stirrerOneFourZeroStirrer,
+    imageAlt: "Wooden beverage stirrers for cafes and tea counters",
   },
   {
     id: 8,
@@ -216,9 +225,9 @@ export const PRODUCT_CATEGORIES = [
     slug: "skewers",
     group: "Cutlery",
     description:
-      "Sturdy wooden skewers in 120mm and 150mm for starters, kebabs, snacks, and platters.",
+      "Sturdy Bamboo skewers in 120mm and 150mm for starters, kebabs, snacks, and platters.",
     image: OneFiveZeroSkewer,
-    imageAlt: "Wooden skewers prepared for food service",
+    imageAlt: "Bamboo skewers prepared for food service",
   },
   {
     id: 9,
@@ -297,23 +306,28 @@ export function getCategoryLinkForProductCategory(productSlug) {
 export function getCategoryPathForProductCategory(productSlug) {
   return getCategoryLinkForProductCategory(productSlug).to;
 }
-
 export const HERO_RIGHT_SLIDES = [
   {
     badge: "CPCB PLASTIC-BAN COMPLIANT",
-    title: "Wooden Cutlery, Sterrers Supplied From Surat Across India",
+    title: "Wooden Cutlery & Food Sticks Supplied From Surat Across India",
     description:
-      "Splinter-free wooden forks, spoons, knives, and beverage sterrers built for dine-in service, cafes, and takeaway orders.",
-    image: "photo-1547592180-85f173990554",
-    imageAlt: "Wooden cutlery beside a prepared Indian meal",
+      "Smooth, splinter-free birchwood forks, spoons, sporks, knives, stirrers, skewers, candy sticks, and ice-cream sticks built for cafes, caterers, dairies, and takeaway orders.",
+    image: CutleryBanner,
+    imageAlt:
+      "Birchwood wooden cutlery, skewers, and food sticks beside a prepared Indian meal",
+    ctaLabel: "Meet ASUP",
+    ctaTo: "/categories/cutlery",
   },
   {
-    badge: "CONFECTIONERY & DAIRY GRADE",
-    title: "SMOOTH-FINISH CANDY & ICE-CREAM STICKS FOR EVERY SCOOP AND BITE",
+    badge: "HAR GHAR TIRANGA | CIRCULAR ECONOMY",
+    title: "Every Citizen Informed. Every Bottle Accounted. Every Flag Earned.",
     description:
-      "Precision-polished, food-grade birchwood candy and ice-cream sticks—supplied in bulk cartons to dairies, kulfi makers, and confectionery brands across India.",
-    image: iceCreamStickImg,
-    imageAlt: "Smooth-finish candy and ice-cream sticks",
+      "Turn empty PET bottles into recycled rPET Indian National Flags and SDG awareness flags—backed by traceable recycling from our Surat MRF plant under MSW 2016 EPR.",
+    image: PlasticFlagBanner,
+    imageAlt:
+      "Recycled rPET Indian National Flag and SDG flag made from recovered PET bottles",
+    ctaLabel: "Join the Circular Flag Drive",
+    ctaTo: "/categories/flags",
   },
 ];
 
@@ -339,36 +353,36 @@ export const PLASTIC_IMPACT_ITEMS = [
   {
     id: "plastic-cutlery",
     side: "left",
-    name: "Forks, Spoons, Knives, Sterrers, Skewers, Candy Sticks, Ice-Cream Sticks",
-    bannedCate: "Plastic Cutlery",
+    name: "Forks, Spoons, Knives, Stirrers, Skewers, Candy Sticks, Ice-Cream Sticks",
+    bannedCate: "Cutlery",
     category: "Cutlery",
-    plasticImage: "photo-1584346133934-a3afd2a33c4c",
-    plasticImageAlt: "Single-use disposable plastic cutlery, spoons",
+    plasticImage: cutleryPlasticAternative,
+    plasticImageAlt: "Single-use disposable cutlery, spoons",
     productName: "ASUP Wooden Cutlery, Food Sticks",
     productSlug: "cutlery",
     targetPath: "/categories/cutlery",
     alternativeImage: "photo-1547592180-85f173990554",
     alternativeImageAlt:
-      "Smooth wooden forks, spoons, knives and sterrers for dining",
+      "Smooth wooden forks, spoons, knives and stirrers for dining",
     effects: [
-      "Single-use plastic forks, spoons, knives and sterrers frequently snap under dense food or shed fragments when exposed to heat.",
-      "Sterrers slip through waste collection, clogging local drains and polluting soil.",
+      "Single-use plastic forks, spoons, knives and stirrers frequently snap under dense food or shed fragments when exposed to heat.",
+      "Stirrers slip through waste collection, clogging local drains and polluting soil.",
     ],
     benefit:
-      "Smooth, splinter-free wooden forks, spoons, knives, sterrers, skewers, candy sticks, and ice-cream sticks built for dependable food service.",
+      "Smooth, splinter-free wooden forks, spoons, knives, stirrers, skewers, candy sticks, and ice-cream sticks built for dependable food service.",
   },
   {
     id: "flags",
     side: "right",
     name: "Flags",
-    bannedCate: "Plastic Flags",
+    bannedCate: "Flags",
     category: "Flags",
-    plasticImage: "photo-1532629345422-7515f3d16bb6",
+    plasticImage: PlasticFlagBanner,
     plasticImageAlt: "Decorative flags and food picks",
     productName: "ASUP Presentation Flags & Picks",
     productSlug: "flags",
     targetPath: "/categories/flags",
-    targetSubFilter: "plastic-flags",
+    targetSubFilter: "flags",
     alternativeImage: "photo-1568901346375-23c9450c58cd",
     alternativeImageAlt:
       "Burgers and platters styled with presentation flags and picks",
@@ -480,7 +494,7 @@ export const CUTLERY_VIDEO_TESTIMONIALS = [
   {
     id: "waste-recovery-story",
     category: "cutlery",
-    subCategories: ["spoons", "forks", "knives", "sterrers", "skewers"],
+    subCategories: ["spoons", "forks", "knives", "stirrers", "skewers"],
     videoSrc: bannedVideo,
     posterImage: "photo-1532996122724-e3c354a0b15b",
     stats: [
@@ -498,16 +512,16 @@ export const CUTLERY_VIDEO_TESTIMONIALS = [
   {
     id: "cafe-cutlery-transition",
     category: "cutlery",
-    subCategories: ["spoons", "forks", "knives", "sterrers"],
+    subCategories: ["spoons", "forks", "knives", "stirrers"],
     videoSrc: bannedVideo,
     posterImage: "photo-1547592180-85f173990554",
     stats: [
-      { value: "1.8 Tonnes", label: "Plastic cutlery replaced" },
+      { value: "1.8 Tonnes", label: "cutlery replaced" },
       { value: "45+ Outlets", label: "Daily takeaway supply" },
       { value: "100%", label: "CPCB compliant dispatch" },
     ],
     quote:
-      "ASUP's wooden forks, spoons, and sterrers hold up smoothly through hot meals and busy takeaway rushes without splintering or bending.",
+      "ASUP's wooden forks, spoons, and stirrers hold up smoothly through hot meals and busy takeaway rushes without splintering or bending.",
     authorName: "Riya Deshmukh",
     authorRole: "Operations Lead, BrewCraft Cafes",
     authorAvatar: "photo-1494790108377-be9c29b29330",
@@ -648,7 +662,7 @@ export const CATEGORY_TESTIMONIALS = {
     {
       id: "cutlery-6",
       quote:
-        "Our beverage and dessert counters switched smoothly to ASUP sterrers, and sticks.",
+        "Our beverage and dessert counters switched smoothly to ASUP stirrers, and sticks.",
       authorName: "Rohan Desai",
       authorRole: "Hospitality Buyer",
       avatar: "photo-1506794778202-cad84cf45f1d",
@@ -769,18 +783,18 @@ export const CATEGORY_TESTIMONIALS = {
       rating: 5,
     },
   ],
-  sterrers: [
+  stirrers: [
     {
-      id: "sterrers-1",
+      id: "stirrers-1",
       quote:
-        "Smooth sterrers that are easy to stock and work consistently at our cafe counter.",
+        "Smooth stirrers that are easy to stock and work consistently at our cafe counter.",
       authorName: "Kavya Modi",
       authorRole: "Cafe Operations",
       avatar: "photo-1494790108377-be9c29b29330",
       rating: 5,
     },
     {
-      id: "sterrers-2",
+      id: "stirrers-2",
       quote:
         "Zero wood taste in hot masala chai or espresso, with neat rounded ends.",
       authorName: "Harshad Parmar",
@@ -789,7 +803,7 @@ export const CATEGORY_TESTIMONIALS = {
       rating: 5,
     },
     {
-      id: "sterrers-3",
+      id: "stirrers-3",
       quote:
         "Great bulk value for corporate pantry stations and office coffee kiosks.",
       authorName: "Ritika Sen",
@@ -798,7 +812,7 @@ export const CATEGORY_TESTIMONIALS = {
       rating: 5,
     },
     {
-      id: "sterrers-4",
+      id: "stirrers-4",
       quote:
         "Uniform lengths make dispensing tidy and quick during high-volume morning service.",
       authorName: "Parth Trivedi",
@@ -811,7 +825,7 @@ export const CATEGORY_TESTIMONIALS = {
     {
       id: "skewers-1",
       quote:
-        "Sturdy wooden skewers that hold starters and grilled platters cleanly during catering events.",
+        "Sturdy Bamboo skewers that hold starters and grilled platters cleanly during catering events.",
       authorName: "Rohan Desai",
       authorRole: "Event Caterer",
       avatar: "photo-1500648767791-00dcc994a43e",
@@ -1041,7 +1055,6 @@ export function createProductInquiryUrl(
     whatsappNumber,
   );
 }
-
 const productVariants = [
   // ---------------- Spoons ----------------
   {
@@ -1053,7 +1066,7 @@ const productVariants = [
       "A smooth-finished spoon for ice cream, desserts and tastings.",
     image: NineFiveSpoon,
     gallery: [NineFiveSpoon, NineFiveUseSpoon, NineFiveCompostSpoon],
-    imageAlt: "wooden dessert spoon",
+    imageAlt: "Wooden dessert spoon",
     material: "Birchwood",
     availableSizes: ["95mm"],
     sizeOptions: ["95mm"],
@@ -1070,7 +1083,7 @@ const productVariants = [
       "A compact wooden spoon ideal for gelato cups, yogurts and sampling.",
     image: OneZeroZeroSpoon,
     gallery: [OneZeroZeroSpoon, OneZeroZeroUseSpoon, OneZeroZeroCompostSpoon],
-    imageAlt: "wooden tasting spoon",
+    imageAlt: "Wooden tasting spoon",
     material: "Birchwood",
     availableSizes: ["100mm"],
     sizeOptions: ["100mm"],
@@ -1086,7 +1099,7 @@ const productVariants = [
     description: "A handy wooden spoon for desserts, sweets and takeaway cups.",
     image: OneOneZeroSpoon,
     gallery: [OneOneZeroSpoon, OneOneZeroUseSpoon, OneOneZeroCompostSpoon],
-    imageAlt: "wooden dessert spoon",
+    imageAlt: "Wooden dessert spoon",
     material: "Birchwood",
     availableSizes: ["110mm"],
     sizeOptions: ["110mm"],
@@ -1103,7 +1116,7 @@ const productVariants = [
       "A full-size wooden dining spoon for rice meals, curries and catering.",
     image: OneSixZeroSpoon,
     gallery: [OneSixZeroSpoon, OneSixZeroUseSpoon, OneSixZeroCompostSpoon],
-    imageAlt: "wooden dining spoon",
+    imageAlt: "Wooden dining spoon",
     material: "Birchwood",
     availableSizes: ["160mm", "140mm"],
     sizeOptions: ["160mm", "140mm"],
@@ -1139,7 +1152,7 @@ const productVariants = [
       "A combined spoon and fork design for noodles, rice and salads.",
     image: OneSixZeroSpork,
     gallery: [OneSixZeroSpork, OneSixZeroUseSpork, OneSixZeroCompostSpork],
-    imageAlt: "wooden spork",
+    imageAlt: "Wooden spork",
     material: "Birchwood",
     availableSizes: ["160mm"],
     sizeOptions: ["160mm"],
@@ -1155,7 +1168,7 @@ const productVariants = [
       "A compact scoop spoon ideal for ice cream cups, gelato and tastings.",
     image: SevenFiveScoop,
     gallery: [SevenFiveScoop, SevenFiveUseScoop, SevenFiveCompostScoop],
-    imageAlt: "wooden scoop spoon",
+    imageAlt: "Wooden scoop spoon",
     material: "Birchwood",
     availableSizes: ["75mm"],
     sizeOptions: ["75mm"],
@@ -1173,7 +1186,7 @@ const productVariants = [
       "A full-size wooden fork for pasta, noodles and main meal platters.",
     image: OneSixZeroForks,
     gallery: [OneSixZeroForks, OneSixZeroUseForks, CompostForks],
-    imageAlt: "wooden fork",
+    imageAlt: "Wooden fork",
     material: "Birchwood",
     availableSizes: ["160mm", "140mm"],
     sizeOptions: ["160mm", "140mm"],
@@ -1191,7 +1204,7 @@ const productVariants = [
     description: "A smooth-finished knife for meal boxes, cakes and catering.",
     image: OneSixFiveKnives,
     gallery: [OneSixFiveKnives, OneSixFiveUseKnives, OneSixFiveCompostKnives],
-    imageAlt: "wooden knife",
+    imageAlt: "Wooden knife",
     material: "Birchwood",
     availableSizes: ["165mm"],
     sizeOptions: ["165mm"],
@@ -1204,17 +1217,19 @@ const productVariants = [
   {
     id: "wooden-stirrer",
     parentCategorySlug: "cutlery",
+    subCategorySlug: "stirrers",
     category: "Stirrers",
     name: "Wooden Beverage Stirrer",
     description:
-      "A tall wooden stirrer for coffee mugs, takeaway cups and cafes.",
-    image: sterrerOneFourZeroSterrer,
+      "A smooth wooden stirrer for coffee mugs, tea cups, takeaway drinks and cafes.",
+    image: stirrerOneFourZeroStirrer,
     gallery: [
-      sterrerOneFourZeroSterrer,
-      sterrerUseSterrer,
-      sterrerCompostSterrer,
+      stirrerOneFourZeroStirrer,
+      stirrerOneOneZeroStirrer,
+      stirrerUseStirrer,
+      stirrerCompostStirrer,
     ],
-    imageAlt: "wooden beverage stirrer",
+    imageAlt: "Wooden beverage stirrer",
     material: "Birchwood",
     availableSizes: ["140mm", "110mm"],
     sizeOptions: ["140mm", "110mm"],
@@ -1224,16 +1239,16 @@ const productVariants = [
 
   // ---------------- Skewers ----------------
   {
-    id: "wooden-skewer",
+    id: "bamboo-skewer",
     parentCategorySlug: "cutlery",
     category: "Skewers",
-    name: "Wooden Skewer",
+    name: "Bamboo Skewer",
     description:
-      "A sturdy wooden skewer for kebabs, grilled starters and platters.",
+      "A sturdy bamboo skewer for kebabs, grilled starters and platters.",
     image: OneFiveZeroSkewer,
-    gallery: [OneFiveZeroSkewer, UseSkewer, CompostSkewer],
-    imageAlt: "wooden skewer",
-    material: "Birchwood",
+    gallery: [OneFiveZeroSkewer, OneTwoZeroSkewer, UseSkewer, CompostSkewer],
+    imageAlt: "Bamboo skewer",
+    material: "Bamboo",
     availableSizes: ["150mm", "120mm"],
     sizeOptions: ["150mm", "120mm"],
     packOptions: ["Bulk carton"],
@@ -1254,7 +1269,7 @@ const productVariants = [
       OneOneFourUseCandyStick,
       OneOneFourCompostCandyStick,
     ],
-    imageAlt: "wooden candy stick",
+    imageAlt: "Wooden candy stick",
     material: "Birchwood",
     availableSizes: ["114mm"],
     sizeOptions: ["114mm"],
@@ -1277,7 +1292,7 @@ const productVariants = [
       OneSixZeroUsePaddleStick,
       OneSixZeroCompostPaddleStick,
     ],
-    imageAlt: "wooden paddle stick",
+    imageAlt: "Wooden paddle stick",
     material: "Birchwood",
     availableSizes: ["95mm"],
     sizeOptions: ["95mm"],
@@ -1292,36 +1307,37 @@ const productVariants = [
     parentCategorySlug: "flags",
     subCategorySlug: "indian-flags",
     category: "Flags",
-    name: "Recycled rPET Indian National Flag",
+    name: "Recycled Yarn Indian National Flag",
     description:
-      "Durable Har Ghar Tiranga flag crafted from recovered PET bottles—available via Empty Bottle Exchange (₹150) or direct order (₹200).",
+      "Har Ghar Tiranga flag woven from recycled yarn made out of collected PET bottles. Available through Empty Bottle Exchange (₹150) or direct order (₹200).",
     image: FirstIndianFlag,
     gallery: [FirstIndianFlag, SecondIndianFlag, ThirdIndianFlag],
-    imageAlt: "Recycled rPET Indian National Flag from ASUP",
-    material: "Recycled rPET fabric & food-safe birchwood/recycled mount",
+    imageAlt:
+      "Indian National Flag woven from recycled PET bottle yarn by ASUP",
+    material: "Recycled PET bottle yarn fabric & wooden/recycled mount",
     availableSizes: ["60×40mm", "80×50mm", "100×60mm"],
     sizeOptions: ["60×40mm", "80×50mm", "100×60mm"],
     packOptions: ["Bottle Exchange", "Bulk & Retail Order"],
     durability:
-      "Crafted from recovered PET waste under ASUP's MSW 2016 Extended Individual Responsibility drive.",
+      "Woven from recycled yarn spun from recovered PET bottles under ASUP's MSW 2016 Extended Individual Responsibility drive.",
   },
   {
     id: "sdg-awareness-flag",
     parentCategorySlug: "flags",
     subCategorySlug: "sdg-flags",
     category: "Flags",
-    name: "Circular SDG & Custom Presentation Flag",
+    name: "Recycled Yarn SDG Flag",
     description:
-      "Sustainable rPET presentation and SDG awareness flag for corporate ESG drives, schools, events, and hospitality platters.",
+      "SDG awareness flag woven from recycled yarn spun from empty PET bottles. Suited for corporate ESG drives, schools, institutions, and events.",
     image: FirstSdgFlag,
     gallery: [FirstSdgFlag, SecondSdgFlag, ThirdSdgFlag],
-    imageAlt: "Circular SDG and custom presentation flag from ASUP",
-    material: "Recycled rPET fabric & eco-safe pole assembly",
+    imageAlt: "SDG awareness flag woven from recycled PET bottle yarn by ASUP",
+    material: "Recycled PET bottle yarn fabric & sturdy pole assembly",
     availableSizes: ["60×40mm", "80×50mm", "100×60mm"],
     sizeOptions: ["60×40mm", "80×50mm", "100×60mm"],
     packOptions: ["Bottle Exchange", "Bulk Custom Order"],
     durability:
-      "Traceable rPET recycling certification available for institutional, corporate, and event batches.",
+      "Woven from recovered PET waste yarn, with traceable recycling documentation available for bulk, institutional, and corporate batches.",
   },
 ];
 
@@ -1453,7 +1469,7 @@ export const faqs = [
   {
     question: "Can your wooden cutlery handle hot meals and hot beverages?",
     answer:
-      "Our birchwood forks, spoons, knives, and sterrers are built for everyday Indian food and beverage service. Request a sample kit to check finish and strength against your serving conditions.",
+      "Our birchwood forks, spoons, knives, and stirrers are built for everyday Indian food and beverage service. Request a sample kit to check finish and strength against your serving conditions.",
   },
   {
     question: "Can I order cartons of ice-cream or candy sticks?",
@@ -1520,7 +1536,7 @@ export const siteContent = {
       title:
         "ASUP | Eco-Friendly Cutlery, Food Sticks & Flags Supplier in Surat, India",
       description:
-        "Shop CPCB-compliant wooden forks, spoons, knives, sterrers, ice-cream sticks, candy sticks & custom flags in Surat, Gujarat. Bulk B2B & retail dispatch across India.",
+        "Shop CPCB-compliant wooden forks, spoons, knives, stirrers, ice-cream sticks, candy sticks & custom flags in Surat, Gujarat. Bulk B2B & retail dispatch across India.",
       heroKicker:
         "Sustainable Choices for a Better Everyday—Without Compromise.",
       heroDisplay: ["PLASTIC", "WASTE", "STOPS", "HERE"],
@@ -1530,13 +1546,13 @@ export const siteContent = {
       heroTitle:
         "Plastic-ban compliant cutlery and food sticks supplied from Surat across India",
       heroDescription:
-        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy wooden cutlery, sterrers, candy sticks, ice-cream sticks, and flags across India.",
+        "Single-use plastic pollutes, and weak substitutes fail under hot food. ASUP supplies sturdy wooden cutlery, stirrers, candy sticks, ice-cream sticks, and flags across India.",
     },
     about: {
       title:
         "About ASUP | Eco-Friendly Cutlery & Sticks Supplier in Surat, India",
       description:
-        "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, sterrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
+        "Learn about ASUP, a Surat-based supplier of wooden forks, spoons, knives, stirrers, food-grade sticks, and presentation flags for Indian food businesses and households.",
       heading: "Committed to Practical Alternatives to Single-Use Plastics",
       summary:
         "Based in Surat, Gujarat, ASUP manufactures and supplies sturdy, CPCB-compliant.",
@@ -1545,13 +1561,13 @@ export const siteContent = {
       title:
         "Contact ASUP | Bulk & Retail Cutlery & Sticks Supplier in Surat, Gujarat",
       description:
-        "Contact ASUP in Surat, Gujarat for bulk wooden cutlery, sterrers, food sticks, sample kits, and custom flags. Send your requirement directly to our team on WhatsApp.",
+        "Contact ASUP in Surat, Gujarat for bulk wooden cutlery, stirrers, food sticks, sample kits, and custom flags. Send your requirement directly to our team on WhatsApp.",
     },
     products: {
       title:
         "Eco-Friendly Cutlery, Food Sticks & Flags Catalogue | ASUP Surat, India",
       description:
-        "Browse ASUP wooden forks, spoons, knives, sterrers, candy sticks, ice-cream sticks, and flags. Explore product specifications and contact our Surat team directly on WhatsApp.",
+        "Browse ASUP wooden forks, spoons, knives, stirrers, candy sticks, ice-cream sticks, and flags. Explore product specifications and contact our Surat team directly on WhatsApp.",
     },
   },
 };

@@ -65,11 +65,11 @@ export default function About() {
             <figure className="about-gallery__item about-gallery__item--right gsap-hero-enter">
               <img
                 src={leftCelebrate}
-                alt="Cold drinks prepared with paper straws and beverage sterrers"
+                alt="Cold drinks prepared with paper straws and beverage stirrers"
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption>For straws, sterrers &amp; more</figcaption>
+              <figcaption>For straws, stirrers &amp; more</figcaption>
             </figure>
           </div>
         </div>

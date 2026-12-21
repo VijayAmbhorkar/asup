@@ -293,8 +293,7 @@ export default function Categories() {
       >
         <div className="container categories-hero__content gsap-hero-enter">
           <p className="eyebrow">
-            <span className="eyebrow__line" /> HAR GHAR TIRANGA | CIRCULAR
-            ECONOMY
+            <span className="eyebrow__line" /> {activeCollection.heroEyebrow}
           </p>
           <h1>{activeCollection.heroTitle}</h1>
           {/* <Breadcrumb

@@ -3,10 +3,7 @@ import { Autoplay, EffectFade, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "react-router-dom";
 import { useSiteData } from "../../context/SiteDataContext.jsx";
-import {
-  HERO_RIGHT_SLIDES,
-  resolveImageUrl,
-} from "../../data/asupData.js";
+import { HERO_RIGHT_SLIDES, resolveImageUrl } from "../../data/asupData.js";
 import bannedVideo from "../../assets/videos/banned.mp4";
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -109,7 +106,11 @@ export default function HeroSection() {
           effect="fade"
           fadeEffect={{ crossFade: true }}
           speed={750}
-          autoplay={{ delay: 4200, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          autoplay={{
+            delay: 4200,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
           loop
           pagination={{ clickable: true }}
         >
@@ -123,7 +124,7 @@ export default function HeroSection() {
                 role="group"
                 aria-label={`${index + 1} of ${HERO_RIGHT_SLIDES.length}: ${slide.imageAlt}`}
                 style={{
-                  backgroundImage: `linear-gradient(90deg, rgb(246 248 250 / 65%) 0%, rgb(246 248 250 / 60%) 45%, rgb(246 248 250 / 0%) 100%),  url("${resolveImageUrl(slide.image, 1200)}")`,
+                  backgroundImage: `linear-gradient(90deg, rgb(246 248 250 / 65%) 0%, rgb(246 248 250 / 60%) 45%, rgb(246 248 250 / 0%) 100%), url("${resolveImageUrl(slide.image, 1200)}")`,
                 }}
               >
                 <div className="hero-right__content">
@@ -132,13 +133,13 @@ export default function HeroSection() {
                   </p>
                   <Heading>{slide.title}</Heading>
                   <p className="hero-right__summary">{slide.description}</p>
-                  <Link className="hero-text-link" to="/categories/cutlery">
-                    Meet ASUP <ArrowRight size={17} />
+                  <Link
+                    className={`hero-text-link${slide.ctaTo === "/categories/flags" ? " hero-text-link--flag" : ""}`}
+                    to={slide.ctaTo}
+                  >
+                    {slide.ctaLabel} <ArrowRight size={17} />
                   </Link>
                 </div>
-                <span className="hero-right__index">
-                  SURAT, GUJARAT · INDIA
-                </span>
               </SwiperSlide>
             );
           })}
