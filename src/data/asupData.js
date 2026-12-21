@@ -996,16 +996,17 @@ export function createProductInquiryUrl(
 }
 
 const productVariants = [
-  // ---------------- Spoons (Every Imported Size Separated) ----------------
+  // ---------------- Spoons ----------------
   {
-    id: "birchwood-spoon-95mm",
+    id: "birchwood-spoon-95",
+    parentCategorySlug: "cutlery",
     category: "Spoons",
-    name: "Birchwood Spoon (95mm)",
+    name: "Birchwood Spoon",
     description:
-      "A smooth-finished 95mm spoon for ice cream, desserts and tastings.",
+      "A smooth-finished spoon for ice cream, desserts and tastings.",
     image: NineFiveSpoon,
     gallery: [NineFiveSpoon, NineFiveUseSpoon, NineFiveCompostSpoon],
-    imageAlt: "95mm wooden dessert spoon",
+    imageAlt: "wooden dessert spoon",
     material: "Birchwood",
     availableSizes: ["95mm"],
     sizeOptions: ["95mm"],
@@ -1014,14 +1015,15 @@ const productVariants = [
       "Smooth, splinter-free finish. Suitable for single-serving desserts and cold foods.",
   },
   {
-    id: "birchwood-spoon-100mm",
+    id: "birchwood-spoon-100",
+    parentCategorySlug: "cutlery",
     category: "Spoons",
-    name: "Birchwood Spoon (100mm)",
+    name: "Birchwood Spoon",
     description:
-      "A compact 100mm wooden spoon ideal for gelato cups, yogurts and sampling.",
+      "A compact wooden spoon ideal for gelato cups, yogurts and sampling.",
     image: OneZeroZeroSpoon,
     gallery: [OneZeroZeroSpoon, OneZeroZeroUseSpoon, OneZeroZeroCompostSpoon],
-    imageAlt: "100mm wooden tasting spoon",
+    imageAlt: "wooden tasting spoon",
     material: "Birchwood",
     availableSizes: ["100mm"],
     sizeOptions: ["100mm"],
@@ -1030,14 +1032,14 @@ const productVariants = [
       "Smooth, splinter-free finish. Suitable for single-serving desserts and cold foods.",
   },
   {
-    id: "birchwood-spoon-110mm",
+    id: "birchwood-spoon-110",
+    parentCategorySlug: "cutlery",
     category: "Spoons",
-    name: "Birchwood Spoon (110mm)",
-    description:
-      "A handy 110mm wooden spoon for desserts, sweets and takeaway cups.",
+    name: "Birchwood Spoon",
+    description: "A handy wooden spoon for desserts, sweets and takeaway cups.",
     image: OneOneZeroSpoon,
     gallery: [OneOneZeroSpoon, OneOneZeroUseSpoon, OneOneZeroCompostSpoon],
-    imageAlt: "110mm wooden dessert spoon",
+    imageAlt: "wooden dessert spoon",
     material: "Birchwood",
     availableSizes: ["110mm"],
     sizeOptions: ["110mm"],
@@ -1046,50 +1048,35 @@ const productVariants = [
       "Smooth, splinter-free finish. Suitable for desserts and cafe counters.",
   },
   {
-    id: "birchwood-spoon-140mm",
+    id: "birchwood-spoon-160",
+    parentCategorySlug: "cutlery",
     category: "Spoons",
-    name: "Birchwood Spoon (140mm)",
+    name: "Birchwood Spoon",
     description:
-      "A medium 140mm wooden spoon for rice bowls, snacks and takeaway meals.",
-    image: OneFourZeroSpoon,
-    gallery: [OneFourZeroSpoon, OneFourZeroUseSpoon, OneFourZeroCompostSpoon],
-    imageAlt: "140mm wooden meal spoon",
-    material: "Birchwood",
-    availableSizes: ["140mm"],
-    sizeOptions: ["140mm"],
-    packOptions: ["Wrapped pack", "Bulk carton"],
-    durability:
-      "Smooth, splinter-free finish. Try with your meal and serving duration before bulk use.",
-  },
-  {
-    id: "birchwood-spoon-160mm",
-    category: "Spoons",
-    name: "Birchwood Spoon (160mm)",
-    description:
-      "A full-size 160mm wooden dining spoon for rice meals, curries and catering.",
+      "A full-size wooden dining spoon for rice meals, curries and catering.",
     image: OneSixZeroSpoon,
     gallery: [OneSixZeroSpoon, OneSixZeroUseSpoon, OneSixZeroCompostSpoon],
-    imageAlt: "160mm wooden dining spoon",
+    imageAlt: "wooden dining spoon",
     material: "Birchwood",
-    availableSizes: ["160mm"],
-    sizeOptions: ["160mm"],
+    availableSizes: ["160mm", "140mm"],
+    sizeOptions: ["160mm", "140mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Built for hot meals, takeaway boxes and events.",
   },
   {
-    id: "birchwood-roman-spoon-160mm",
+    id: "birchwood-roman-spoon",
+    parentCategorySlug: "cutlery",
     category: "Spoons",
-    name: "Birchwood Roman Spoon (160mm)",
-    description:
-      "A sturdy, deep-bowl 160mm Roman-style wooden spoon for meals.",
+    name: "Birchwood Roman Spoon",
+    description: "A sturdy, deep-bowl Roman-style wooden spoon for meals.",
     image: RomanOneSixZeroSpoon,
     gallery: [
       RomanOneSixZeroSpoon,
       RomanOneSixZeroUseSpoon,
       RomanOneSixZeroCompostSpoon,
     ],
-    imageAlt: "160mm Roman wooden spoon",
+    imageAlt: "Roman wooden spoon",
     material: "Birchwood",
     availableSizes: ["160mm"],
     sizeOptions: ["160mm"],
@@ -1097,14 +1084,15 @@ const productVariants = [
     durability: "Smooth-finished for meal service and takeaway.",
   },
   {
-    id: "birchwood-spork-160mm",
+    id: "birchwood-spork",
+    parentCategorySlug: "cutlery",
     category: "Spoons",
-    name: "Birchwood Spork (160mm)",
+    name: "Birchwood Spork",
     description:
-      "A combined 160mm spoon and fork design for noodles, rice and salads.",
+      "A combined spoon and fork design for noodles, rice and salads.",
     image: OneSixZeroSpork,
     gallery: [OneSixZeroSpork, OneSixZeroUseSpork, OneSixZeroCompostSpork],
-    imageAlt: "160mm wooden spork",
+    imageAlt: "wooden spork",
     material: "Birchwood",
     availableSizes: ["160mm"],
     sizeOptions: ["160mm"],
@@ -1112,14 +1100,15 @@ const productVariants = [
     durability: "Smooth-finished for versatile meal service.",
   },
   {
-    id: "birchwood-ice-cream-scoop-75mm",
+    id: "birchwood-ice-cream-scoop",
+    parentCategorySlug: "cutlery",
     category: "Spoons",
-    name: "Birchwood Ice-Cream Scoop Spoon (75mm)",
+    name: "Birchwood Ice-Cream Scoop Spoon",
     description:
-      "A compact 75mm scoop spoon ideal for ice cream cups, gelato and tastings.",
+      "A compact scoop spoon ideal for ice cream cups, gelato and tastings.",
     image: SevenFiveScoop,
     gallery: [SevenFiveScoop, SevenFiveUseScoop, SevenFiveCompostScoop],
-    imageAlt: "75mm wooden scoop spoon",
+    imageAlt: "wooden scoop spoon",
     material: "Birchwood",
     availableSizes: ["75mm"],
     sizeOptions: ["75mm"],
@@ -1127,35 +1116,20 @@ const productVariants = [
     durability: "Smooth-finished for single-serving desserts and sampling.",
   },
 
-  // ---------------- Forks (140mm & 160mm Separated) ----------------
+  // ---------------- Forks ----------------
   {
-    id: "birchwood-fork-140mm",
+    id: "birchwood-fork",
+    parentCategorySlug: "cutlery",
     category: "Forks",
-    name: "Birchwood Fork (140mm)",
+    name: "Birchwood Fork",
     description:
-      "A handy 140mm wooden fork for starters, snacks, cakes and platters.",
-    image: OneFourZeroForks,
-    gallery: [OneFourZeroForks, OneFourZeroUseForks, CompostForks],
-    imageAlt: "140mm wooden fork",
-    material: "Birchwood",
-    availableSizes: ["140mm"],
-    sizeOptions: ["140mm"],
-    packOptions: ["Wrapped pack", "Bulk carton"],
-    durability:
-      "Smooth, splinter-free finish. Check fork strength with the foods you serve.",
-  },
-  {
-    id: "birchwood-fork-160mm",
-    category: "Forks",
-    name: "Birchwood Fork (160mm)",
-    description:
-      "A full-size 160mm wooden fork for pasta, noodles and main meal platters.",
+      "A full-size wooden fork for pasta, noodles and main meal platters.",
     image: OneSixZeroForks,
     gallery: [OneSixZeroForks, OneSixZeroUseForks, CompostForks],
-    imageAlt: "160mm wooden fork",
+    imageAlt: "wooden fork",
     material: "Birchwood",
-    availableSizes: ["160mm"],
-    sizeOptions: ["160mm"],
+    availableSizes: ["160mm", "140mm"],
+    sizeOptions: ["160mm", "140mm"],
     packOptions: ["Wrapped pack", "Bulk carton"],
     durability:
       "Smooth, splinter-free finish. Built for dine-in and takeaway meal service.",
@@ -1163,14 +1137,14 @@ const productVariants = [
 
   // ---------------- Knives ----------------
   {
-    id: "birchwood-knife-165mm",
+    id: "birchwood-knife",
+    parentCategorySlug: "cutlery",
     category: "Knives",
-    name: "Birchwood Knife (165mm)",
-    description:
-      "A smooth-finished 165mm knife for meal boxes, cakes and catering.",
+    name: "Birchwood Knife",
+    description: "A smooth-finished knife for meal boxes, cakes and catering.",
     image: OneSixFiveKnives,
     gallery: [OneSixFiveKnives, OneSixFiveUseKnives, OneSixFiveCompostKnives],
-    imageAlt: "165mm wooden knife",
+    imageAlt: "wooden knife",
     material: "Birchwood",
     availableSizes: ["165mm"],
     sizeOptions: ["165mm"],
@@ -1179,92 +1153,61 @@ const productVariants = [
       "For soft food service. Check the sample with your menu before placing a large order.",
   },
 
-  // ---------------- Sterrers (110mm & 140mm Separated) ----------------
+  // ---------------- Stirrers ----------------
   {
-    id: "wooden-sterrer-110mm",
-    category: "Sterrers",
-    name: "Wooden Beverage Sterrer (110mm)",
+    id: "wooden-stirrer",
+    parentCategorySlug: "cutlery",
+    category: "Stirrers",
+    name: "Wooden Beverage Stirrer",
     description:
-      "A compact 110mm wooden sterrer for espresso, tea cups and cafe counters.",
-    image: sterrerOneOneZeroSterrer,
-    gallery: [
-      sterrerOneOneZeroSterrer,
-      sterrerUseSterrer,
-      sterrerCompostSterrer,
-    ],
-    imageAlt: "110mm wooden beverage sterrer",
-    material: "Birchwood",
-    availableSizes: ["110mm"],
-    sizeOptions: ["110mm"],
-    packOptions: ["Bulk carton"],
-    durability: "Smooth-finished for hot and cold beverages.",
-  },
-  {
-    id: "wooden-sterrer-140mm",
-    category: "Sterrers",
-    name: "Wooden Beverage Sterrer (140mm)",
-    description:
-      "A tall 140mm wooden sterrer for coffee mugs, takeaway cups and cafes.",
+      "A tall wooden stirrer for coffee mugs, takeaway cups and cafes.",
     image: sterrerOneFourZeroSterrer,
     gallery: [
       sterrerOneFourZeroSterrer,
       sterrerUseSterrer,
       sterrerCompostSterrer,
     ],
-    imageAlt: "140mm wooden beverage sterrer",
+    imageAlt: "wooden beverage stirrer",
     material: "Birchwood",
-    availableSizes: ["140mm"],
-    sizeOptions: ["140mm"],
+    availableSizes: ["140mm", "110mm"],
+    sizeOptions: ["140mm", "110mm"],
     packOptions: ["Bulk carton"],
     durability: "Smooth-finished for hot and cold beverages.",
   },
 
-  // ---------------- Skewers (120mm & 150mm Separated) ----------------
+  // ---------------- Skewers ----------------
   {
-    id: "wooden-skewer-120mm",
+    id: "wooden-skewer",
+    parentCategorySlug: "cutlery",
     category: "Skewers",
-    name: "Wooden Skewer (120mm)",
+    name: "Wooden Skewer",
     description:
-      "A sturdy 120mm wooden skewer for starters, snacks and cocktail platters.",
-    image: OneTwoZeroSkewer,
-    gallery: [OneTwoZeroSkewer, UseSkewer, CompostSkewer],
-    imageAlt: "120mm wooden skewer",
-    material: "Birchwood",
-    availableSizes: ["120mm"],
-    sizeOptions: ["120mm"],
-    packOptions: ["Bulk carton"],
-    durability: "Smooth-finished for food presentation and catering service.",
-  },
-  {
-    id: "wooden-skewer-150mm",
-    category: "Skewers",
-    name: "Wooden Skewer (150mm)",
-    description:
-      "A sturdy 150mm wooden skewer for kebabs, grilled starters and platters.",
+      "A sturdy wooden skewer for kebabs, grilled starters and platters.",
     image: OneFiveZeroSkewer,
     gallery: [OneFiveZeroSkewer, UseSkewer, CompostSkewer],
-    imageAlt: "150mm wooden skewer",
+    imageAlt: "wooden skewer",
     material: "Birchwood",
-    availableSizes: ["150mm"],
-    sizeOptions: ["150mm"],
+    availableSizes: ["150mm", "120mm"],
+    sizeOptions: ["150mm", "120mm"],
     packOptions: ["Bulk carton"],
     durability: "Smooth-finished for food presentation and catering service.",
   },
 
   // ---------------- Candy Sticks ----------------
   {
-    id: "birchwood-candy-stick-114mm",
+    id: "birchwood-candy-stick",
+    parentCategorySlug: "cutlery",
     category: "Candy Sticks",
-    name: "Birchwood Candy Stick (114mm)",
+    name: "Birchwood Candy Stick",
     description:
-      "A precision-finished 114mm stick for lollipops, candy makers and sweet shops.",
+      "A precision-finished stick for lollipops, candy makers and sweet shops.",
     image: OneOneFourCandyStick,
     gallery: [
       OneOneFourCandyStick,
       OneOneFourUseCandyStick,
       OneOneFourCompostCandyStick,
     ],
-    imageAlt: "114mm wooden candy stick",
+    imageAlt: "wooden candy stick",
     material: "Birchwood",
     availableSizes: ["114mm"],
     sizeOptions: ["114mm"],
@@ -1273,20 +1216,21 @@ const productVariants = [
       "Food-grade smooth finish. Match stick dimensions to your mould.",
   },
 
-  // ---------------- Ice-Cream Sticks / Paddle Sticks ----------------
+  // ---------------- Ice-Cream Sticks ----------------
   {
-    id: "birchwood-paddle-stick-95mm",
+    id: "birchwood-paddle-stick",
+    parentCategorySlug: "cutlery",
     category: "Ice-Cream Sticks",
-    name: "Birchwood Paddle Stick (95mm)",
+    name: "Birchwood Paddle Stick",
     description:
-      "A smooth, food-grade 95mm paddle stick for kulfi, ice cream and frozen desserts.",
+      "A smooth, food-grade paddle stick for kulfi, ice cream and frozen desserts.",
     image: OneSixZeroPaddleStick,
     gallery: [
       OneSixZeroPaddleStick,
       OneSixZeroUsePaddleStick,
       OneSixZeroCompostPaddleStick,
     ],
-    imageAlt: "95mm wooden paddle stick",
+    imageAlt: "wooden paddle stick",
     material: "Birchwood",
     availableSizes: ["95mm"],
     sizeOptions: ["95mm"],
@@ -1295,12 +1239,12 @@ const productVariants = [
       "Smooth-finished for frozen dessert production. Confirm dimensions with your mould.",
   },
 
-  // ---------------- Flags (Circular PET Bottle Exchange & Direct Order) ----------------
+  // ---------------- Flags ----------------
   {
     id: "indian-national-flag",
-    category: "Flags",
     parentCategorySlug: "flags",
     subCategorySlug: "indian-flags",
+    category: "Flags",
     name: "Recycled rPET Indian National Flag",
     description:
       "Durable Har Ghar Tiranga flag crafted from recovered PET bottles—available via Empty Bottle Exchange (₹150) or direct order (₹200).",
@@ -1316,9 +1260,9 @@ const productVariants = [
   },
   {
     id: "sdg-awareness-flag",
-    category: "Flags",
     parentCategorySlug: "flags",
     subCategorySlug: "sdg-flags",
+    category: "Flags",
     name: "Circular SDG & Custom Presentation Flag",
     description:
       "Sustainable rPET presentation and SDG awareness flag for corporate ESG drives, schools, events, and hospitality platters.",

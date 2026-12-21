@@ -1,14 +1,17 @@
+/* html {
+  scrollbar-gutter: stable;
+} */
+
 .product-modal,
 .product-modal-backdrop {
   position: fixed;
   z-index: 1600;
   inset: 0;
-  width: 100%;
+  box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
   display: grid;
   place-items: center;
-  /* padding: 20px; */
   background: rgba(13, 34, 56, 0.76);
   backdrop-filter: blur(6px);
   animation: productModalBackdropIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;

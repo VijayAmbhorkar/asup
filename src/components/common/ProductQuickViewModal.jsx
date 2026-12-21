@@ -47,66 +47,43 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
     address: "",
   });
 
-  // Lock page scroll without horizontal layout jump when modal opens
+  // Lock page scroll without white gutter strip or layout shift
   useEffect(() => {
     if (!isOpen) return undefined;
 
     const previousFocus = document.activeElement;
-    const prevClientWidth = document.documentElement.clientWidth;
-    const fixedHeader = document.querySelector(".asup-header");
-    const prevHeaderWidth = fixedHeader
-      ? fixedHeader.getBoundingClientRect().width
-      : 0;
-
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
     const prevBodyPaddingRight = document.body.style.paddingRight;
-    const prevHeaderPaddingRight = fixedHeader
-      ? fixedHeader.style.paddingRight
-      : "";
+
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
 
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
-    document.body.classList.add("body--modal-open");
-
-    // Only compensate if locking overflow actually collapsed a scrollbar gutter
-    const bodyWidthShift =
-      document.documentElement.clientWidth - prevClientWidth;
-    if (bodyWidthShift > 0) {
-      const computedBodyPaddingRight =
-        Number.parseFloat(window.getComputedStyle(document.body).paddingRight) ||
-        0;
-      document.body.style.paddingRight = `${computedBodyPaddingRight + bodyWidthShift}px`;
-    }
-
-    if (fixedHeader) {
-      const headerWidthShift =
-        fixedHeader.getBoundingClientRect().width - prevHeaderWidth;
-      if (headerWidthShift > 0) {
-        const computedHeaderPaddingRight =
-          Number.parseFloat(window.getComputedStyle(fixedHeader).paddingRight) ||
-          0;
-        fixedHeader.style.paddingRight = `${computedHeaderPaddingRight + headerWidthShift}px`;
-      }
-    }
 
     window.lenis?.stop?.();
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") onCloseRef.current?.();
+      if (event.key === "Escape") {
+        onCloseRef.current?.();
+      }
     };
+
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.classList.remove("body--modal-open");
+
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
       document.body.style.paddingRight = prevBodyPaddingRight;
-      if (fixedHeader) {
-        fixedHeader.style.paddingRight = prevHeaderPaddingRight;
-      }
+
       window.lenis?.start?.();
       previousFocus?.focus?.();
     };
@@ -398,7 +375,7 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
                 className="product-modal__text-link"
                 onClick={() => openWhatsApp(buildDirectInquiry())}
               >
-                Chat directly on WhatsApp
+                Skip details &amp; Chat directly on WhatsApp
               </button>
             </div>
           ) : isBottleExchange ? (

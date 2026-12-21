@@ -10,7 +10,7 @@
 html {
   scroll-padding-top: 100px;
   overflow-y: scroll;
-  scrollbar-gutter: stable;
+  /* scrollbar-gutter: stable; */
 }
 
 body {
