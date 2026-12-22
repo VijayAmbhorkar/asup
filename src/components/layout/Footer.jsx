@@ -213,18 +213,9 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>
-          © 2026 ASUP. All Rights Reserved. Manufactured &amp; Distributed from
-          Surat, Gujarat, India.
+          © 2026 ASUP by Zero Waste Management Pvt Ltd. All rights reserved.
+          Made & supplied from Surat, Gujarat, India.
         </p>
-        <a
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
-          Back to top ↑
-        </a>
       </div>
     </footer>
   );

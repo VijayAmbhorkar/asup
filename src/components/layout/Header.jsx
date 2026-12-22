@@ -196,14 +196,14 @@ export default function Header() {
           ))}
 
           {/* Download Brochure — real PDF download */}
-          <a
+          {/* <a
             className="button button--outline mobile-drawer__brochure"
             href={BROCHURE_PDF_URL}
             download={BROCHURE_DOWNLOAD_NAME}
             onClick={closeMenu}
           >
             <ArrowDownToLine size={16} aria-hidden="true" /> Download Brochure
-          </a>
+          </a> */}
 
           {/* Bulk Enquiry — direct WhatsApp */}
           <a

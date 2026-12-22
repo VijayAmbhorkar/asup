@@ -394,7 +394,7 @@ export const PLASTIC_IMPACT_ITEMS = [
     productName: "ASUP Wooden Cutlery, Food Sticks",
     productSlug: "cutlery",
     targetPath: "/categories/cutlery",
-    alternativeImage: "photo-1547592180-85f173990554",
+    alternativeImage: cutleryPlasticAternative,
     alternativeImageAlt:
       "Smooth wooden forks, spoons, knives and stirrers for dining",
     effects: [
@@ -416,7 +416,7 @@ export const PLASTIC_IMPACT_ITEMS = [
     productSlug: "flags",
     targetPath: "/categories/flags",
     targetSubFilter: "flags",
-    alternativeImage: "photo-1568901346375-23c9450c58cd",
+    alternativeImage: PlasticFlagBanner,
     alternativeImageAlt:
       "Burgers and platters styled with presentation flags and picks",
     effects: [
