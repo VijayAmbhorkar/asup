@@ -19,6 +19,7 @@ export default function HeroSection() {
         <video
           className="hero-left__video"
           src={bannedVideo}
+          preload="auto"
           autoPlay
           muted
           loop
@@ -125,7 +126,7 @@ export default function HeroSection() {
                 aria-label={`${index + 1} of ${HERO_RIGHT_SLIDES.length}: ${slide.imageAlt}`}
                 style={{
                   backgroundImage: `linear-gradient(90deg, rgb(246 248 250 / 65%) 0%, rgb(246 248 250 / 60%) 45%, rgb(246 248 250 / 0%) 100%), url("${resolveImageUrl(slide.image, 1200)}")`,
-                  display: `flex`
+                  display: `flex`,
                 }}
               >
                 <div className="hero-right__content">

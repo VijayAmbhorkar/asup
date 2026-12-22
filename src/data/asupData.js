@@ -4,7 +4,7 @@ import bannedVideo from "../assets/videos/banned.mp4";
 import CenterImg from "../assets/images/about-us/center-group.webp";
 import leftCelebrate from "../assets/images/about-us/left-group.webp";
 import DustBinAwareness from "../assets/images/about-us/dustbin-awareness.webp";
-export { CenterImg, leftCelebrate, DustBinAwareness };
+export { CenterImg, leftCelebrate, DustBinAwareness, bannedVideo };
 // -------------------------------- Local Product Images --------------------------------
 // -------------------------------- Cutlery Categories Product Images --------------------------------
 
