@@ -98,7 +98,7 @@ import cutleryPlasticAternative from "../assets/images/products/cutlery/cutlery-
 import PlasticFlagBanner from "../assets/images/products/flags/plastic-bottle-flags.webp";
 
 export const SITE_URL = "https://asup.in";
-export const ADMIN_WHATSAPP = "916355540109";
+export const ADMIN_WHATSAPP = "919512528028";
 
 // Admin: Replace or upload your PDF brochure at public/brochure/ASUP-Brochure.pdf
 export const BROCHURE_PDF_URL = "/brochure/ASUP-Brochure.pdf";
