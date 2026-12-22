@@ -201,7 +201,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 20px;
+  padding: 20px;
   background-position: center;
   background-size: cover;
 }
@@ -1677,7 +1677,7 @@
   }
 
   .hero-right {
-    min-height: 450px;
+    min-height: 500px;
   }
   /* 
   .hero-right__slide {

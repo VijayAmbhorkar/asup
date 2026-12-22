@@ -3,13 +3,15 @@ import { Leaf, ShieldCheck } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb.jsx";
 import AboutVideoTestimonials from "../components/about/AboutVideoTestimonials.jsx";
 import { useSiteData } from "../context/SiteDataContext.jsx";
-import { ABOUT_VIDEO_TESTIMONIALS } from "../data/asupData.js";
+import {
+  ABOUT_VIDEO_TESTIMONIALS,
+  CenterImg,
+  leftCelebrate,
+  DustBinAwareness,
+} from "../data/asupData.js";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import "../styles/about.css";
-import CenterImg from "../assets/images/about-us/center-group.webp";
-import leftCelebrate from "../assets/images/about-us/left-group.webp";
-import DustBinAwareness from "../assets/images/about-us/dustbin-awareness.webp";
 import StartedGroup from "../assets/images/about-us/started-group.webp";
 
 export default function About() {
@@ -93,15 +95,14 @@ export default function About() {
                   alternatives that actually work. <br />
                 </p>
                 <p>
-                  ASUP, an initiative by the Zero Group
-                  of Companies —stepped forward from Surat to turn policy into
-                  practical everyday action. We go beyond manufacturing
-                  eco-friendly tableware and wooden food-service essentials.
-                  Through powerful Information, Education, and Communication
-                  (IEC) efforts, we connect everyday choices to national
-                  milestones like the Single-Use Plastic Ban, Extended Producer
-                  Responsibility (EPR), and the citizen spirit of Har Ghar
-                  Tiranga.
+                  ASUP, an initiative by the Zero Group of Companies —stepped
+                  forward from Surat to turn policy into practical everyday
+                  action. We go beyond manufacturing eco-friendly tableware and
+                  wooden food-service essentials. Through powerful Information,
+                  Education, and Communication (IEC) efforts, we connect
+                  everyday choices to national milestones like the Single-Use
+                  Plastic Ban, Extended Producer Responsibility (EPR), and the
+                  citizen spirit of Har Ghar Tiranga.
                 </p>
               </article>
               <article className="about-story-block about-story-block--mission">

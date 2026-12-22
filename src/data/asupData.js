@@ -1,7 +1,10 @@
 // import iceCreamStickImg from "../assets/images/hero-slider/ice-cream-stick.webp";
 import bannedVideo from "../assets/videos/banned.mp4";
 // import flagsCelebrationVideo from "../assets/videos/flags-celebration.mp4";
-
+import CenterImg from "../assets/images/about-us/center-group.webp";
+import leftCelebrate from "../assets/images/about-us/left-group.webp";
+import DustBinAwareness from "../assets/images/about-us/dustbin-awareness.webp";
+export { CenterImg, leftCelebrate, DustBinAwareness };
 // -------------------------------- Local Product Images --------------------------------
 // -------------------------------- Cutlery Categories Product Images --------------------------------
 
@@ -1345,8 +1348,8 @@ const productVariants = [
     imageAlt:
       "Indian National Flag woven from recycled PET bottle yarn by ASUP",
     material: "Recycled PET bottle yarn fabric & wooden/recycled mount",
-    availableSizes: ["60×40mm", "80×50mm", "100×60mm"],
-    sizeOptions: ["60×40mm", "80×50mm", "100×60mm"],
+    availableSizes: ["6×8inch"],
+    sizeOptions: ["6×8inch"],
     packOptions: ["Bottle Exchange", "Bulk & Retail Order"],
     durability:
       "Woven from recycled yarn spun from recovered PET bottles under ASUP's MSW 2016 Extended Individual Responsibility drive.",
@@ -1363,8 +1366,8 @@ const productVariants = [
     gallery: [FirstSdgFlag, SecondSdgFlag, ThirdSdgFlag],
     imageAlt: "SDG awareness flag woven from recycled PET bottle yarn by ASUP",
     material: "Recycled PET bottle yarn fabric & sturdy pole assembly",
-    availableSizes: ["60×40mm", "80×50mm", "100×60mm"],
-    sizeOptions: ["60×40mm", "80×50mm", "100×60mm"],
+    availableSizes: ["6×8inch"],
+    sizeOptions: ["6×8inch"],
     packOptions: ["Bottle Exchange", "Bulk Custom Order"],
     durability:
       "Woven from recovered PET waste yarn, with traceable recycling documentation available for bulk, institutional, and corporate batches.",

@@ -187,9 +187,10 @@ export default function Footer() {
           ))}
         </div>
         <div className="footer-column footer-contact">
-          <h3>Surat Factory</h3>
+          <h3>Our Location</h3>
           <p>
-            <MapPin size={16} /> Surat, Gujarat, India
+            <MapPin size={16} /> Zero House , Z-476, Laxminarayan industries
+            park,BRC Compound,Udhna, Surat,Gujarat 394210
           </p>
           <p className="footer-contact__detail">
             Manufacturing and supply enquiries for wholesale and retail orders
