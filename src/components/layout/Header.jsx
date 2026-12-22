@@ -9,7 +9,7 @@ import {
   CATEGORY_COLLECTIONS,
   createWhatsAppUrl,
 } from '../../data/asupData.js';
-import Logo from '../../assets/brand/asup-logo.png';
+import Logo from '../../assets/brand/asup-logo.webp';
 
 const BULK_ENQUIRY_URL = createWhatsAppUrl(
   'Hello ASUP Surat, I am interested in a Bulk Enquiry for eco-friendly single-use plastic alternatives. Please share your wholesale catalogue and details.',
@@ -44,7 +44,15 @@ export default function Header() {
     <header className="asup-header site-header">
       <div className="asup-header__pill nav-shell">
         <Link className="brand" to="/" aria-label="ASUP home" onClick={closeMenu}>
-          <img src={Logo} alt="ASUP - Alternative To Single Use Plastic" className="brand-icon" />
+          <img
+            src={Logo}
+            alt="ASUP - Alternative To Single Use Plastic"
+            className="brand-icon"
+            width="100"
+            height="31"
+            loading="eager"
+            decoding="async"
+          />
         </Link>
 
         {/* ── Desktop nav ── */}

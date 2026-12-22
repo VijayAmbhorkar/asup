@@ -3,14 +3,14 @@ import { Leaf, ShieldCheck } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb.jsx";
 import AboutVideoTestimonials from "../components/about/AboutVideoTestimonials.jsx";
 import { useSiteData } from "../context/SiteDataContext.jsx";
-import { ABOUT_VIDEO_TESTIMONIALS, resolveImageUrl } from "../data/asupData.js";
+import { ABOUT_VIDEO_TESTIMONIALS } from "../data/asupData.js";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import "../styles/about.css";
-import CenterImg from "../assets/images/about-us/center-group.jpg";
-import leftCelebrate from "../assets/images/about-us/left-group.png";
-import RightAward from "../assets/images/about-us/right-award.png";
-import StartedGroup from "../assets/images/about-us/started-group.jpg";
+import CenterImg from "../assets/images/about-us/center-group.webp";
+import leftCelebrate from "../assets/images/about-us/left-group.webp";
+import DustBinAwareness from "../assets/images/about-us/dustbin-awareness.webp";
+import StartedGroup from "../assets/images/about-us/started-group.webp";
 
 export default function About() {
   const pageRef = useRef(null);
@@ -46,8 +46,10 @@ export default function About() {
           >
             <figure className="about-gallery__item about-gallery__item--left gsap-hero-enter">
               <img
-                src={RightAward}
+                src={DustBinAwareness}
                 alt="Hot meal served with smooth wooden cutlery"
+                loading="eager"
+                decoding="async"
                 fetchPriority="high"
               />
               <figcaption>Made for hot meals</figcaption>
@@ -56,6 +58,8 @@ export default function About() {
               <img
                 src={CenterImg}
                 alt="Eco-friendly cutlery and sticks arranged for everyday food service"
+                loading="eager"
+                decoding="async"
                 fetchPriority="high"
               />
               <figcaption>

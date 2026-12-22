@@ -1,77 +1,78 @@
-import iceCreamStickImg from "../assets/images/hero-slider/ice-cream-stick.webp";
+// import iceCreamStickImg from "../assets/images/hero-slider/ice-cream-stick.webp";
 import bannedVideo from "../assets/videos/banned.mp4";
+// import flagsCelebrationVideo from "../assets/videos/flags-celebration.mp4";
 
 // -------------------------------- Local Product Images --------------------------------
 // -------------------------------- Cutlery Categories Product Images --------------------------------
 
 // Spoons
-import NineFiveSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive.jpg";
+import NineFiveSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive.webp";
 import NineFiveUseSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive-use.webp";
-import NineFiveCompostSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive-compost.jpg";
+import NineFiveCompostSpoon from "../assets/images/products/cutlery/spoons/NineFive/NineFive-compost.webp";
 
-import OneFourZeroSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero.jpg";
-import OneFourZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero-use.jpg";
-import OneFourZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero-compost.jpg";
+import OneFourZeroSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero.webp";
+import OneFourZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero-use.webp";
+import OneFourZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneFourZero/OneFourZero-compost.webp";
 
-import OneOneZeroSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero.jpg";
-import OneOneZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero-use.jpg";
-import OneOneZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero-compost.jpg";
+import OneOneZeroSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero.webp";
+import OneOneZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero-use.webp";
+import OneOneZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneOneZero/OneOneZero-compost.webp";
 
-import OneSixZeroSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero.jpg";
-import OneSixZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero-use.jpg";
-import OneSixZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero-compost.jpg";
+import OneSixZeroSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero.webp";
+import OneSixZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero-use.webp";
+import OneSixZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneSixZero/OneSixZero-compost.webp";
 
 import OneZeroZeroSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero.webp";
-import OneZeroZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero-use.jpg";
-import OneZeroZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero-compost.jpg";
+import OneZeroZeroUseSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero-use.webp";
+import OneZeroZeroCompostSpoon from "../assets/images/products/cutlery/spoons/OneZeroZero/OneZeroZero-compost.webp";
 
-import RomanOneSixZeroSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero.jpg";
+import RomanOneSixZeroSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero.webp";
 import RomanOneSixZeroUseSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero-use.webp";
-import RomanOneSixZeroCompostSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero-compost.jpg";
+import RomanOneSixZeroCompostSpoon from "../assets/images/products/cutlery/spoons/RomanOneSixZero/Roman-OneSixZero-compost.webp";
 
 // Spork
 import OneSixZeroSpork from "../assets/images/products/cutlery/spork/OneSixZero.webp";
-import OneSixZeroUseSpork from "../assets/images/products/cutlery/spork/OneSixZero-use.jpg";
-import OneSixZeroCompostSpork from "../assets/images/products/cutlery/spork/OneSixZero-compost.jpg";
+import OneSixZeroUseSpork from "../assets/images/products/cutlery/spork/OneSixZero-use.webp";
+import OneSixZeroCompostSpork from "../assets/images/products/cutlery/spork/OneSixZero-compost.webp";
 
 // Stirrer
-import stirrerOneFourZeroStirrer from "../assets/images/products/cutlery/stirrer/OneFourZero.jpg";
+import stirrerOneFourZeroStirrer from "../assets/images/products/cutlery/stirrer/OneFourZero.webp";
 import stirrerOneOneZeroStirrer from "../assets/images/products/cutlery/stirrer/OneOneZero.webp";
 import stirrerUseStirrer from "../assets/images/products/cutlery/stirrer/stirrer-use.webp";
-import stirrerCompostStirrer from "../assets/images/products/cutlery/stirrer/stirrer-compost.jpg";
+import stirrerCompostStirrer from "../assets/images/products/cutlery/stirrer/stirrer-compost.webp";
 
 // Forks
-import CompostForks from "../assets/images/products/cutlery/forks/OneFourZero-compost.jpg";
-import OneFourZeroForks from "../assets/images/products/cutlery/forks/OneFourZero/OneFourZero.jpg";
+import CompostForks from "../assets/images/products/cutlery/forks/OneFourZero-compost.webp";
+import OneFourZeroForks from "../assets/images/products/cutlery/forks/OneFourZero/OneFourZero.webp";
 import OneFourZeroUseForks from "../assets/images/products/cutlery/forks/OneFourZero/OneFourZero-use.webp";
-import OneSixZeroForks from "../assets/images/products/cutlery/forks/OneSixZero/OneSixZero.jpg";
-import OneSixZeroUseForks from "../assets/images/products/cutlery/forks/OneSixZero/OneSixZero-use.jpg";
+import OneSixZeroForks from "../assets/images/products/cutlery/forks/OneSixZero/OneSixZero.webp";
+import OneSixZeroUseForks from "../assets/images/products/cutlery/forks/OneSixZero/OneSixZero-use.webp";
 
 // Candy Stick
-import OneOneFourCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour.jpg";
+import OneOneFourCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour.webp";
 import OneOneFourUseCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour-use.webp";
-import OneOneFourCompostCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour-compost.jpg";
+import OneOneFourCompostCandyStick from "../assets/images/products/cutlery/candy-stick/OneOneFour-compost.webp";
 
 // Knives
-import OneSixFiveKnives from "../assets/images/products/cutlery/knives/OneSixFive.jpg";
-import OneSixFiveUseKnives from "../assets/images/products/cutlery/knives/OneSixFive-use.jpg";
-import OneSixFiveCompostKnives from "../assets/images/products/cutlery/knives/OneSixFive-compost.jpg";
+import OneSixFiveKnives from "../assets/images/products/cutlery/knives/OneSixFive.webp";
+import OneSixFiveUseKnives from "../assets/images/products/cutlery/knives/OneSixFive-use.webp";
+import OneSixFiveCompostKnives from "../assets/images/products/cutlery/knives/OneSixFive-compost.webp";
 
 // Paddle Stick
-import OneSixZeroPaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive.jpg";
-import OneSixZeroUsePaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive-use.jpg";
-import OneSixZeroCompostPaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive-compost.jpg";
+import OneSixZeroPaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive.webp";
+import OneSixZeroUsePaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive-use.webp";
+import OneSixZeroCompostPaddleStick from "../assets/images/products/cutlery/paddle-stick/NineFive-compost.webp";
 
 // Scoop
-import SevenFiveScoop from "../assets/images/products/cutlery/scoop/SevenFive.jpg";
-import SevenFiveUseScoop from "../assets/images/products/cutlery/scoop/SevenFive-use.jpg";
-import SevenFiveCompostScoop from "../assets/images/products/cutlery/scoop/SevenFive-compost.jpg";
+import SevenFiveScoop from "../assets/images/products/cutlery/scoop/SevenFive.webp";
+import SevenFiveUseScoop from "../assets/images/products/cutlery/scoop/SevenFive-use.webp";
+import SevenFiveCompostScoop from "../assets/images/products/cutlery/scoop/SevenFive-compost.webp";
 
 // Skewer
-import OneFiveZeroSkewer from "../assets/images/products/cutlery/skewer/OneFiveZero.jpg";
-import OneTwoZeroSkewer from "../assets/images/products/cutlery/skewer/OneTwoZero.jpg";
+import OneFiveZeroSkewer from "../assets/images/products/cutlery/skewer/OneFiveZero.webp";
+import OneTwoZeroSkewer from "../assets/images/products/cutlery/skewer/OneTwoZero.webp";
 import UseSkewer from "../assets/images/products/cutlery/skewer/skewer-use.webp";
-import CompostSkewer from "../assets/images/products/cutlery/skewer/skewer-compost.jpg";
+import CompostSkewer from "../assets/images/products/cutlery/skewer/skewer-compost.webp";
 
 // -------------------------------- Flag Categories Product Images --------------------------------
 // Indian Flag
@@ -82,11 +83,11 @@ import ThirdIndianFlag from "../assets/images/products/flags/indian/Indian-flag-
 import FirstSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-first.webp";
 import SecondSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-second.webp";
 import ThirdSdgFlag from "../assets/images/products/flags/sdg/sdg-flag-third.webp";
-import IndianSdgFlag from "../assets/images/products/flags/indian-sdg.webp";
+// import IndianSdgFlag from "../assets/images/products/flags/indian-sdg.webp";
 
 // -------------------------------- Hero Cutlery and Flags banner images --------------------------------
-import CutleryBanner from "../assets/images/products/cutlery/banner.jpg";
-
+import CutleryBanner from "../assets/images/products/cutlery/banner.webp";
+import PlasticYarnFlag from "../assets/images/products/flags/hero-flag-banner.webp";
 // --------------------------------  WHY THE SWITCH MATTERS images --------------------------------
 import cutleryPlasticAternative from "../assets/images/products/cutlery/cutlery-alternative.webp";
 
@@ -107,7 +108,7 @@ export const CATEGORY_COLLECTIONS = {
     navDescription: "Wooden forks, spoons, knives, stirrers & food sticks",
     heroEyebrow:
       "Sustainable Choices for a Better Everyday—Without Compromise.",
-    heroTitle: "Natural Elegance",
+    heroTitle: "Natural Elegance: Stylish and Sustainable Tableware Options",
     heroSubtitle:
       "Smooth, splinter-free birchwood forks, spoons, Roman spoons, sporks, scoop spoons, knives, stirrers, Bamboo skewers, candy sticks, and ice-cream sticks—supplied in bulk cartons from Surat across India.",
     heroImage: CutleryBanner,
@@ -131,7 +132,7 @@ export const CATEGORY_COLLECTIONS = {
       "The World’s 1st Extended Individual Responsibility Drive — Give PET Bottles, Get Recycled Yarn Flags.",
     heroSubtitle:
       "Collected PET bottles are processed into recycled yarn, woven into durable fabric flags, and traced under MSW 2016 EPR. Every Bottle Accounted. Every Flag Earned.",
-    heroImage: "photo-1555939594-58d7cb561ad1",
+    heroImage: PlasticYarnFlag,
     subFilters: [
       { slug: "all", label: "All Flags" },
       { slug: "indian-flags", label: "Indian Flag" },
@@ -140,10 +141,39 @@ export const CATEGORY_COLLECTIONS = {
   },
 };
 
+/**
+ * Data-driven Video Inspiration Section rendered per active category slug in Categories.jsx.
+ * Swap videoSrc (MP4/WebM), posterImage (.webp recommended), or copy here without touching JSX.
+ */
+export const CATEGORY_VIDEO_SECTIONS = {
+  flags: {
+    eyebrow: "CIRCULAR ECONOMY IN ACTION",
+    title: "From Plastic Waste to National Pride",
+    subtitle:
+      "See how collected PET bottles are transformed into recycled yarn and woven into durable Tiranga and SDG flags.",
+    videoSrc: bannedVideo,
+    videoWebmSrc: null,
+    posterImage: PlasticYarnFlag,
+    alt: "Circular economy recycling at ASUP Surat turning collected PET bottles into recycled PET yarn and durable Tiranga and SDG flags under MSW 2016 EPR",
+    uploadDate: "2026-01-15",
+  },
+  cutlery: {
+    eyebrow: "CRAFTED FOR FOOD SERVICE",
+    title: "From Natural Birchwood to Dining Tables",
+    subtitle:
+      "See how splinter-free birchwood forks, spoons, knives, stirrers, skewers, candy sticks, and ice-cream sticks are crafted and packed for cafes, caterers, and brands across India.",
+    videoSrc: bannedVideo,
+    videoWebmSrc: null,
+    posterImage: CutleryBanner,
+    alt: "Birchwood cutlery Surat manufacturing and packing of splinter-free wooden forks, spoons, knives, stirrers, skewers, candy sticks, and ice-cream sticks for bulk wooden cutlery India supply",
+    uploadDate: "2026-01-15",
+  },
+};
+
 export const navigation = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "Our Categories", to: " ", categoryMenu: true },
+  { label: "Our Categories", to: "/categories/cutlery", categoryMenu: true },
   { label: "Contact Us", to: "/contact" },
 ];
 
@@ -332,7 +362,7 @@ export const HERO_RIGHT_SLIDES = [
 ];
 
 const clientModules = import.meta.glob(
-  "../assets/images/clients/*.{png,jpg,jpeg,svg,webp}",
+  "../assets/images/clients/*.{png,webp,jpeg,svg,webp}",
   {
     eager: true,
     import: "default",
@@ -438,7 +468,7 @@ export const FLAGS_VIDEO_TESTIMONIALS = [
     category: "flags",
     subCategories: ["flags", "plastic-flags"],
     videoSrc: bannedVideo,
-    posterImage: "photo-1555939594-58d7cb561ad1",
+    posterImage: PlasticYarnFlag,
     stats: [
       { value: "1.4 Tonnes", label: "Bottles exchanged" },
       { value: "120+ Events", label: "Branded platters served" },
@@ -496,7 +526,7 @@ export const CUTLERY_VIDEO_TESTIMONIALS = [
     category: "cutlery",
     subCategories: ["spoons", "forks", "knives", "stirrers", "skewers"],
     videoSrc: bannedVideo,
-    posterImage: "photo-1532996122724-e3c354a0b15b",
+    posterImage: CutleryBanner,
     stats: [
       { value: "2.5 Tonnes", label: "Plastic waste avoided" },
       { value: "2.0 Tonnes", label: "Eco alternatives supplied" },
@@ -514,7 +544,7 @@ export const CUTLERY_VIDEO_TESTIMONIALS = [
     category: "cutlery",
     subCategories: ["spoons", "forks", "knives", "stirrers"],
     videoSrc: bannedVideo,
-    posterImage: "photo-1547592180-85f173990554",
+    posterImage: cutleryPlasticAternative,
     stats: [
       { value: "1.8 Tonnes", label: "cutlery replaced" },
       { value: "45+ Outlets", label: "Daily takeaway supply" },
@@ -550,7 +580,7 @@ export const CUTLERY_VIDEO_TESTIMONIALS = [
     category: "cutlery",
     subCategories: ["ice-cream-sticks", "candy-sticks", "skewers"],
     videoSrc: bannedVideo,
-    posterImage: "photo-1488900128323-21503983a07e",
+    posterImage: OneFiveZeroSkewer,
     stats: [
       { value: "3.2M+", label: "Birchwood sticks delivered" },
       { value: "Zero", label: "Production line jams" },

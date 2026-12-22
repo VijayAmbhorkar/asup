@@ -1,4 +1,4 @@
-/* Replaceable first-visit loader */
+/* Branded ASUP logo preloader (initial mount + Suspense route fallback) */
 .preloader {
   position: fixed;
   z-index: 2000;
@@ -11,8 +11,8 @@
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 0.4s ease,
-    visibility 0.4s ease;
+    opacity 0.35s ease,
+    visibility 0.35s ease;
 }
 
 .preloader--hidden {
@@ -30,15 +30,19 @@
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -0.06em;
+  animation: preloader-pulse 1.6s ease-in-out infinite;
 }
 
 .brand-icon {
   max-width: 100px !important;
+  height: auto;
 }
+
 .preloader__line {
   width: 88px;
   height: 2px;
   overflow: hidden;
+  border-radius: 999px;
   background: #dfe7df;
 }
 
@@ -49,6 +53,18 @@
   background: var(--color-green-primary);
   content: "";
   animation: preloader-progress 700ms ease-in-out infinite;
+}
+
+@keyframes preloader-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
 }
 
 @keyframes preloader-progress {

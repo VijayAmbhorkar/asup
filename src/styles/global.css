@@ -113,7 +113,7 @@ h3 {
 }
 
 .section-pad {
-  padding-block: 2.5rem;
+  padding-block: var(--section-space);
 }
 
 .eyebrow {
@@ -267,8 +267,8 @@ h3 {
   color: #6b7280;
 }
 
-.country-phone-input__error{
-  color: red;
+.country-phone-input__error {
+  color: #c0392b;
 }
 
 @media (max-width: 768px) {

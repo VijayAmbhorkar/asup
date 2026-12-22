@@ -12,7 +12,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useSiteData } from "../../context/SiteDataContext.jsx";
 import { createWhatsAppUrl } from "../../data/asupData.js";
-import Logo from "../../assets/brand/asup-logo.png";
+import Logo from "../../assets/brand/asup-logo.webp";
 
 const subscriptionSubject = "New ASUP Subscriber";
 
@@ -119,11 +119,17 @@ export default function Footer() {
               alt="ASUP - Alternative To Single Use Plastic"
               className="brand-icon"
               id="footer-logo"
+              width="100"
+              height="31"
+              loading="lazy"
+              decoding="async"
             />
           </Link>
           <p>
-            Surat-based supply for better everyday food service. Practical
-            alternatives, dependable dispatch and people who know the products.
+            ASUP, an initiative by the Zero Group of Companies, manufactures
+            innovative, eco-friendly alternatives to single-use
+            plastic—empowering food services, retail, e-commerce, and corporate
+            brands across India and beyond.
           </p>
           <div className="footer-socials" aria-label="Social links">
             <a
@@ -144,7 +150,7 @@ export default function Footer() {
             </a>
             <a
               href="https://www.linkedin.com/"
-              aria-label="ASUP LinkedIn"
+              aria-label="ASUP YouTube"
               target="_blank"
               rel="noopener noreferrer"
             >

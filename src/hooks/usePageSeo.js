@@ -43,5 +43,6 @@ export default function usePageSeo({ title, description, canonicalPath = '/' }) 
 
     setCanonicalLink(canonicalUrl);
     setMetaContent('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl);
+    setMetaContent('meta[property="og:image"]', { property: 'og:image' }, `${SITE_URL}/logo512.png`);
   }, [canonicalPath, description, title]);
 }

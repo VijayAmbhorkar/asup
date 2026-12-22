@@ -24,6 +24,7 @@ import { useSiteData } from "../context/SiteDataContext.jsx";
 import useGsapScroll from "../hooks/useGsapScroll.js";
 import usePageSeo from "../hooks/usePageSeo.js";
 import ProductQuickViewModal from "../components/common/ProductQuickViewModal.jsx";
+import CategoryVideoSection from "../components/common/CategoryVideoSection.jsx";
 import AboutVideoTestimonials from "../components/about/AboutVideoTestimonials.jsx";
 import {
   CATEGORY_COLLECTIONS,
@@ -288,7 +289,7 @@ export default function Categories() {
       <section
         className="categories-hero"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(15, 41, 68, 0.88) 0%, rgba(15, 41, 68, 0.62) 60%, rgba(15, 41, 68, 0.45) 100%), url("${unsplashImage(activeCollection.heroImage, 2200)}")`,
+          backgroundImage: `linear-gradient(90deg, rgb(15 41 68 / 45%) 0%, rgba(15, 41, 68, 0.62) 60%, rgba(15, 41, 68, 0.45) 100%), url("${unsplashImage(activeCollection.heroImage, 2200)}")`,
         }}
       >
         <div className="container categories-hero__content gsap-hero-enter">
@@ -534,6 +535,8 @@ export default function Categories() {
           )}
         </div>
       </section>
+
+      <CategoryVideoSection categorySlug={activeCollection.slug} />
 
       <AboutVideoTestimonials
         items={categoryVideoTestimonials}

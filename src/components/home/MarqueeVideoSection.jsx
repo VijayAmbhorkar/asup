@@ -23,7 +23,7 @@ export default function MarqueeVideoSection() {
   return (
     <section className="marquee-container">
       <h2 className="our-clients-title">Our Client</h2>
-      <h3 className="our-clients-headline">Trusted by Cafes, Caterers & Food Brands Across India</h3>
+      <p className="our-clients-headline">Trusted by Cafes, Caterers &amp; Food Brands Across India</p>
       <div className="asup-image-marquee" aria-label="ASUP product range">
         <div className="asup-image-marquee__rail">
           <div className="asup-image-marquee__track">

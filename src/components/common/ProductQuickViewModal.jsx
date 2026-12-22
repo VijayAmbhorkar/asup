@@ -3,11 +3,10 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Recycle,
-  ShieldCheck,
   Upload,
   X,
 } from "lucide-react";
-import { Autoplay, EffectFade } from "swiper/modules";
+import { EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import CountryCodePhoneInput from "./CountryCodePhoneInput.jsx";
 import {

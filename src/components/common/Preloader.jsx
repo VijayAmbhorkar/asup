@@ -1,35 +1,41 @@
 import { useEffect, useState } from 'react';
-import Logo from '../../assets/brand/asup-logo.png';
+import Logo from '../../assets/brand/asup-logo.webp';
 
-export default function Preloader() {
+/**
+ * Branded ASUP Logo Preloader.
+ * - Initial mount: fades out once React mounts and the DOM is ready (never blocks interactivity).
+ * - Suspense fallback (`isFallback={true}`): stays visible until lazy route chunk resolves.
+ */
+export default function Preloader({ isFallback = false }) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Hide only when ALL resources (images, fonts, scripts) are fully loaded.
-    // If the window is already loaded by the time React mounts, hide immediately.
-    // Safety timeout: 10 s max — covers slow networks and partial server failures.
-    const SAFETY_MS = 10_000;
+    if (isFallback) return undefined;
+
+    let frameId = null;
 
     function hide() {
-      setVisible(false);
+      frameId = window.requestAnimationFrame(() => {
+        setVisible(false);
+      });
     }
 
-    if (document.readyState === 'complete') {
-      // Page already fully loaded (e.g. fast cache hit)
+    if (document.readyState !== 'loading') {
       hide();
-      return;
+      return () => {
+        if (frameId !== null) window.cancelAnimationFrame(frameId);
+      };
     }
 
-    window.addEventListener('load', hide);
-
-    // Fallback: never leave the user staring at a preloader forever
-    const safety = window.setTimeout(hide, SAFETY_MS);
+    document.addEventListener('DOMContentLoaded', hide, { once: true });
+    const safetyTimer = window.setTimeout(hide, 1500);
 
     return () => {
-      window.removeEventListener('load', hide);
-      window.clearTimeout(safety);
+      document.removeEventListener('DOMContentLoaded', hide);
+      window.clearTimeout(safetyTimer);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
-  }, []);
+  }, [isFallback]);
 
   return (
     <div
@@ -43,9 +49,13 @@ export default function Preloader() {
           src={Logo}
           alt="ASUP — Alternative To Single Use Plastic"
           className="brand-icon"
+          width="100"
+          height="31"
+          loading="eager"
+          decoding="sync"
         />
       </div>
-      <span className="preloader__line" />
+      <span className="preloader__line" aria-hidden="true" />
     </div>
   );
 }

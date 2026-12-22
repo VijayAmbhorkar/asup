@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { Outlet } from 'react-router-dom';
 import Footer from './Footer.jsx';
@@ -20,7 +21,9 @@ export default function MainLayout() {
       <div id="top" />
       <Header />
       <main className="asup-main">
-        <Outlet />
+        <Suspense fallback={<Preloader isFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <a className="whatsapp-float" href={generalWhatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Start a WhatsApp enquiry">
