@@ -32,6 +32,7 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
   const [viewMode, setViewMode] = useState("details");
   const [errors, setErrors] = useState({});
   const [logoFile, setLogoFile] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
   const [logoForm, setLogoForm] = useState({
     size: "",
     company: "",
@@ -93,6 +94,7 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
     setViewMode("details");
     setErrors({});
     setLogoFile(null);
+    setIsUploading(false);
     setLogoForm({
       size: "",
       company: "",
@@ -158,7 +160,7 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
   const validateMobile = ({ dialCode, phone }) =>
     validateMobileNumber(dialCode, phone);
 
-  const submitLogoForm = (event) => {
+  const submitLogoForm = async (event) => {
     event.preventDefault();
     const nextErrors = {};
     if (sizeOptions.length > 0 && !logoForm.size.trim()) {
@@ -177,6 +179,32 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
+    let fileLine = null;
+    if (logoFile) {
+      setIsUploading(true);
+      try {
+        const uploadData = new FormData();
+        uploadData.append("file", logoFile);
+
+        const response = await fetch("/upload.php", {
+          method: "POST",
+          body: uploadData,
+        });
+
+        const result = await response.json();
+        if (result.success && result.url) {
+          fileLine = `• Logo / File: ${result.url}`;
+        } else {
+          fileLine = `• Logo File Selected: ${logoFile.name} (I will attach it in this WhatsApp chat)`;
+        }
+      } catch {
+        // Fallback for local dev or non-PHP environments
+        fileLine = `• Logo File Selected: ${logoFile.name} (I will attach it in this WhatsApp chat)`;
+      } finally {
+        setIsUploading(false);
+      }
+    }
+
     const lines = [
       "Hello ASUP Surat, I want a custom logo printing quote.",
       "",
@@ -185,10 +213,9 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
       `• Company / Brand: ${logoForm.company.trim()}`,
       `• Contact Number: ${logoForm.contact.dialCode} ${contact}`,
       `• City / Delivery Address: ${logoForm.address.trim()}`,
-      logoFile
-        ? `• Logo File Selected: ${logoFile.name} (I will attach it in this WhatsApp chat)`
-        : null,
+      fileLine,
     ].filter(Boolean);
+
     openWhatsApp(lines.join("\n"));
   };
 
@@ -261,16 +288,11 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
             <span className="product-modal__badge">{badge}</span>
             <Swiper
               className="product-modal__main-swiper"
-              // modules={[Autoplay, EffectFade]}
+              modules={[EffectFade]}
               effect="fade"
               fadeEffect={{ crossFade: true }}
               loop
               speed={700}
-              // autoplay={{
-              //   delay: 3500,
-              //   disableOnInteraction: false,
-              //   pauseOnMouseEnter: true,
-              // }}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
               }}
@@ -354,11 +376,6 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
                 </div>
               )}
 
-              {/* <p className="product-modal__compliance">
-                <ShieldCheck size={17} />
-                Confirm current product-specific plastic-ban and material
-                documentation before ordering.
-              </p> */}
               <button
                 type="button"
                 className="product-modal__primary"
@@ -659,8 +676,15 @@ export default function ProductQuickViewModal({ product, onClose, isClosing }) {
                   </span>
                 )}
               </button>
-              <button type="submit" className="product-modal__primary">
-                Submit &amp; Continue on WhatsApp <ArrowUpRight size={17} />
+              <button
+                type="submit"
+                className="product-modal__primary"
+                disabled={isUploading}
+              >
+                {isUploading
+                  ? "Uploading logo..."
+                  : "Submit & Continue on WhatsApp"}{" "}
+                <ArrowUpRight size={17} />
               </button>
               <button
                 type="button"

@@ -23,12 +23,9 @@ export default function AboutQuoteSection() {
   const { siteData } = useSiteData();
   const { productCategories, settings } = siteData;
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [confirmationUrl, setConfirmationUrl] = useState("");
   const [phone, setPhone] = useState({ dialCode: "+91", phone: "" });
   const [phoneError, setPhoneError] = useState("");
-  const [logoFile, setLogoFile] = useState(null);
-  const [fileError, setFileError] = useState("");
 
   function updatePhone(nextPhone) {
     setPhone(nextPhone);
@@ -40,42 +37,7 @@ export default function AboutQuoteSection() {
     }
   }
 
-  function handleFileChange(event) {
-    const file = event.target.files?.[0];
-    setSubmitted(false);
-    setConfirmationUrl("");
-
-    if (!file) {
-      setLogoFile(null);
-      setFileError("");
-      return;
-    }
-
-    const allowedTypes = [
-      "image/png",
-      "image/jpeg",
-      "image/webp",
-      "application/pdf",
-    ];
-    if (!allowedTypes.includes(file.type)) {
-      setFileError("Please upload PNG, JPG, WEBP, or PDF only.");
-      setLogoFile(null);
-      event.target.value = "";
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      setFileError("File size must be under 5 MB.");
-      setLogoFile(null);
-      event.target.value = "";
-      return;
-    }
-
-    setFileError("");
-    setLogoFile(file);
-  }
-
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
 
     const cleanPhone = validateMobileNumber(phone.dialCode, phone.phone);
@@ -85,42 +47,12 @@ export default function AboutQuoteSection() {
     }
     setPhoneError("");
 
-    if (fileError) return;
-
     const formData = new FormData(event.currentTarget);
     const name = formData.get("name")?.trim() ?? "";
     const business = formData.get("business")?.trim() ?? "";
     const city = formData.get("city")?.trim() ?? "";
     const category = formData.get("category")?.trim() ?? "";
     const message = formData.get("message")?.trim() ?? "";
-
-    setSubmitting(true);
-    let uploadedFileUrl = "";
-    let fileFallbackNote = "";
-
-    if (logoFile) {
-      try {
-        const uploadData = new FormData();
-        uploadData.append("file", logoFile);
-
-        const response = await fetch("/upload.php", {
-          method: "POST",
-          body: uploadData,
-        });
-
-        const result = await response.json();
-        if (result.success && result.url) {
-          uploadedFileUrl = result.url;
-        } else {
-          fileFallbackNote = `${logoFile.name} (I will share it in this chat)`;
-        }
-      } catch {
-        // Fallback for local dev or non-PHP environments
-        fileFallbackNote = `${logoFile.name} (I will share it in this chat)`;
-      }
-    }
-
-    setSubmitting(false);
 
     const messageLines = [
       "Hello ASUP Surat, I would like to submit an inquiry:",
@@ -130,8 +62,6 @@ export default function AboutQuoteSection() {
       city && `• City: ${city}`,
       category && `• Product Category: ${category}`,
       message && `• Requirement / Message: ${message}`,
-      uploadedFileUrl && `• Logo / File: ${uploadedFileUrl}`,
-      !uploadedFileUrl && fileFallbackNote && `• Attached File: ${fileFallbackNote}`,
     ].filter(Boolean);
 
     const whatsappUrl = createWhatsAppUrl(
@@ -287,28 +217,6 @@ export default function AboutQuoteSection() {
                 </select>
               </label>
               <label className="quote-form__full">
-                <div>
-                  Upload Logo / Reference File{" "}
-                  <span className="quote-form-business-note">(Optional)</span>
-                </div>
-                <input
-                  name="logo"
-                  type="file"
-                  accept=".png,.jpg,.jpeg,.webp,.pdf"
-                  onChange={handleFileChange}
-                />
-                {fileError && (
-                  <span style={{ color: "#c0392b", fontSize: "0.78rem" }}>
-                    {fileError}
-                  </span>
-                )}
-                {logoFile && (
-                  <span style={{ color: "#176f45", fontSize: "0.78rem" }}>
-                    Selected: {logoFile.name}
-                  </span>
-                )}
-              </label>
-              <label className="quote-form__full">
                 Your Message
                 <textarea
                   name="message"
@@ -321,10 +229,8 @@ export default function AboutQuoteSection() {
             <button
               className="button button--primary quote-form__submit"
               type="submit"
-              disabled={submitting}
             >
-              {submitting ? "Uploading file..." : "Submit bulk inquiry"}{" "}
-              <ArrowRight size={16} />
+              Submit bulk inquiry <ArrowRight size={16} />
             </button>
             {submitted && (
               <p className="form-feedback" role="status">
