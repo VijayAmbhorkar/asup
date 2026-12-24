@@ -213,7 +213,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>
-          © 2026 ASUP by Zero Waste Management Pvt Ltd. All rights reserved.
+          © 2026 ASUP by Zero Waste Management (MH)  Pvt Ltd. All rights reserved.
           Made & supplied from Surat, Gujarat, India.
         </p>
       </div>
